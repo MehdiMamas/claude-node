@@ -1,5 +1,7 @@
 # claude-node
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MehdiMamas/claude-node/badge)](https://scorecard.dev/viewer/?uri=github.com/MehdiMamas/claude-node)
+
 Turn a plain Linux box (Ubuntu Server, Raspberry Pi, a cloud VM, an old PC) into an always-on [Claude Code](https://docs.anthropic.com/en/docs/claude-code) node.
 
 Status: planning. Nothing is released yet; the plan is tracked in the [issues](../../issues).
