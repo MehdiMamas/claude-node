@@ -1,0 +1,13 @@
+[Unit]
+Description=Google Chrome on :1
+After=openbox.service keyring.service
+Requires=openbox.service keyring.service
+
+[Service]
+Environment=DISPLAY=:1
+ExecStart=/usr/bin/google-chrome-stable --password-store=gnome-libsecret --no-first-run
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

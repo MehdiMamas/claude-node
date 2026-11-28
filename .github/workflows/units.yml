@@ -18,7 +18,9 @@ jobs:
           mkdir -p "$HOME/.local/bin"
           printf '#!/bin/sh\nexit 0\n' > "$HOME/.local/bin/claude"
           chmod +x "$HOME/.local/bin/claude"
+      - name: Stub the programs the units start
+        run: sudo touch /usr/bin/Xvnc /usr/bin/openbox /usr/bin/google-chrome-stable && sudo chmod +x /usr/bin/Xvnc /usr/bin/openbox /usr/bin/google-chrome-stable
       - name: Verify user units
         run: |
-          out=$(systemd-analyze --user verify node/systemd/*.service 2>&1) || true
+          out=$(systemd-analyze --user verify node/systemd/*.service node/systemd/user/*.service 2>&1) || true
           if [ -n "$out" ]; then echo "$out"; exit 1; fi

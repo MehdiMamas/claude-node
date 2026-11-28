@@ -1,0 +1,9 @@
+[Unit]
+Description=gnome-keyring secrets, unlocked from a 0600 password file
+
+[Service]
+ExecStart=/bin/sh -c 'exec gnome-keyring-daemon --foreground --components=secrets --unlock <%h/.config/claude-node/keyring.pass'
+Restart=always
+
+[Install]
+WantedBy=default.target
