@@ -29,3 +29,13 @@ Running the installer again is safe.
 ## Note on Claude sign-in
 
 Sign in fresh on each node. Do not copy `.credentials.json` from another machine: the same login refreshing on two machines can sign one of them out. This is not confirmed in Anthropic's docs, so the safe path is used.
+
+## Chrome and VNC
+
+The installer also sets up a small virtual screen so Remote Control can use a real, signed-in Google Chrome (`--chrome`): units `xvnc`, `openbox`, `keyring` and `chrome` for the `claude` user, with Chrome from Google's apt repo. Xvnc listens on 127.0.0.1:5901 only; the VNC and keyring passwords are created once and never printed.
+
+After the sign-ins above, sign in to Chrome once:
+
+1. `sudo -iu claude`, then `vncpasswd` to set a VNC password you know.
+2. From your machine: `ssh -L 5901:localhost:5901 <admin>@<node-name>`, then open a VNC app on `localhost:5901`.
+3. In Chrome, sign in to Google and turn on sync.

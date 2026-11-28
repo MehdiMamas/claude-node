@@ -119,6 +119,9 @@ else
   echo "no node/systemd/claude-remote-control.service in this checkout: skipped"
 fi
 
+echo "== 8b. chrome and vnc"
+"$SRC/desktop.sh"
+
 echo "== 9. summary"
 cat <<MSG
 Done: users claude and ghrunner, memory limits, SSH by key only, Tailscale installed, firewall, Claude Code.

@@ -1,0 +1,9 @@
+[Unit]
+Description=TigerVNC virtual display :1 (localhost only)
+
+[Service]
+ExecStart=/usr/bin/Xvnc :1 -geometry 1600x900 -depth 24 -rfbport 5901 -localhost yes -SecurityTypes VncAuth -PasswordFile %h/.vnc/passwd
+Restart=always
+
+[Install]
+WantedBy=default.target
