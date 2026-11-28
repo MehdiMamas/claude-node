@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Needs-you board step of install.sh: a tiny page (python3 stdlib, 127.0.0.1:8787) that shows
+# Needs-you board step of install.sh: a tiny page (python3 stdlib, 127.0.0.1:8790) that shows
 # which Claude sessions wait for the owner, fed by Claude Code http hooks. Published on the
 # tailnet with `tailscale serve`, never on a public port.
 # Run as root (install.sh does). Safe to run again. Prints no secrets.
@@ -8,13 +8,13 @@ set -euo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "run as root (sudo)" >&2; exit 1; }
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export DEBIAN_FRONTEND=noninteractive
-PORT=8787
+PORT=8790
 
 echo "== board: packages"
-command -v python3 >/dev/null 2>&1 && command -v jq >/dev/null 2>&1 || {
+if ! { command -v python3 >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; }; then
   apt-get -o DPkg::Lock::Timeout=600 update
   apt-get -o DPkg::Lock::Timeout=600 install -y python3 jq
-}
+fi
 
 echo "== board: files"
 install -d -m 0755 /usr/local/lib/claude-node-board

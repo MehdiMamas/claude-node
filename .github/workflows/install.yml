@@ -48,9 +48,9 @@ jobs:
           sudo -u claude cp /tmp/s.json /home/claude/.claude/settings.json
           sudo node/board.sh
           sudo -u claude jq -e '.keepme == 1 and (.hooks.Stop | length == 1)' /home/claude/.claude/settings.json
-          for i in 1 2 3 4 5; do curl -fs http://127.0.0.1:8787/api/sessions >/dev/null && break; sleep 2; done
-          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d '{"hook_event_name":"Stop","session_id":"ci"}' http://127.0.0.1:8787/hooks/event)" = 204
-          ! ss -ltn | grep -E ':8787' | grep -v '127.0.0.1:8787'
+          for i in 1 2 3 4 5; do curl -fs http://127.0.0.1:8790/api/sessions >/dev/null && break; sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d '{"hook_event_name":"Stop","session_id":"ci"}' http://127.0.0.1:8790/hooks/event)" = 204
+          ! ss -ltn | grep -E ':8790' | grep -v '127.0.0.1:8790'
   boot:
     runs-on: ubuntu-24.04
     steps:

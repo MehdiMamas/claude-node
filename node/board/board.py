@@ -186,7 +186,7 @@ def make_handler(board):
         server_version = "claude-board"
         sys_version = ""
 
-        def log_message(self, *a):
+        def log_message(self, format, *args):
             pass
 
         def _head(self, code, ctype=None, length=None):
@@ -266,4 +266,4 @@ def make_server(board, port):
 if __name__ == "__main__":
     b = Board()
     threading.Thread(target=b.poll_forever, daemon=True).start()
-    make_server(b, int(os.environ.get("BOARD_PORT", "8787"))).serve_forever()
+    make_server(b, int(os.environ.get("BOARD_PORT", "8790"))).serve_forever()

@@ -136,6 +136,6 @@ Remaining one-time steps, in order (see docs/add-a-node.md):
      then: cd ~/rc && claude remote-control --spawn same-dir --permission-mode bypassPermissions
      (answer y, Ctrl+C, exit), then:
      sudo systemctl --user -M claude@ start claude-remote-control
-  4. needs-you board: https://<node-name>.<tailnet>.ts.net (if step 1 came after install: sudo tailscale serve --bg --https=443 http://127.0.0.1:8787)
+  4. needs-you board: https://<node-name>.<tailnet>.ts.net (if step 1 came after install: sudo tailscale serve --bg --https=443 http://127.0.0.1:8790)
   5. optional: node/runner.sh
 MSG
