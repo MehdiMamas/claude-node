@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Needs you</title>
+<style>
+:root{--s0:#0d1013;--s1:#14181d;--s2:#1b2128;--line:#2c353f;--ink:#e7ecf0;--ink2:#aab5bf;--ink3:#8795a2;--info:#5cc8df;--warn:#f2b23a;--danger:#ff7b6e;--warn-soft:#33280f;--info-soft:#102c33;--danger-soft:#3a1d1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--s0);color:var(--ink);font:400 14px/20px "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{margin:0 0 6px;font-size:18px;line-height:24px;font-weight:600}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;color:var(--ink3);font:500 12px/16px "IBM Plex Mono",ui-monospace,monospace}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 "IBM Plex Sans",ui-sans-serif,sans-serif;background:var(--s2);color:var(--ink2);white-space:nowrap}
+.pill.waiting{background:var(--warn-soft);color:var(--warn)}
+.pill.running{background:var(--info-soft);color:var(--info)}
+.pill.off{background:var(--danger-soft);color:var(--danger)}
+.banner{display:none;margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--danger-soft);color:var(--ink);border:1px solid var(--line)}
+.banner.on{display:block}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;background:var(--s1)}
+.row.waiting{border-left-color:var(--warn);background:var(--warn-soft)}
+.row.running{border-left-color:var(--info)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top b{font-weight:600;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail{color:var(--ink2);font-size:13px;overflow-wrap:anywhere}
+.since{color:var(--ink3);font:500 11px/16px "IBM Plex Mono",ui-monospace,monospace}
+a.go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--s2);color:var(--ink);text-decoration:none;font-weight:500}
+.row.waiting a.go{background:var(--ink);color:var(--s0);border-color:var(--ink);font-weight:600}
+a:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.empty{padding:24px 12px;text-align:center;color:var(--ink2);border:1px dashed var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Needs you</h1>
+<div class="meta"><span id="node">node</span><span class="pill" id="conn">connecting</span><span id="upd"></span><span id="src"></span></div>
+<div class="banner" id="off" role="alert">Node unreachable over Tailscale</div>
+<ul id="list"></ul>
+<p class="empty" id="empty" hidden>Nothing needs you.</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

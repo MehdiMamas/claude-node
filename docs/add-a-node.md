@@ -39,3 +39,14 @@ After the sign-ins above, sign in to Chrome once:
 1. `sudo -iu claude`, then `vncpasswd` to set a VNC password you know.
 2. From your machine: `ssh -L 5901:localhost:5901 <admin>@<node-name>`, then open a VNC app on `localhost:5901`.
 3. In Chrome, sign in to Google and turn on sync.
+
+## Needs-you board
+
+One small page per node that lists the Claude sessions waiting for you (a permission prompt, a question) and the ones running or idle. The `claude-board` user unit runs `python3` (standard library only) on 127.0.0.1:8790; Claude Code http hooks in the `claude` user's `~/.claude/settings.json` post to it, and `claude agents --json` is polled as a second source. The installer merges the hooks in and keeps your other settings.
+
+After `sudo tailscale up`, publish it on the tailnet only (the installer does this when Tailscale is already up):
+
+1. `sudo tailscale serve --bg --https=443 http://127.0.0.1:8790`
+2. Open `https://<node-name>.<tailnet>.ts.net` from a device on your tailnet. You should see "Needs you" and a list of sessions.
+
+The hook endpoint refuses requests that come through Tailscale Serve, so only the node itself can post events.

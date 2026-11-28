@@ -1,0 +1,14 @@
+[Unit]
+Description=Needs-you board (Claude sessions waiting for the owner)
+
+[Service]
+Environment=BOARD_PORT=8790
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/local/lib/claude-node-board/board.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
