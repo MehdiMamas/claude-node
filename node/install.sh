@@ -122,6 +122,9 @@ fi
 echo "== 8b. chrome and vnc"
 "$SRC/desktop.sh"
 
+echo "== 8c. needs-you board"
+"$SRC/board.sh"
+
 echo "== 9. summary"
 cat <<MSG
 Done: users claude and ghrunner, memory limits, SSH by key only, Tailscale installed, firewall, Claude Code.
@@ -133,5 +136,6 @@ Remaining one-time steps, in order (see docs/add-a-node.md):
      then: cd ~/rc && claude remote-control --spawn same-dir --permission-mode bypassPermissions
      (answer y, Ctrl+C, exit), then:
      sudo systemctl --user -M claude@ start claude-remote-control
-  4. optional: node/runner.sh
+  4. needs-you board: https://<node-name>.<tailnet>.ts.net (if step 1 came after install: sudo tailscale serve --bg --https=443 http://127.0.0.1:8787)
+  5. optional: node/runner.sh
 MSG

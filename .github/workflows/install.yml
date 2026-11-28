@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: sudo apt-get -o DPkg::Lock::Timeout=600 install -y shellcheck cloud-init
       - run: shellcheck node/*.sh
+      - run: python3 -m unittest discover tests
       - run: cloud-init schema -c cloud-init/user-data.yaml
       - run: cloud-init schema -c tests/user-data-ci.yaml
       - run: cloud-init schema -c autoinstall/user-data
@@ -40,6 +41,16 @@ jobs:
           test -f /var/lib/systemd/linger/claude
           test "$(sudo systemctl --user -M claude@ is-enabled claude-remote-control)" = enabled
           sudo sshd -T | grep -x 'passwordauthentication no'
+          # needs-you board: unit enabled, hooks merged once, other settings kept, hook POST gives 204
+          test "$(sudo systemctl --user -M claude@ is-enabled claude-board)" = enabled
+          sudo -u claude jq -e '.hooks.Stop | length == 1' /home/claude/.claude/settings.json
+          sudo -u claude jq '.keepme = 1' /home/claude/.claude/settings.json | sudo -u claude tee /tmp/s.json >/dev/null
+          sudo -u claude cp /tmp/s.json /home/claude/.claude/settings.json
+          sudo node/board.sh
+          sudo -u claude jq -e '.keepme == 1 and (.hooks.Stop | length == 1)' /home/claude/.claude/settings.json
+          for i in 1 2 3 4 5; do curl -fs http://127.0.0.1:8787/api/sessions >/dev/null && break; sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d '{"hook_event_name":"Stop","session_id":"ci"}' http://127.0.0.1:8787/hooks/event)" = 204
+          ! ss -ltn | grep -E ':8787' | grep -v '127.0.0.1:8787'
   boot:
     runs-on: ubuntu-24.04
     steps:
