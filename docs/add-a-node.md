@@ -50,3 +50,14 @@ After `sudo tailscale up`, publish it on the tailnet only (the installer does th
 2. Open `https://<node-name>.<tailnet>.ts.net` from a device on your tailnet. You should see "Needs you" and a list of sessions.
 
 The hook endpoint refuses requests that come through Tailscale Serve, so only the node itself can post events.
+
+### See other nodes on one board
+
+List the other nodes' board URLs in `/etc/claude-node/peers` (root-owned, created by the installer, never overwritten), one per line:
+
+```
+https://pi.<tailnet>.ts.net
+# https://oracle.<tailnet>.ts.net
+```
+
+Only `http://` and `https://` URLs count; blank lines and `#` comments are ignored. The board re-reads the file every 10 s, so no restart is needed. Each peer's `/api/sessions` is fetched from the node itself (5 s timeout) and shown as its own group with an online or "unreachable" pill. A peer that lists this node back is fine: `/api/sessions` only ever shows one node.

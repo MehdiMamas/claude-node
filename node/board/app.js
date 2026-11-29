@@ -27,22 +27,36 @@ function row(r) {
   return li;
 }
 
+function group(n) {
+  var sec = document.createElement("section"); sec.className = "group";
+  var h = document.createElement("h2");
+  var t = document.createElement("span"); t.textContent = n.node; t.title = n.url;
+  var p = document.createElement("span"); p.className = "pill" + (n.ok ? "" : " off");
+  p.textContent = n.ok ? "online" : "unreachable";
+  h.append(t, p);
+  var ul = document.createElement("ul"); ul.append.apply(ul, n.sessions.map(row));
+  sec.append(h, ul);
+  return sec;
+}
+
 function render() {
   var off = !data || Date.now() - last > 30000;
   $("off").classList.toggle("on", off);
   var c = $("conn"); c.textContent = off ? "offline" : "online"; c.className = "pill" + (off ? " off" : "");
   if (!data) return;
-  $("node").textContent = data.node;
+  var me = data.nodes[0];
+  $("node").textContent = me.node;
   $("upd").textContent = "updated " + ago(last / 1000) + " ago";
-  $("src").textContent = data.agents ? "" : "hooks only";
-  var n = data.sessions.filter(function (r) { return r.state === "waiting"; }).length;
+  $("src").textContent = me.agents ? "" : "hooks only";
+  var all = [].concat.apply([], data.nodes.map(function (x) { return x.sessions; }));
+  var n = all.filter(function (r) { return r.state === "waiting"; }).length;
   document.title = (n ? "(" + n + ") " : "") + "Needs you";
-  var ul = $("list"); ul.replaceChildren.apply(ul, data.sessions.map(row));
-  $("empty").hidden = data.sessions.length > 0;
+  var l = $("list"); l.replaceChildren.apply(l, data.nodes.map(group));
+  $("empty").hidden = all.length > 0;
 }
 
 function got(j) { data = j; last = Date.now(); render(); }
-function load() { fetch("/api/sessions").then(function (r) { return r.json(); }).then(got).catch(render); }
+function load() { fetch("/api/nodes").then(function (r) { return r.json(); }).then(got).catch(render); }
 
 load();
 var es = new EventSource("/events");

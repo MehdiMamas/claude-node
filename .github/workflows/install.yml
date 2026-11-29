@@ -56,6 +56,8 @@ jobs:
           sudo -u claude jq -e '.keepme == 1 and (.hooks.Stop | length == 1)' /home/claude/.claude/settings.json
           for i in 1 2 3 4 5; do curl -fs http://127.0.0.1:8790/api/sessions >/dev/null && break; sleep 2; done
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d '{"hook_event_name":"Stop","session_id":"ci"}' http://127.0.0.1:8790/hooks/event)" = 204
+          test -f /etc/claude-node/peers
+          curl -fs http://127.0.0.1:8790/api/nodes | jq -e '.nodes | type == "array" and length >= 1'
           ! ss -ltn | grep -E ':8790' | grep -v '127.0.0.1:8790'
   boot:
     runs-on: ubuntu-24.04

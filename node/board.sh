@@ -22,6 +22,17 @@ for f in board.py index.html app.js; do
   install -m 0644 "$SRC/board/$f" "/usr/local/lib/claude-node-board/$f"
 done
 
+echo "== board: peers file (created once, never overwritten)"
+install -d -m 0755 /etc/claude-node
+if [ ! -e /etc/claude-node/peers ]; then
+  cat >/etc/claude-node/peers <<'PEERS'
+# Other nodes whose boards this board should show: one base URL per line, http:// or https://.
+# Example: https://pi.your-tailnet.ts.net
+# Blank lines and # comments are ignored. Re-read every 10 s, no restart needed.
+PEERS
+  chmod 0644 /etc/claude-node/peers
+fi
+
 echo "== board: unit"
 install -d -o claude -g claude /home/claude/.config /home/claude/.config/systemd /home/claude/.config/systemd/user
 install -o claude -g claude -m 0644 "$SRC/systemd/user/claude-board.service" /home/claude/.config/systemd/user/claude-board.service
