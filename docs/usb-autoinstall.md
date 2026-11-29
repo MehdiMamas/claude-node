@@ -28,4 +28,4 @@ Other OSes: format the stick as FAT32 with the volume label `CIDATA` (Windows: F
 
 ## 3. Sign-ins
 
-Log in with `ssh admin@<ip-of-the-pc>` using your key, then follow step 2 (One-time sign-ins) in [add-a-node.md](add-a-node.md).
+Log in with `ssh admin@<ip-of-the-pc>` using your key, then follow step 2 (One-time sign-ins) and the Chrome sign-in in [add-a-node.md](add-a-node.md). The same files install an arm64 spare PC from the stock arm64 Ubuntu Server ISO; CI tests only amd64.

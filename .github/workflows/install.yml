@@ -16,6 +16,12 @@ jobs:
       - run: cloud-init schema -c cloud-init/user-data.yaml
       - run: cloud-init schema -c tests/user-data-ci.yaml
       - run: cloud-init schema -c autoinstall/user-data
+      - name: Profiles hold the key placeholder and no secrets
+        run: |
+          for f in cloud-init/user-data.yaml tests/user-data-ci.yaml autoinstall/user-data; do
+            grep -q 'REPLACE-WITH-YOUR-PUBLIC-KEY' "$f" || { echo "$f: placeholder missing"; exit 1; }
+            ! grep -Eiq 'tskey-|authkey|password:|BEGIN [A-Z ]*PRIVATE KEY|ghp_|sk-ant-' "$f" || { echo "$f: secret-looking value"; exit 1; }
+          done
   install:
     strategy:
       fail-fast: false
