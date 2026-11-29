@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Linux node: What it is</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.v4{box-sizing:border-box;color:var(--ink);font:400 13px/19px var(--ui);background:var(--surface-0)}
+.v4 h1{margin:0;font:600 26px/32px var(--ui);letter-spacing:-.01em}
+.v4 h2{margin:0 0 8px;font:600 16px/22px var(--ui)}
+.v4 p{margin:0;color:var(--ink-2)}
+.v4 a{color:var(--info)}
+.v4 code{font:500 12px/16px var(--mono);color:var(--ink)}
+.meta{font:500 11px/16px var(--mono);color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pad{padding:28px 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--ink)!important;text-decoration:none;min-height:96px}
+.card b{font:600 14px/19px var(--ui)}.card span{font-size:12px;line-height:17px;color:var(--ink-2)}
+.card.hist{border-style:dashed}
+.tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
+.tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
+.tbx th{text-align:left;font:600 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbx tr:last-child td{border-bottom:0}
+.tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
+.tg.y{background:var(--success-soft);color:var(--success)}
+.tg.n{background:var(--danger-soft);color:var(--danger)}
+.tg.u{background:var(--warning-soft);color:var(--warning)}
+.tg.z{background:var(--surface-2);color:var(--ink-2)}
+.tg.i{background:var(--info-soft);color:var(--info)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
+.bx .who{display:block;font:600 9px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx b{display:block;font:600 12px/15px var(--ui)}
+.bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
+.bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
+.bx.k-rs{border:2px dashed var(--ink-2);background:var(--surface-2)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 10px/14px var(--mono);color:var(--ink-3)}
+.lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
+.lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
+.dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
+.dcard b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.sc{box-sizing:border-box;padding:28px 32px;background:var(--surface-0);color:var(--ink);font:400 13px/19px var(--ui);overflow:hidden}
+.sc ol{margin:14px 0 0;padding-left:22px}
+.sc li{margin:0 0 9px}
+.sc li a{font-weight:600;color:var(--info)}
+.sc li span{display:block;color:var(--ink-2);font-size:12px;line-height:17px}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.colx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px}
+.colx h2{display:flex;align-items:center;gap:8px}
+.colx ul{margin:0;padding-left:18px;color:var(--ink-2)}.colx li{margin:0 0 6px}
+.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px;position:relative}
+.ph .no{font:700 11px/1 var(--mono);color:var(--ink-2)}
+.ph .ck{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:17px;color:var(--ink-2)}
+.tok{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid var(--line-strong);vertical-align:middle}
+.m{font:500 11px/15px var(--mono)}
+.ph b{display:block;margin:6px 0 4px;font:600 13px/17px var(--ui)}
+.ph p{font-size:12px;line-height:17px}
+.b-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;background:var(--surface-1);margin-bottom:8px}
+.b-row.w{border-left-color:var(--warning);background:var(--warning-soft)}
+.b-row.r{border-left-color:var(--info)}
+.b-row.x{opacity:.55}
+.b-row .t1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.b-row .t1 b{font:600 14px/18px var(--ui)}
+.b-row .t2{color:var(--ink-2);font-size:12px;line-height:17px}
+.b-row .hbtn{justify-content:center;height:36px;text-decoration:none}
+.bn{display:flex;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;font-size:12px;line-height:17px}
+.bn.w{background:var(--warning-soft);border-color:var(--line-strong)}.bn.b{background:var(--danger-soft);border-color:var(--line-strong)}.bn.i{background:var(--info-soft);border-color:var(--line-strong)}.bn.g{background:var(--surface-2)}
+.sbtn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)!important;text-decoration:none;font:500 14px/1 var(--ui);margin-top:8px}
+.sbtn.p{background:var(--accent);color:var(--on-accent)!important;border-color:var(--accent);font-weight:600}
+.sbtn.d{color:var(--danger)!important}
+</style>
+</helmet>
+<div class="v4" data-page="v5" data-created="2026-11-28" data-updated="2026-11-28" data-status="current" data-profile="change" style="width:1280px;padding:36px 40px;overflow:hidden"><div class="meta" style="margin-bottom:8px"><span>claude-node</span><span>v5 · Linux node</span><span>Status: current</span><span>Updated 2026-11-28</span></div>
+<h1 style="font-size:32px;line-height:38px">Linux node: What it is</h1>
+<p style="font-size:15px;line-height:22px;margin:10px 0 6px;max-width:900px;color:var(--ink)">claude-node turns any stock Ubuntu Server LTS box (a VM on the laptop, Oracle Always Free ARM, a Pi, an old PC) into an always-on Claude node. It runs Claude Code with the owner's own Google Chrome, signed in and synced (extensions including Claude in Chrome, bookmarks, passwords), so Claude can use the browser whenever a task needs it. One page shows which session needs the owner. No full desktop: one small virtual screen exists only so Chrome can run with a real profile and so the owner can look at it or take over.</p>
+<p>For the owner. Change proposal in <a href="https://github.com/MehdiMamas/claude-node/issues/14">issue 14</a>. No code before the owner's yes on this artifact. Corrections go in as comments on it.</p>
+<h2 style="margin:18px 0 8px">Why it changed</h2><p style="margin-bottom:6px">v4 ran natively on the Windows laptop. v5 stays on Linux, because the owner wants a Linux node. Checked live:</p><ul style="margin:0;padding-left:20px;color:var(--ink-2)"><li><b>Claude in Chrome works on native Linux (native host under ~/.config/google-chrome/NativeMessagingHosts/); only WSL is unsupported.</b> <a href="https://code.claude.com/docs/en/chrome">Claude Code docs: Chrome</a></li><li><b>Google Chrome stable is in Google's apt repo for amd64 and arm64. Chromium is not an option: Google Sync is off for third-party builds.</b> <a href="https://dl.google.com/linux/chrome/deb/">Google apt repo</a></li><li><b>Chrome Remote Desktop ships amd64 only, so it cannot be the one take-over tool.</b> <a href="https://remotedesktop.google.com/">Chrome Remote Desktop</a></li><li><b>Computer use is not available on Linux, in the CLI or the Linux desktop beta. Claude drives the browser through Claude in Chrome.</b> <a href="https://code.claude.com/docs/en/desktop-linux">Claude Code docs: Desktop on Linux</a></li><li><b>Claude Desktop for Linux (beta) has Cowork and Dispatch, but Cowork needs KVM, so it is optional.</b> <a href="https://code.claude.com/docs/en/desktop-linux">Claude Code docs: Desktop on Linux</a></li></ul>
+<h2 style="margin:18px 0 8px">Read in this order</h2><p>Each card opens a frame. Start with the diagrams, then play the phone flows.</p><h2 style="margin:14px 0 6px">Diagrams</h2><div class="cards"><a class="card" href="V5-Arch.dc.html"><b>How it works</b><span>Layers: what vendors ship and what claude-node builds</span></a><a class="card" href="V5-Node.dc.html"><b>The node</b><span>Process tree and which ports listen where</span></a><a class="card" href="V5-State.dc.html"><b>Session status</b><span>Running, Idle, Waiting, Offline, Restarting, Signed out</span></a></div><h2 style="margin:14px 0 6px">Architecture</h2><div class="cards"><a class="card" href="V5-Schema.dc.html"><b>Schema</b><span>One sessions table, its fields and keys</span></a><a class="card" href="V5-Seq.dc.html"><b>Sequence: permission to Running</b><span>From a permission request to Running, step by step</span></a><a class="card" href="V5-Endpoints.dc.html"><b>Endpoints</b><span>Four endpoints and when each is called</span></a></div><h2 style="margin:14px 0 6px">Parity and edge cases</h2><div class="cards"><a class="card" href="V5-Parity.dc.html"><b>Linux parity</b><span>What the phone gets, compared with the laptop</span></a><a class="card" href="V5-Edge.dc.html"><b>Edge cases</b><span>Six edge cases with evidence and fix</span></a></div><h2 style="margin:14px 0 6px">Screens</h2><div class="cards"><a class="card" href="V5-P-Board.dc.html"><b>Board</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-Waiting.dc.html"><b>Session waiting</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-Allowed.dc.html"><b>Session allowed</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-Chrome.dc.html"><b>Session using Chrome</b><span>Phone screen</span></a><a class="card" href="V5-P-Chrome-2FA.dc.html"><b>Session needs a code</b><span>Phone screen</span></a><a class="card" href="V5-P-VNC.dc.html"><b>VNC over Tailscale</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-Resumed.dc.html"><b>Session resumed</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-New.dc.html"><b>New session (send a task)</b><span>Phone screen</span></a><a class="card" href="V5-P-Board-Offline.dc.html"><b>Board offline</b><span>Phone screen</span></a><a class="card" href="V5-P-Board-Restarting.dc.html"><b>Board restarting</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-ChromeOff.dc.html"><b>Chrome not connected</b><span>Phone screen</span></a><a class="card" href="V5-P-Board-SignedOut.dc.html"><b>Board signed out</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-Keyring.dc.html"><b>Keyring locked</b><span>Phone screen</span></a><a class="card" href="V5-P-VNC-Keyring.dc.html"><b>VNC keyring unlock</b><span>Phone screen</span></a><a class="card" href="V5-P-Code-Verify.dc.html"><b>Google verify device</b><span>Phone screen</span></a><a class="card" href="V5-P-VNC-Verify.dc.html"><b>VNC verify</b><span>Phone screen</span></a><a class="card" href="V5-C-Board.dc.html"><b>Board desktop</b><span>Desktop screen</span></a></div><h2 style="margin:14px 0 6px">Playable flows</h2><div class="cards"><a class="card" href="V5-Happy-Board.dc.html"><b>Happy path 1: phone sees Waiting and allows</b><span>Playable happy path</span></a><a class="card" href="V5-Happy-Chrome.dc.html"><b>Happy path 2: Claude uses your Chrome</b><span>Playable happy path</span></a><a class="card" href="V5-Happy-VNC.dc.html"><b>Happy path 3: take over over VNC for 2FA</b><span>Playable happy path</span></a><a class="card" href="V5-Edge-Offline.dc.html"><b>Edge: node offline</b><span>Playable edge case</span></a><a class="card" href="V5-Edge-Crash.dc.html"><b>Edge: Remote Control unit exited</b><span>Playable edge case</span></a><a class="card" href="V5-Edge-ChromeOff.dc.html"><b>Edge: Chrome closed</b><span>Playable edge case</span></a><a class="card" href="V5-Edge-SignedOut.dc.html"><b>Edge: claude.ai sign-in expired</b><span>Playable edge case</span></a><a class="card" href="V5-Edge-Keyring.dc.html"><b>Edge: keyring locked after reboot</b><span>Playable edge case</span></a><a class="card" href="V5-Edge-Verify.dc.html"><b>Edge: Google asks to verify the device</b><span>Playable edge case</span></a></div><h2 style="margin:14px 0 6px">Design</h2><div class="cards"><a class="card" href="V5-Design.dc.html"><b>Design: colours and type</b><span>Colours and type, and where they come from</span></a></div><h2 style="margin:14px 0 6px">Decisions, plan, limits</h2><div class="cards"><a class="card" href="V5-Decisions.dc.html"><b>Decisions</b><span>D1 first node, D2 screen, D3 Chrome profile</span></a><a class="card" href="V5-Kept.dc.html"><b>Kept, back, dropped</b><span>What v5 keeps from v4, brings back from v3, and drops</span></a><a class="card" href="V5-Plan.dc.html"><b>Plan</b><span>Phases 0 to 4, each with a check</span></a><a class="card" href="V5-Limits.dc.html"><b>Limits</b><span>Limits and open questions</span></a></div><h2 style="margin:14px 0 6px">History</h2><div class="cards"><a class="card" href="V5-History.dc.html"><b>History</b><span>What changed on each version</span></a></div><h2 style="margin:14px 0 6px">Older versions</h2><div class="cards"><a class="card hist" href="#page-v4"><b>v4 Laptop node</b><span>2026-11-28. Superseded by v5.</span></a><a class="card hist" href="#page-v3"><b>v3 Sessions console</b><span>2026-11-23. Superseded.</span></a><a class="card hist" href="#page-v2"><b>v2 Proxmox console</b><span>2026-11-23. Archive.</span></a><a class="card hist" href="#page-v1"><b>v1 First design</b><span>2026-11-23. Archive.</span></a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

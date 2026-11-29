@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Plan</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.d-col{max-width:1120px;margin:0 auto;padding:40px 48px 64px;font:400 15px/24px var(--ui);color:var(--ink)}
+.d-col *{box-sizing:border-box}
+.d-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.d-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:13px}
+.d-nav a.on{background:var(--surface-3);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.d-kick{font:500 12px/16px var(--mono);color:var(--ink-3);letter-spacing:.02em}
+.d-col h1{font-size:28px;line-height:34px;margin:8px 0 8px;font-weight:700;letter-spacing:-.01em}
+.d-lead{font-size:16px;line-height:25px;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
+.d-col h2{font-size:18px;line-height:26px;font-weight:600;margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.d-col h3{font-size:15px;line-height:22px;font-weight:600;margin:22px 0 6px}
+.d-col p{margin:0 0 12px;color:var(--ink-2);max-width:74ch}
+.d-col ul,.d-col ol{margin:0 0 12px;padding-left:22px;color:var(--ink-2);max-width:78ch}
+.d-col li{margin:0 0 4px}
+.d-col a{color:var(--ink);text-underline-offset:2px}
+.d-col code{font:400 13px/18px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.d-col b,.d-col strong{color:var(--ink);font-weight:600}
+.d-muted{color:var(--ink-3)}
+.d-box{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;min-width:0}
+.d-box>:last-child{margin-bottom:0}
+.d-box h3:first-child{margin-top:0}
+.d-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;background:var(--surface-1)}
+table.d-t{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:20px}
+.d-t th{text-align:left;font:600 11px/16px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line-strong);background:var(--surface-2);white-space:nowrap}
+.d-t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.d-t tr:last-child td{border-bottom:0}
+.d-t td:first-child{color:var(--ink)}
+.d-t td.m{font-family:var(--mono);font-size:12.5px}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}
+.d-grid>.d-box{margin:0}
+.d-sw{display:block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line-strong)}
+.d-dot{display:inline-block;width:9px;height:9px;border-radius:9px;vertical-align:0}
+.d-status{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.d-do,.d-dont{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.d-do h3,.d-dont h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.d-do ul,.d-dont ul{margin:0;padding-left:20px}
+.d-hero{background:var(--surface-0);border:1px solid var(--line-strong);border-radius:10px;padding:16px;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;font:400 13px/18px var(--ui)}
+.d-hero .tree{border:1px solid var(--line);border-radius:8px;border-right:1px solid var(--line)}
+.d-hero .tree ul{padding:6px 0}
+.d-hero .term{background:var(--surface-0);color:var(--ink-2);flex:none}
+.d-hero .term .p{color:var(--success)}.d-hero .term .d{color:var(--ink-3)}
+.d-hero .term .cur{background:var(--ink)}
+.d-hero a.hbtn,.d-hero button.hbtn{text-decoration:none;cursor:pointer;font-family:var(--ui)}
+.d-ask{border:1px solid var(--warning);background:var(--warning-soft);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.d-swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.d-swc{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:18px}
+.d-swc .b{height:72px;border-bottom:1px solid var(--line)}
+.d-swc .i{padding:8px 10px;color:var(--ink-2)}
+.d-swc .i b{display:block;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.d-story{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.d-story h3{margin:0 0 8px;font-size:15px;line-height:22px;display:flex;gap:10px;align-items:baseline}
+.d-story h3 .n{font:600 12px/20px var(--mono);color:var(--ink-3);flex:none;min-width:30px}
+.d-story ul{margin:0 0 10px;padding-left:20px}
+.d-story .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink-3);padding-top:8px;border-top:1px solid var(--line)}
+.d-story .meta a{display:inline-flex;align-items:center;min-height:28px}
+.d-layer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-layer .l{font:600 11px/16px var(--ui);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;width:90px;flex:none}
+.d-bx{border:1px solid var(--line-strong);border-radius:6px;padding:4px 9px;font-size:13px;line-height:18px;background:var(--surface-2);color:var(--ink)}
+.d-bx.built{border-color:var(--success)}
+.d-bx.add{border-style:dashed;border-color:var(--ink-2)}
+.d-arrow{text-align:center;color:var(--ink-3);font-size:12px;line-height:18px;padding:2px 0}
+.d-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px;counter-reset:s}
+.d-flow>div{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-flow>div::before{counter-increment:s;content:counter(s);font:600 12px/22px var(--mono);width:24px;height:24px;border-radius:6px;text-align:center;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
+.d-flow .who{font:600 11px/16px var(--ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.d-flow span.s{font-size:14px;line-height:20px;color:var(--ink-2)}
+.d-phase{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 10px}
+.d-phase.now{border-color:var(--ink-2)}
+.d-phase .n{font:700 22px/26px var(--mono);color:var(--ink-3)}
+.d-phase h3{margin:0 0 4px}
+.d-phase p{margin:0 0 6px}
+.d-src{columns:2 340px;column-gap:24px;padding:0;list-style:none;font-size:13px;line-height:20px}
+.d-src li{margin:0 0 6px;break-inside:avoid}
+.d-src a{overflow-wrap:anywhere}
+@media (max-width:600px){
+ .d-col{padding:24px 16px 48px}
+ .d-col h1{font-size:24px;line-height:30px}
+ .d-pair,.d-hero{grid-template-columns:1fr}
+ .d-layer .l{width:100%}
+ .d-phase{grid-template-columns:1fr}
+ .d-nav a,.d-col .d-btn{min-height:44px}
+ .d-story .meta a{min-height:44px}
+}
+</style>
+</helmet>
+<div class="c-root" style="width:100%;min-height:100%;overflow:visible" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v4"><div class="d-col">
+<nav class="d-nav" aria-label="Design pages"><a href="Stories.dc.html">User stories</a><a href="Spec.dc.html">Design spec</a><a href="Direction.dc.html">Visual direction</a><a href="Plan.dc.html" class="on" aria-current="page">Plan</a></nav>
+<header><div class="d-kick">claude-node · Plan · 2026-11-23</div><h1>Plan</h1><p class="d-lead">The whole claude-node plan: what it is, how it is built, where it runs, what Mehdi sees, and the phases to get there.</p></header>
+<div class="d-box" role="note" style="border-color:var(--line-strong);background:var(--surface-2)"><p><b>Status.</b> Design stage. No code yet. Waits on Mehdi's yes on the design.</p></div><div class="d-box"><p><b>Bottom line.</b> Not a custom distro. Stock Ubuntu Server 24.04 plus a cloud-init seed (one setup file that configures a fresh machine) turns a Pi, an old PC or a free Oracle VM into a node in about 10 minutes.</p><ul><li>A full Linux machine: terminal, SSH, install anything (apt, npm, Docker), run claude-sync, gh-runners, any service.</li><li>A real browser Mehdi can watch and take over to sign in; sign-ins are kept.</li><li>A Proxmox-style console for <b>Claude sessions</b>: a tree of node &gt; sessions &gt; workers and shells, each showing running, idle or waiting on Mehdi. Read a chat, prompt it, answer it, start a new one, stop or delete one, open its shell, watch the browser.</li><li>Built on CloudCLI (open source, 14.7k stars) plus Claude Code's own <code>claude agents</code> supervisor and hooks; only the tree, workers-as-items and the browser tab are new.</li><li>Runs anywhere from one cloud-init file: a Multipass VM on a Windows PC (fixed CPU, RAM, disk), WSL, a cloud VM or bare metal. Later: one cluster page for every node.</li><li>Almost everything is existing tools. Home-made parts: the seed file and the units (already built), plus a small plugin and fork patch on CloudCLI later.</li><li>Best first host: Oracle Always Free A1 ($0, 12 GB RAM).</li></ul><p>The screens are in the design: <a href="C-Node.dc.html">C-Node</a>, <a href="C-Waiting.dc.html">C-Waiting</a>, <a href="C-Cluster.dc.html">C-Cluster</a>. Stories: <a href="Stories.dc.html">Stories</a>. Reasons: <a href="Spec.dc.html">Spec</a>.</p></div><h2 id="s1">1 · What it is</h2><h3 style="margin-top:0">An always-on Remote Control box that is also a normal computer</h3><div class="d-grid"><div class="d-box"><h3>Always on</h3><p>Claude Code runs as <code>claude remote-control</code> under systemd (Linux's service manager). It restarts itself and shows up in the Claude app on the phone, ready for new sessions.</p></div><div class="d-box"><h3>Mechanical work lives here</h3><p>Errands, CI jobs, browser chores, nightly exports. The laptop and desktop stay free.</p></div><div class="d-box"><h3>Fully open</h3><p>Not a locked appliance. Mehdi or Claude installs whatever is needed, exactly as on any Ubuntu box. Updates come from Canonical.</p></div></div><h2 id="s2">2 · How it is built</h2><h3 style="margin-top:0">Layers, bottom to top</h3><p><span class="d-bx" style="margin-right:8px">existing tool, used as is</span><span class="d-bx built" style="margin-right:8px">claude-node, already built (green edge)</span><span class="d-bx add">to add (dashed edge)</span></p><div role="group" aria-label="Architecture: hardware, stock Ubuntu, claude-node seed, services, Tailscale, phone and laptop" style="display:flex;flex-direction:column;gap:6px;margin:0 0 12px"><div class="d-layer"><span class="l">Reach</span><span class="d-bx">Claude app (sessions)</span><span class="d-bx add">Sessions console (CloudCLI + tree)</span><span class="d-bx">Remote Control on the phone</span><span class="d-bx">SSH from laptop</span><span class="d-bx">Decisions app</span></div><div class="d-arrow">↑ only over the tailnet, no public ports</div><div class="d-layer"><span class="l">Network</span><span class="d-bx">Tailscale + Tailscale Serve (HTTPS)</span></div><div class="d-layer"><span class="l">Services</span><span class="d-bx built">Remote Control unit</span><span class="d-bx add">Chromium (linuxserver/chromium) + Playwright MCP</span><span class="d-bx add">CloudCLI server + <code>claude agents</code> supervisor + hooks</span><span class="d-bx built">gh-runners join</span><span class="d-bx">claude-sync</span><span class="d-bx">anything Mehdi installs</span></div><div class="d-layer"><span class="l">Setup</span><span class="d-bx built">cloud-init seed + install.sh</span><span class="d-bx built">USB autoinstall</span><span class="d-bx built">Pi guide</span></div><div class="d-layer"><span class="l">OS</span><span class="d-bx">Ubuntu Server 24.04 LTS, stock</span></div><div class="d-layer"><span class="l">Hardware</span><span class="d-bx">Oracle A1 VM</span><span class="d-bx">Multipass VM on Windows</span><span class="d-bx">WSL</span><span class="d-bx">Old PC</span><span class="d-bx">Pi 5 (8 GB+)</span><span class="d-bx">Home server</span></div></div><p class="d-muted">Why not NixOS, Ubuntu Core or a custom image? Ubuntu Core allows only confined snaps (no apt), so Claude could not install tools. NixOS has a small developer pool. A custom image means running a build pipeline and owning its security updates. The official image plus a seed needs none of that.</p><h2 id="s3">3 · Workflow</h2><h3 style="margin-top:0">From a blank machine to results on the phone</h3><div class="d-flow"><div><span class="who">Mehdi</span><b>Flash or paste</b><span class="s">Pi Imager or a USB stick, or paste the seed into Oracle's "cloud-init" box.</span></div><div><span class="who">Node</span><b>Boots and installs</b><span class="s">Claude Code, Tailscale, the browser, the sessions console and the units. About 8 min.</span></div><div><span class="who">Mehdi</span><b>Two sign-ins, once</b><span class="s">Approve Tailscale, then <code>claude /login</code>. Tokens never leave the node.</span></div><div><span class="who">Claude</span><b>Shows on the phone</b><span class="s">The node appears in the Claude app. Start a session there.</span></div><div><span class="who">Claude</span><b>Does the work</b><span class="s">Terminal, installs, browser, CI. Asks through Decisions when it needs Mehdi.</span></div><div><span class="who">Claude</span><b>Results land</b><span class="s">PRs, issues, vault notes, a Decisions "Result:" item.</span></div></div><div class="d-box"><h3>Example: "set up claude-sync and gh-runners there"</h3><p>In a session on the node, Claude runs the claude-sync installer and the gh-runners join code in the terminal, enables both as user services, and checks them in the session's shell tab. If a site needs a sign-in, the browser shows it and Mehdi taps <b>Take over</b>, types the password or code, and hands back.</p></div><h2 id="s4">4 · Browsing</h2><h3 style="margin-top:0">One real Chromium that Claude drives and Mehdi can take over</h3><ul><li><b>Browser:</b> the <code>linuxserver/chromium</code> container (arm64 and x86). The profile lives in <code>/config</code>, so sign-ins survive restarts.</li><li><b>Claude's hands:</b> Playwright MCP (Microsoft, 40k stars) attached with <code>--cdp-endpoint</code> to that same browser.</li><li><b>Mehdi's eyes:</b> the container's built-in Selkies web view, served only on the tailnet via Tailscale Serve. Mehdi watches, and taps to type passwords or 2FA.</li></ul><div class="d-scroll"><table class="d-t"><thead><tr><th>Option</th><th>Cost</th><th>Keeps sign-ins</th><th>Take over</th><th>Verdict</th></tr></thead><tbody><tr><td>linuxserver/chromium + Playwright MCP</td><td>$0</td><td>Yes, on disk</td><td>Yes, web view</td><td><span class="pill ok">Pick</span></td></tr><tr><td>KasmVNC on the host</td><td>$0</td><td>Yes</td><td>Yes</td><td><span class="pill info">Fallback, no Docker</span></td></tr><tr><td>neko (WebRTC)</td><td>$0</td><td>Yes</td><td>Best handoff</td><td><span class="pill warn">More setup (UDP ports)</span></td></tr><tr><td>Claude in Chrome on the node</td><td>Plan</td><td>Yes</td><td>Needs a desktop</td><td><span class="pill warn">Untested headless</span></td></tr><tr><td>Browserbase (hosted)</td><td>$20/mo for 100 h</td><td>Yes (Contexts)</td><td>Live view</td><td><span class="pill bad">Only if a box can't run Chromium</span></td></tr><tr><td>Browserless, Steel, Anchor</td><td>$25–250/mo</td><td>Partly</td><td>Partly</td><td><span class="pill bad">No</span></td></tr></tbody></table></div><h2 id="s5">5 · Hosting</h2><h3 style="margin-top:0">Where a node can run</h3><p>Claude Code needs 4 GB RAM at minimum; with Chromium, plan for 8 GB or more.</p><div class="d-scroll"><table class="d-t"><thead><tr><th>Host</th><th>Cost</th><th>Size</th><th>Catch</th><th>Verdict</th></tr></thead><tbody><tr><td>Oracle Always Free A1</td><td>$0</td><td>2 OCPU / 12 GB, arm64</td><td>Capacity errors at signup. Reclaimed if CPU, network and memory stay under 20% for 7 days; the browser keeps memory above that.</td><td><span class="pill ok">First node</span></td></tr><tr><td>Old PC at home</td><td>≈ $4–8/mo power (30–60 W at 18¢/kWh, estimate)</td><td>Whatever it has</td><td>Power cuts; off when unplugged.</td><td><span class="pill ok">Second node</span></td></tr><tr><td>Raspberry Pi 5</td><td>8 GB ≈ $175; 16 GB $305–385 after the Nov price rise</td><td>arm64</td><td>No longer cheap; 4 GB is too small.</td><td><span class="pill warn">Only if already owned</span></td></tr><tr><td>Hetzner CAX21</td><td>€10.99/mo</td><td>4 vCPU / 8 GB</td><td>Out of stock today.</td><td><span class="pill info">Paid fallback</span></td></tr><tr><td>Google e2-micro, AWS credits</td><td>$0 for a while</td><td>1 GB, or credits for 6 months</td><td>Too small or temporary.</td><td><span class="pill bad">No</span></td></tr></tbody></table></div><h2 id="s5b">5b · Packaging</h2><h3 style="margin-top:0">One setup file, any box, fixed resources</h3><p>Mehdi wants any machine, a Windows PC included, to give claude-node a set slice of CPU, RAM and disk. The standard way: one <code>#cloud-config</code> file on official Ubuntu, which every option below reads. No custom image to maintain.</p><div class="d-scroll"><table class="d-t"><thead><tr><th>Where</th><th>How it starts</th><th>Limits</th><th>Verdict</th></tr></thead><tbody><tr><td>Windows PC</td><td><code>multipass launch 24.04 --cloud-init claude-node.yaml --cpus 4 --memory 8G --disk 80G</code></td><td>Per node, hard caps. Works on Windows Home (Hyper-V/HCS).</td><td><span class="pill ok">Pick for Windows</span></td></tr><tr><td>Windows PC, light</td><td>Ubuntu on WSL reads <code>%USERPROFILE%\.cloud-init\&lt;name&gt;.user-data</code></td><td><code>.wslconfig</code> memory, processors, disk; shared by every WSL distro.</td><td><span class="pill info">Option, shared limits</span></td></tr><tr><td>Cloud VM</td><td>Paste the file into the provider's cloud-init box</td><td>The VM size</td><td><span class="pill ok">Oracle A1 first</span></td></tr><tr><td>Old PC, Pi</td><td>USB autoinstall or Pi Imager (built)</td><td>The whole machine</td><td><span class="pill ok">Yes</span></td></tr><tr><td>Docker</td><td>Not as a full node</td><td>(CPU and RAM only, no disk cap)</td><td><span class="pill bad">No</span></td></tr></tbody></table></div><p class="d-muted">Why not Docker for the whole node: no systemd and no cloud-init inside, no disk cap, and Claude could not install system services the way it can on a real Ubuntu. Docker stays where it fits: the Chromium container and CloudCLI's own image run inside the node. Tailscale runs inside the VM or WSL itself (not also on the Windows host for the same node). Ubuntu 26.04 LTS is out; the repo stays on 24.04 until the seed is tested on 26.04.</p><p class="d-muted">Continued in <a href="Plan-2.dc.html">Plan, part 2: setup fit, interface, roadmap, risks</a>.</p>
+</div></div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

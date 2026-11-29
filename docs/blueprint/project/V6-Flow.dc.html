@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sign-in sync: flow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.v4{box-sizing:border-box;color:var(--ink);font:400 13px/19px var(--ui);background:var(--surface-0)}
+.v4 h1{margin:0;font:600 26px/32px var(--ui);letter-spacing:-.01em}
+.v4 h2{margin:0 0 8px;font:600 16px/22px var(--ui)}
+.v4 p{margin:0;color:var(--ink-2)}
+.v4 a{color:var(--info)}
+.v4 code{font:500 12px/16px var(--mono);color:var(--ink)}
+.meta{font:500 11px/16px var(--mono);color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pad{padding:28px 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--ink)!important;text-decoration:none;min-height:96px}
+.card b{font:600 14px/19px var(--ui)}.card span{font-size:12px;line-height:17px;color:var(--ink-2)}
+.card.hist{border-style:dashed}
+.tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
+.tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
+.tbx th{text-align:left;font:600 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbx tr:last-child td{border-bottom:0}
+.tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
+.tg.y{background:var(--success-soft);color:var(--success)}
+.tg.n{background:var(--danger-soft);color:var(--danger)}
+.tg.u{background:var(--warning-soft);color:var(--warning)}
+.tg.z{background:var(--surface-2);color:var(--ink-2)}
+.tg.i{background:var(--info-soft);color:var(--info)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
+.bx .who{display:block;font:600 9px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx b{display:block;font:600 12px/15px var(--ui)}
+.bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
+.bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
+.bx.k-rs{border:2px dashed var(--ink-2);background:var(--surface-2)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 10px/14px var(--mono);color:var(--ink-3)}
+.lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
+.lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
+.dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
+.dcard b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.sc{box-sizing:border-box;padding:28px 32px;background:var(--surface-0);color:var(--ink);font:400 13px/19px var(--ui);overflow:hidden}
+.sc ol{margin:14px 0 0;padding-left:22px}
+.sc li{margin:0 0 9px}
+.sc li a{font-weight:600;color:var(--info)}
+.sc li span{display:block;color:var(--ink-2);font-size:12px;line-height:17px}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.colx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px}
+.colx h2{display:flex;align-items:center;gap:8px}
+.colx ul{margin:0;padding-left:18px;color:var(--ink-2)}.colx li{margin:0 0 6px}
+.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px;position:relative}
+.ph .no{font:700 11px/1 var(--mono);color:var(--ink-2)}
+.ph .ck{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:17px;color:var(--ink-2)}
+.tok{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid var(--line-strong);vertical-align:middle}
+.m{font:500 11px/15px var(--mono)}
+.ph b{display:block;margin:6px 0 4px;font:600 13px/17px var(--ui)}
+.ph p{font-size:12px;line-height:17px}
+.b-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;background:var(--surface-1);margin-bottom:8px}
+.b-row.w{border-left-color:var(--warning);background:var(--warning-soft)}
+.b-row.r{border-left-color:var(--info)}
+.b-row.x{opacity:.55}
+.b-row .t1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.b-row .t1 b{font:600 14px/18px var(--ui)}
+.b-row .t2{color:var(--ink-2);font-size:12px;line-height:17px}
+.b-row .hbtn{justify-content:center;height:36px;text-decoration:none}
+.bn{display:flex;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;font-size:12px;line-height:17px}
+.bn.w{background:var(--warning-soft);border-color:var(--line-strong)}.bn.b{background:var(--danger-soft);border-color:var(--line-strong)}.bn.i{background:var(--info-soft);border-color:var(--line-strong)}.bn.g{background:var(--surface-2)}
+.sbtn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)!important;text-decoration:none;font:500 14px/1 var(--ui);margin-top:8px}
+.sbtn.p{background:var(--accent);color:var(--on-accent)!important;border-color:var(--accent);font-weight:600}
+.sbtn.d{color:var(--danger)!important}
+</style>
+</helmet>
+<div class="v4" data-page="v6" data-created="2026-11-28" data-updated="2026-11-28" data-status="current" data-diagram="flow" style="width:1240px;height:800px;overflow:hidden;position:relative"><h1 style="position:absolute;left:24px;top:22px">Sign-in sync: desktop to node</h1>
+<p style="position:absolute;left:24px;top:62px;width:1190px">The Windows desktop (desktop-mehdi-1) is the source of truth and the giver. Its hub is served on the tailnet; each claude-node runs Chrome with the chrome-session-sync extension as a receiver. Open <a href="V6-Happy.dc.html">the playable walk-through</a> to step through it. Status: current. Updated 2026-11-28.</p>
+<div data-legend style="position:absolute;left:24px;top:112px;display:flex;gap:16px;font-size:11px;color:var(--ink-2);align-items:center"><span><i style="display:inline-block;width:14px;height:10px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface-1);vertical-align:middle"></i> Existing part (Chrome, Tailscale)</span><span><i style="display:inline-block;width:14px;height:10px;border:2px solid var(--ink-2);background:var(--surface-2);border-radius:3px;vertical-align:middle"></i> chrome-session-sync (receiver role not built yet)</span><span><i style="display:inline-block;width:14px;height:10px;border:2px solid var(--danger);background:var(--danger-soft);border-radius:3px;vertical-align:middle"></i> Edge case, each its own state</span></div>
+<div class="lane" data-lane="Desktop (desktop-mehdi-1, giver)" style="top:150px"><span>Desktop: desktop-mehdi-1, giver, source of truth</span></div><div class="lane" data-lane="Hub on the tailnet" style="top:270px"><span>Hub: Tailscale Serve :8445</span></div><div class="lane" data-lane="Node (receiver)" style="top:390px"><span>Node: claude-node-vm, receiver</span></div><div class="lane" data-lane="Edge cases" style="top:510px"><span>Edge cases</span></div>
+<svg role="img" aria-label="The desktop extension watches the listed sites, encrypts their cookies, uploads to the hub over the tailnet, the node's extension pulls, decrypts and sets them, and the site opens signed in" style="position:absolute;left:0;top:0;pointer-events:none" width="1240" height="800" viewBox="0 0 1240 800"><defs><marker id="a6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink-3)"/></marker></defs><path d="M330 204 L358 204" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a6)"/><path d="M530 204 L558 204" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a6)"/><path d="M645 250 L645 278" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a6)"/><path d="M645 370 L645 398" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a6)"/><path d="M730 444 L758 444" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a6)"/><path d="M930 444 L958 444" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a6)"/></svg>
+<div class="bx " data-node="s1" data-n="1" style="left:160px;top:158px;width:170px;height:92px"><span class="nn">1</span><span class="who">Desktop Chrome</span><b>Sign in as usual</b><span class="sub">Normal sign-in to an allowed site</span></div><div class="bx k-new" data-node="s2" data-n="2" style="left:360px;top:158px;width:170px;height:92px"><span class="nn">2</span><span class="who">Extension (giver)</span><b>Watch the per-site list</b><span class="sub">Only listed sites' cookies</span></div><div class="bx k-new" data-node="s3" data-n="3" style="left:560px;top:158px;width:170px;height:92px"><span class="nn">3</span><span class="who">Extension (giver)</span><b>Encrypt in the browser</b><span class="sub">AES-256-GCM, key never leaves</span></div><div class="bx k-new" data-node="s4" data-n="4" style="left:560px;top:278px;width:170px;height:92px"><span class="nn">4</span><span class="who">Hub</span><b>Store one blob + revision</b><span class="sub">Node hub 127.0.0.1:8787, HTTPS by Tailscale Serve</span></div><div class="bx k-new" data-node="s5" data-n="5" style="left:560px;top:398px;width:170px;height:92px"><span class="nn">5</span><span class="who">Extension (receiver)</span><b>Pull every 5 min</b><span class="sub">Node's own Chrome, loaded unpacked</span></div><div class="bx k-new" data-node="s6" data-n="6" style="left:760px;top:398px;width:170px;height:92px"><span class="nn">6</span><span class="who">Extension (receiver)</span><b>Decrypt and set cookies</b><span class="sub">Newer local cookie is kept</span></div><div class="bx k-ok" data-node="s7" data-n="7" style="left:960px;top:398px;width:170px;height:92px"><span class="nn">7</span><span class="who">Node Chrome</span><b>Site opens signed in</b><span class="sub">No sign-in on the node</span></div>
+<div class="bx k-bad" data-node="e1" data-n="8" data-edge style="left:160px;top:518px;width:180px;height:92px"><span class="nn">8</span><span class="who">Edge 1</span><b><a href="V6-E1.dc.html">Site not on the list</a></b><span class="sub">Skipped</span></div><div class="bx k-bad" data-node="e2" data-n="9" data-edge style="left:360px;top:518px;width:180px;height:92px"><span class="nn">9</span><span class="who">Edge 2</span><b><a href="V6-E2.dc.html">Google / Workspace</a></b><span class="sub">DBSC-bound, no transfer</span></div><div class="bx k-bad" data-node="e3" data-n="10" data-edge style="left:560px;top:518px;width:180px;height:92px"><span class="nn">10</span><span class="who">Edge 3</span><b><a href="V6-E3.dc.html">Desktop or hub offline</a></b><span class="sub">Node keeps last cookies</span></div><div class="bx k-bad" data-node="e4" data-n="11" data-edge style="left:760px;top:518px;width:180px;height:92px"><span class="nn">11</span><span class="who">Edge 4</span><b><a href="V6-E4.dc.html">Pairing code expired</a></b><span class="sub">Node not paired</span></div><div class="bx k-bad" data-node="e5" data-n="12" data-edge style="left:960px;top:518px;width:180px;height:92px"><span class="nn">12</span><span class="who">Edge 5</span><b><a href="V6-E5.dc.html">Cannot decrypt / older blob</a></b><span class="sub">Refused, never overwritten</span></div>
+<div class="dcard" data-card="why" style="left:24px;top:650px;width:392px;height:130px"><b>Why this shape</b>Chrome Sync never syncs cookies. The cookies are encrypted in the browser, so the hub never sees a name, value or key; one 32-byte key is carried by the owner and one-time codes pair each device. Source: <a href="https://github.com/MehdiMamas/chrome-session-sync">README</a>.</div><div class="dcard" data-card="never-assumed" style="left:424px;top:650px;width:392px;height:130px"><b>Never assumed</b>Giver and receiver roles are not built: today every paired device can write to the hub. Open issue <a href="https://github.com/MehdiMamas/chrome-session-sync/issues/1">chrome-session-sync#1</a>.</div><div class="dcard" data-card="to-verify" style="left:824px;top:650px;width:392px;height:130px"><b>TO VERIFY</b>Nothing here has run on the node. Loading the extension unpacked in the node's Chrome, the receiver role and a signed-in site on the node are plan steps 2 to 4.</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

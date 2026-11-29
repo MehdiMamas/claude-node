@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Session status</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.v4{box-sizing:border-box;color:var(--ink);font:400 13px/19px var(--ui);background:var(--surface-0)}
+.v4 h1{margin:0;font:600 26px/32px var(--ui);letter-spacing:-.01em}
+.v4 h2{margin:0 0 8px;font:600 16px/22px var(--ui)}
+.v4 p{margin:0;color:var(--ink-2)}
+.v4 a{color:var(--info)}
+.v4 code{font:500 12px/16px var(--mono);color:var(--ink)}
+.meta{font:500 11px/16px var(--mono);color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pad{padding:28px 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--ink)!important;text-decoration:none;min-height:96px}
+.card b{font:600 14px/19px var(--ui)}.card span{font-size:12px;line-height:17px;color:var(--ink-2)}
+.card.hist{border-style:dashed}
+.tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
+.tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
+.tbx th{text-align:left;font:600 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbx tr:last-child td{border-bottom:0}
+.tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
+.tg.y{background:var(--success-soft);color:var(--success)}
+.tg.n{background:var(--danger-soft);color:var(--danger)}
+.tg.u{background:var(--warning-soft);color:var(--warning)}
+.tg.z{background:var(--surface-2);color:var(--ink-2)}
+.tg.i{background:var(--info-soft);color:var(--info)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
+.bx .who{display:block;font:600 9px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx b{display:block;font:600 12px/15px var(--ui)}
+.bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
+.bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
+.bx.k-rs{border:2px dashed var(--ink-2);background:var(--surface-2)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 10px/14px var(--mono);color:var(--ink-3)}
+.lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
+.lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
+.dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
+.dcard b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.sc{box-sizing:border-box;padding:28px 32px;background:var(--surface-0);color:var(--ink);font:400 13px/19px var(--ui);overflow:hidden}
+.sc ol{margin:14px 0 0;padding-left:22px}
+.sc li{margin:0 0 9px}
+.sc li a{font-weight:600;color:var(--info)}
+.sc li span{display:block;color:var(--ink-2);font-size:12px;line-height:17px}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.colx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px}
+.colx h2{display:flex;align-items:center;gap:8px}
+.colx ul{margin:0;padding-left:18px;color:var(--ink-2)}.colx li{margin:0 0 6px}
+.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px;position:relative}
+.ph .no{font:700 11px/1 var(--mono);color:var(--ink-2)}
+.ph .ck{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:17px;color:var(--ink-2)}
+.tok{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid var(--line-strong);vertical-align:middle}
+.m{font:500 11px/15px var(--mono)}
+.ph b{display:block;margin:6px 0 4px;font:600 13px/17px var(--ui)}
+.ph p{font-size:12px;line-height:17px}
+.b-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;background:var(--surface-1);margin-bottom:8px}
+.b-row.w{border-left-color:var(--warning);background:var(--warning-soft)}
+.b-row.r{border-left-color:var(--info)}
+.b-row.x{opacity:.55}
+.b-row .t1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.b-row .t1 b{font:600 14px/18px var(--ui)}
+.b-row .t2{color:var(--ink-2);font-size:12px;line-height:17px}
+.b-row .hbtn{justify-content:center;height:36px;text-decoration:none}
+.bn{display:flex;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;font-size:12px;line-height:17px}
+.bn.w{background:var(--warning-soft);border-color:var(--line-strong)}.bn.b{background:var(--danger-soft);border-color:var(--line-strong)}.bn.i{background:var(--info-soft);border-color:var(--line-strong)}.bn.g{background:var(--surface-2)}
+.sbtn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)!important;text-decoration:none;font:500 14px/1 var(--ui);margin-top:8px}
+.sbtn.p{background:var(--accent);color:var(--on-accent)!important;border-color:var(--accent);font-weight:600}
+.sbtn.d{color:var(--danger)!important}
+</style>
+</helmet>
+<div class="v4" data-page="v4" data-created="2026-11-28" data-updated="2026-11-28" data-status="superseded" data-superseded-by="v5" data-diagram="state" style="position:relative;width:830px;height:540px;overflow:hidden"><h1 style="position:absolute;left:30px;top:22px">Session status</h1><p style="position:absolute;left:30px;top:56px;width:770px">Six states. Hooks set the first three: Running on UserPromptSubmit, PostToolUse or PostToolUseFailure; Waiting on PermissionRequest, or on Notification when its matcher is permission_prompt; Idle on Stop. The board decides Offline, Restarting and Signed out. Any state can drop to those three, and all three recover to Idle. Updated 2026-11-28.</p><svg role="img" aria-label="Session status changes: Running to Waiting on a permission request and back to Running after the tool runs; Running to Idle on Stop; Idle to Running on a new prompt. From any state a session can drop to Offline, Restarting or Signed out, and all three return to Idle." style="position:absolute;left:0;top:0;pointer-events:none" width="830" height="540" viewBox="0 0 830 540"><defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink-3)"/></marker></defs><path d="M500 172 L630 172" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M630 208 L500 208" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M330 172 L200 172" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M200 208 L330 208" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><text x="565" y="165" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-2)">PermissionRequest</text><text x="565" y="224" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-2)">PostToolUse</text><text x="265" y="165" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-2)">Stop</text><text x="265" y="224" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-2)">UserPromptSubmit</text><path d="M115 230 L115 275" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path d="M415 230 L415 275" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path d="M715 230 L715 275" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path d="M115 275 L715 275" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path d="M115 275 L115 320" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M415 275 L415 320" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M715 275 L715 320" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M70 320 L70 232" stroke="var(--ink-3)" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#a5)"/><path d="M380 320 L380 300 L160 300 L160 232" stroke="var(--ink-3)" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#a5)"/><path d="M680 320 L680 300 L380 300" stroke="var(--ink-3)" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><text x="135" y="268" text-anchor="start" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-2)">any state</text><text x="270" y="294" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--ink-2)">back to Idle</text></svg><div class="bx " data-node="idle" style="left:30px;top:150px;width:170px;height:80px"><b>Idle</b><span class="sub">Finished, waiting for a task</span></div><div class="bx k-run" data-node="running" style="left:330px;top:150px;width:170px;height:80px"><b>Running</b><span class="sub">Working, nothing needed</span></div><div class="bx k-wait" data-node="waiting" style="left:630px;top:150px;width:170px;height:80px"><b>Waiting</b><span class="sub">Needs you: Allow, a choice, a code</span></div><div class="bx k-bad" data-node="offline" data-edge style="left:30px;top:320px;width:170px;height:80px"><b>Offline</b><span class="sub">Laptop asleep or off. Shows last seen</span></div><div class="bx k-rs" data-node="restarting" data-edge style="left:330px;top:320px;width:170px;height:80px"><b>Restarting</b><span class="sub">RC process exited, the logon task restarts it</span></div><div class="bx k-so" data-node="signed_out" data-edge style="border:2px solid var(--ink-2);left:630px;top:320px;width:170px;height:80px"><b>Signed out</b><span class="sub">Sign in once on the laptop</span></div><div data-legend style="position:absolute;left:30px;top:418px;display:flex;gap:14px;flex-wrap:wrap;width:770px;font-size:11px;color:var(--ink-2);align-items:center"><span><i style="display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;border:2px solid var(--info);background:var(--info-soft)"></i> Running</span><span><i style="display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;border:1px solid var(--line-strong)"></i> Idle</span><span><i style="display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;border:2px solid var(--warning);background:var(--warning-soft)"></i> Waiting (needs you)</span><span><i style="display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;border:2px solid var(--danger);background:var(--danger-soft)"></i> Offline</span><span><i style="display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;border:2px dashed var(--ink-2);background:var(--surface-2)"></i> Restarting</span><span><i style="display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;border:2px solid var(--ink-2)"></i> Signed out</span><span>Solid arrow: moves to. Dashed arrow: recovers to Idle. Labels are the hook that moves it.</span></div><div class="dcard" style="left:30px;top:480px;width:770px;height:40px;padding:8px 12px">Waiting rows sort first and are amber. Colour is for status only, as in v3.</div></div>
+<a href="V5-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v5</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":830,"height":540}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

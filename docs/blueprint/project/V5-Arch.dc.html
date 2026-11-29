@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>How it works</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.v4{box-sizing:border-box;color:var(--ink);font:400 13px/19px var(--ui);background:var(--surface-0)}
+.v4 h1{margin:0;font:600 26px/32px var(--ui);letter-spacing:-.01em}
+.v4 h2{margin:0 0 8px;font:600 16px/22px var(--ui)}
+.v4 p{margin:0;color:var(--ink-2)}
+.v4 a{color:var(--info)}
+.v4 code{font:500 12px/16px var(--mono);color:var(--ink)}
+.meta{font:500 11px/16px var(--mono);color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pad{padding:28px 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--ink)!important;text-decoration:none;min-height:96px}
+.card b{font:600 14px/19px var(--ui)}.card span{font-size:12px;line-height:17px;color:var(--ink-2)}
+.card.hist{border-style:dashed}
+.tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
+.tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
+.tbx th{text-align:left;font:600 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbx tr:last-child td{border-bottom:0}
+.tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
+.tg.y{background:var(--success-soft);color:var(--success)}
+.tg.n{background:var(--danger-soft);color:var(--danger)}
+.tg.u{background:var(--warning-soft);color:var(--warning)}
+.tg.z{background:var(--surface-2);color:var(--ink-2)}
+.tg.i{background:var(--info-soft);color:var(--info)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
+.bx .who{display:block;font:600 9px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx b{display:block;font:600 12px/15px var(--ui)}
+.bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
+.bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
+.bx.k-rs{border:2px dashed var(--ink-2);background:var(--surface-2)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 10px/14px var(--mono);color:var(--ink-3)}
+.lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
+.lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
+.dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
+.dcard b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.sc{box-sizing:border-box;padding:28px 32px;background:var(--surface-0);color:var(--ink);font:400 13px/19px var(--ui);overflow:hidden}
+.sc ol{margin:14px 0 0;padding-left:22px}
+.sc li{margin:0 0 9px}
+.sc li a{font-weight:600;color:var(--info)}
+.sc li span{display:block;color:var(--ink-2);font-size:12px;line-height:17px}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.colx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px}
+.colx h2{display:flex;align-items:center;gap:8px}
+.colx ul{margin:0;padding-left:18px;color:var(--ink-2)}.colx li{margin:0 0 6px}
+.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px;position:relative}
+.ph .no{font:700 11px/1 var(--mono);color:var(--ink-2)}
+.ph .ck{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:17px;color:var(--ink-2)}
+.tok{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid var(--line-strong);vertical-align:middle}
+.m{font:500 11px/15px var(--mono)}
+.ph b{display:block;margin:6px 0 4px;font:600 13px/17px var(--ui)}
+.ph p{font-size:12px;line-height:17px}
+.b-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;background:var(--surface-1);margin-bottom:8px}
+.b-row.w{border-left-color:var(--warning);background:var(--warning-soft)}
+.b-row.r{border-left-color:var(--info)}
+.b-row.x{opacity:.55}
+.b-row .t1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.b-row .t1 b{font:600 14px/18px var(--ui)}
+.b-row .t2{color:var(--ink-2);font-size:12px;line-height:17px}
+.b-row .hbtn{justify-content:center;height:36px;text-decoration:none}
+.bn{display:flex;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;font-size:12px;line-height:17px}
+.bn.w{background:var(--warning-soft);border-color:var(--line-strong)}.bn.b{background:var(--danger-soft);border-color:var(--line-strong)}.bn.i{background:var(--info-soft);border-color:var(--line-strong)}.bn.g{background:var(--surface-2)}
+.sbtn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)!important;text-decoration:none;font:500 14px/1 var(--ui);margin-top:8px}
+.sbtn.p{background:var(--accent);color:var(--on-accent)!important;border-color:var(--accent);font-weight:600}
+.sbtn.d{color:var(--danger)!important}
+</style>
+</helmet>
+<div class="v4" data-page="v5" data-created="2026-11-28" data-updated="2026-11-28" data-status="current" data-diagram="flow" style="position:relative;width:1240px;height:960px;overflow:hidden"><h1 style="position:absolute;left:24px;top:22px">How it works: layers on one Linux node</h1>
+<p style="position:absolute;left:24px;top:62px;width:1190px">claude-node turns a stock Ubuntu Server LTS box into an always-on Claude node. Canonical, Anthropic, Google and Tailscale ship the parts unchanged; claude-node builds the systemd user units, the installer and the needs-you board. A tiny virtual screen (Xvnc) lets Chrome run signed in and lets the owner take over. Status: current. Updated 2026-11-28.</p>
+<div data-legend style="position:absolute;left:24px;top:112px;display:flex;gap:16px;font-size:11px;color:var(--ink-2);align-items:center"><span><i style="display:inline-block;width:14px;height:10px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface-1);vertical-align:middle"></i> Vendor tool, shipped unchanged</span><span><i style="display:inline-block;width:14px;height:10px;border:2px solid var(--ink-2);background:var(--surface-2);border-radius:3px;vertical-align:middle"></i> Built by claude-node (the gap)</span><span><i style="display:inline-block;width:14px;height:10px;border:2px solid var(--danger);background:var(--danger-soft);border-radius:3px;vertical-align:middle"></i> What goes wrong</span></div><div class="lane" data-lane="You: phone or other PC" style="top:150px"><span>You: phone or other PC</span></div><div class="lane" data-lane="Reach: vendor tools, unchanged" style="top:270px"><span>Reach: vendor tools, unchanged</span></div><div class="lane" data-lane="Linux node: Ubuntu Server LTS" style="top:390px"><span>Linux node: Ubuntu Server LTS</span></div><div class="lane" data-lane="claude-node: the gap" style="top:510px"><span>claude-node: the gap</span></div><div class="lane" data-lane="What goes wrong" style="top:630px"><span>What goes wrong</span></div><svg role="img" aria-label="Arrows between layers: the phone reaches claude.ai/code, Tailscale Serve and VNC; Remote Control talks to the server on the node, which reaches Chrome with --chrome; the board gets status from hooks" style="position:absolute;left:0;top:0;pointer-events:none" width="1240" height="960" viewBox="0 0 1240 960"><defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink-3)"/></marker></defs>
+<path d="M360 204 L330 324" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M445 250 L445 278" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M530 204 L600 278" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M245 370 L245 398" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M645 370 L645 398" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M445 370 L445 518" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M245 518 L245 490" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M560 564 L530 564" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><path d="M330 444 L560 444" stroke="var(--ink-3)" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><text x="340" y="436" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)">--chrome</text></svg><div class="bx " data-node="phone" data-n="1" style="left:360px;top:158px;width:170px;height:92px"><span class="nn">1</span><span class="who">Phone</span><b>Open the board</b><span class="sub">Tailscale only, no public port</span></div><div class="bx " data-node="rc" data-n="2" style="left:160px;top:278px;width:170px;height:92px"><span class="nn">2</span><span class="who">Anthropic</span><b>claude.ai/code + Remote Control</b><span class="sub">Chat, prompts, Allow</span></div><div class="bx " data-node="serve" data-n="3" style="left:360px;top:278px;width:170px;height:92px"><span class="nn">3</span><span class="who">Tailscale</span><b>Tailscale Serve</b><span class="sub">Unattended mode, fronts the board</span></div><div class="bx " data-node="vnc" data-n="4" style="left:560px;top:278px;width:170px;height:92px"><span class="nn">4</span><span class="who">Ubuntu package</span><b>TigerVNC Xvnc :1 + Openbox</b><span class="sub">Tailnet address only, VNC password</span></div><div class="bx " data-node="rcserver" data-n="5" style="left:160px;top:398px;width:170px;height:92px"><span class="nn">5</span><span class="who">Anthropic CLI</span><b>claude remote-control --chrome --spawn worktree</b><span class="sub">One server on the node, DISPLAY=:1</span></div><div class="bx " data-node="chrome" data-n="6" style="left:560px;top:398px;width:170px;height:92px"><span class="nn">6</span><span class="who">Google</span><b>Google Chrome stable on :1</b><span class="sub">Synced: extensions, sign-ins, passwords</span></div><div class="bx k-new" data-node="units" data-n="7" style="left:160px;top:518px;width:170px;height:92px"><span class="nn">7</span><span class="who">claude-node</span><b>systemd user units + install.sh</b><span class="sub">Lingering on, restart on exit</span></div><div class="bx k-new" data-node="board" data-n="8" style="left:360px;top:518px;width:170px;height:92px"><span class="nn">8</span><span class="who">claude-node</span><b>Needs-you board</b><span class="sub">Waiting first, links into claude.ai/code</span></div><div class="bx k-new" data-node="hooks" data-n="9" style="left:560px;top:518px;width:170px;height:92px"><span class="nn">9</span><span class="who">claude-node</span><b>Hooks + claude agents --json</b><span class="sub">Running, Idle, Waiting</span></div><div class="bx k-bad" data-node="offline" data-n="10" data-edge style="left:160px;top:638px;width:165px;height:92px"><span class="nn">10</span><span class="who">Failure</span><b>Node offline</b><span class="sub">Board: Offline, last seen</span></div><div class="bx k-bad" data-node="crash" data-n="11" data-edge style="left:335px;top:638px;width:165px;height:92px"><span class="nn">11</span><span class="who">Failure</span><b>RC unit exits</b><span class="sub">Board: Restarting</span></div><div class="bx k-bad" data-node="chromeoff" data-n="12" data-edge style="left:510px;top:638px;width:165px;height:92px"><span class="nn">12</span><span class="who">Failure</span><b>Chrome closed</b><span class="sub">Not connected, fix steps</span></div><div class="bx k-bad" data-node="signedout" data-n="13" data-edge style="left:685px;top:638px;width:165px;height:92px"><span class="nn">13</span><span class="who">Failure</span><b>claude.ai sign-in expired</b><span class="sub">Sign in once on the node</span></div><div class="bx k-bad" data-node="keyring" data-n="14" data-edge style="left:860px;top:638px;width:165px;height:92px"><span class="nn">14</span><span class="who">Failure</span><b>Keyring locked after reboot</b><span class="sub">Unlock it once over VNC</span></div><div class="bx k-bad" data-node="verify" data-n="15" data-edge style="left:1035px;top:638px;width:165px;height:92px"><span class="nn">15</span><span class="who">Failure</span><b>Google asks to verify device</b><span class="sub">Verify once over VNC</span></div><div class="dcard" data-card="why" style="left:24px;top:780px;width:392px;height:140px"><b>Why this shape</b>Chrome needs a display and a profile, and a stock Ubuntu Server has neither. So claude-node adds a tiny virtual screen, systemd user units and a board, and ships none of the vendor parts.</div><div class="dcard" data-card="never-assumed" style="left:424px;top:780px;width:392px;height:140px"><b>Never assumed</b>Chrome Remote Desktop is amd64 only, so it is ruled out. Computer use does not exist on Linux: Claude uses the browser through Claude in Chrome.</div><div class="dcard" data-card="to-verify" style="left:824px;top:780px;width:392px;height:140px"><b>TO VERIFY</b>Claude in Chrome connects through claude remote-control --chrome on :1. The keyring unlocks at boot with no login screen. The units keep --chrome working across restarts. All are phase 0 and 1 checks.</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

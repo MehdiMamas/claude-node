@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Take over the browser</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="h1-node.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div data-page="v1" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v3" style="display:contents"><a href="C-Node.dc.html" style="position:absolute;left:0;right:0;top:0;z-index:999;display:block;padding:6px 12px;background:#33280f;color:#f2b23a;border-bottom:1px solid #f2b23a;font:600 12px/16px IBM Plex Sans,system-ui,sans-serif;text-decoration:none">Superseded by v3 Sessions console on 2026-11-23. Archive copy, kept unchanged. Open v3</a><div style="position:absolute;right:8px;bottom:6px;z-index:50;pointer-events:none;font:600 10px/1 ui-monospace,Menlo,monospace;color:#ffd27a;background:#2b2210;border:1px solid #6b5520;border-radius:4px;padding:3px 6px">v1 first design · history · 2026-11-23</div>
+<div class="m-root phone">
+  <header class="appbar">
+    <a class="iconbtn" href="H1-Browser.dc.html" aria-label="Back to watching"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1>Browser · oracle-a1</h1>
+    <span class="pill warn"><span class="dot"></span>Mehdi has control</span>
+  </header>
+  <main class="scroll">
+    <div class="banner warn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2 8 11.7 4 7.8 9.5 7z"></path></svg>
+      <div><strong>Claude is waiting for a 2FA code.</strong> Type it in the page below. Claude is paused until "Hand back".</div>
+    </div>
+
+    <div class="screen" role="img" aria-label="Live, controllable view of the node's browser showing a 6-digit code field">
+      <div style="height:28px;background:#e4e7ea;display:flex;align-items:center;gap:6px;padding:0 10px;font:500 11px/14px var(--mono);color:#3b4550">
+        <span style="width:8px;height:8px;border-radius:9px;background:#c5cbd1"></span>careers.example.com/verify
+      </div>
+      <div style="padding:18px 14px;display:flex;flex-direction:column;gap:12px;color:#1d252c;font-family:var(--ui)">
+        <div style="font-size:15px;font-weight:600">Check your phone</div>
+        <div style="font-size:11px;color:#5b6670">We sent a 6-digit code to •••• 42</div>
+        <div style="display:flex;gap:6px">
+          <span style="flex:1;height:36px;border:2px solid #2a6cc4;border-radius:6px;background:#fff;font:600 16px/32px var(--mono);text-align:center">4</span>
+          <span style="flex:1;height:36px;border:1px solid #b9c1c8;border-radius:6px;background:#fff;font:600 16px/34px var(--mono);text-align:center">1</span>
+          <span style="flex:1;height:36px;border:1px solid #b9c1c8;border-radius:6px;background:#fff"></span>
+          <span style="flex:1;height:36px;border:1px solid #b9c1c8;border-radius:6px;background:#fff"></span>
+          <span style="flex:1;height:36px;border:1px solid #b9c1c8;border-radius:6px;background:#fff"></span>
+          <span style="flex:1;height:36px;border:1px solid #b9c1c8;border-radius:6px;background:#fff"></span>
+        </div>
+      </div>
+    </div>
+    <div class="t-caption">Taps and typing go to the node's browser. The phone keyboard opens on tap.</div>
+
+    <div class="chips" role="group" aria-label="Browser keys">
+      <button class="chip" type="button">Paste</button>
+      <button class="chip" type="button">Tab</button>
+      <button class="chip" type="button">Enter</button>
+      <button class="chip" type="button">Back</button>
+    </div>
+  </main>
+  <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:8px">
+    <a href="H1-Browser.dc.html" class="btn primary full">Hand back to Claude</a>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

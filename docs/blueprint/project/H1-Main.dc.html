@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nodes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="h1-node.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div data-page="v1" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v3" style="display:contents"><a href="C-Node.dc.html" style="position:absolute;left:0;right:0;top:0;z-index:999;display:block;padding:6px 12px;background:#33280f;color:#f2b23a;border-bottom:1px solid #f2b23a;font:600 12px/16px IBM Plex Sans,system-ui,sans-serif;text-decoration:none">Superseded by v3 Sessions console on 2026-11-23. Archive copy, kept unchanged. Open v3</a><div style="position:absolute;right:8px;bottom:6px;z-index:50;pointer-events:none;font:600 10px/1 ui-monospace,Menlo,monospace;color:#ffd27a;background:#2b2210;border:1px solid #6b5520;border-radius:4px;padding:3px 6px">v1 first design · history · 2026-11-23</div>
+<div class="m-root phone">
+  <header class="appbar">
+    <h1>Nodes</h1>
+    <span class="pill ok"><span class="dot"></span>2 of 3 up</span>
+  </header>
+  <main class="scroll">
+    <p class="t-caption" style="margin:0">Always-on machines running Claude Code. Sessions open in the Claude app.</p>
+
+    <a href="H1-Node.dc.html" class="card" style="text-decoration:none;color:inherit">
+      <div class="row between">
+        <div class="row"><span class="dot" style="color:var(--tag-blue)"></span><span class="t-headline">oracle-a1</span></div>
+        <span class="pill ok"><span class="dot"></span>Up</span>
+      </div>
+      <div class="t-caption">Oracle Always Free · arm64 · 2 CPU · 12 GB</div>
+      <div class="row" style="gap:16px">
+        <div class="stat"><span class="t-caption">Memory 58%</span><div class="meter"><i style="width:58%"></i></div></div>
+        <div class="stat"><span class="t-caption">CPU 31%</span><div class="meter"><i style="width:31%"></i></div></div>
+      </div>
+      <div class="row" style="gap:12px">
+        <span class="badge">3 sessions</span><span class="badge">browser on</span><span class="badge">runner idle</span>
+      </div>
+    </a>
+
+    <a href="H1-Node.dc.html" class="card" style="text-decoration:none;color:inherit">
+      <div class="row between">
+        <div class="row"><span class="dot" style="color:var(--tag-pink)"></span><span class="t-headline">pi5</span></div>
+        <span class="pill ok"><span class="dot"></span>Up</span>
+      </div>
+      <div class="t-caption">Raspberry Pi 5 · arm64 · 4 CPU · 8 GB</div>
+      <div class="row" style="gap:16px">
+        <div class="stat"><span class="t-caption">Memory 82%</span><div class="meter"><i class="w" style="width:82%"></i></div></div>
+        <div class="stat"><span class="t-caption">CPU 64%</span><div class="meter"><i style="width:64%"></i></div></div>
+      </div>
+      <div class="row" style="gap:12px">
+        <span class="badge">1 session</span><span class="badge">CI job running</span>
+      </div>
+    </a>
+
+    <a href="H1-Offline.dc.html" class="card" style="text-decoration:none;color:inherit">
+      <div class="row between">
+        <div class="row"><span class="dot" style="color:var(--tag-sand)"></span><span class="t-headline">old-pc</span></div>
+        <span class="pill bad">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M12 20h.01"></path></svg>
+          Offline</span>
+      </div>
+      <div class="t-caption">Spare PC · x86_64 · last seen 2 h ago</div>
+    </a>
+  </main>
+  <div style="padding:0 16px 16px">
+    <a href="H1-AddNode.dc.html" class="btn primary full">Add a node</a>
+  </div>
+  <nav class="tabbar" aria-label="Sections">
+    <a class="tab" href="#page-v1" title="Not designed in this version">Decisions</a>
+    <a class="tab" href="#page-v1" title="Not designed in this version">Projects</a>
+    <a class="tab on" href="#page-v1" title="Not designed in this version" aria-current="page">Nodes</a>
+  </nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>History</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.d-col{max-width:1120px;margin:0 auto;padding:40px 48px 64px;font:400 15px/24px var(--ui);color:var(--ink)}
+.d-col *{box-sizing:border-box}
+.d-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.d-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:13px}
+.d-nav a.on{background:var(--surface-3);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.d-kick{font:500 12px/16px var(--mono);color:var(--ink-3);letter-spacing:.02em}
+.d-col h1{font-size:28px;line-height:34px;margin:8px 0 8px;font-weight:700;letter-spacing:-.01em}
+.d-lead{font-size:16px;line-height:25px;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
+.d-col h2{font-size:18px;line-height:26px;font-weight:600;margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.d-col h3{font-size:15px;line-height:22px;font-weight:600;margin:22px 0 6px}
+.d-col p{margin:0 0 12px;color:var(--ink-2);max-width:74ch}
+.d-col ul,.d-col ol{margin:0 0 12px;padding-left:22px;color:var(--ink-2);max-width:78ch}
+.d-col li{margin:0 0 4px}
+.d-col a{color:var(--ink);text-underline-offset:2px}
+.d-col code{font:400 13px/18px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.d-col b,.d-col strong{color:var(--ink);font-weight:600}
+.d-muted{color:var(--ink-3)}
+.d-box{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;min-width:0}
+.d-box>:last-child{margin-bottom:0}
+.d-box h3:first-child{margin-top:0}
+.d-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;background:var(--surface-1)}
+table.d-t{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:20px}
+.d-t th{text-align:left;font:600 11px/16px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line-strong);background:var(--surface-2);white-space:nowrap}
+.d-t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.d-t tr:last-child td{border-bottom:0}
+.d-t td:first-child{color:var(--ink)}
+.d-t td.m{font-family:var(--mono);font-size:12.5px}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}
+.d-grid>.d-box{margin:0}
+.d-sw{display:block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line-strong)}
+.d-dot{display:inline-block;width:9px;height:9px;border-radius:9px;vertical-align:0}
+.d-status{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.d-do,.d-dont{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.d-do h3,.d-dont h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.d-do ul,.d-dont ul{margin:0;padding-left:20px}
+.d-hero{background:var(--surface-0);border:1px solid var(--line-strong);border-radius:10px;padding:16px;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;font:400 13px/18px var(--ui)}
+.d-hero .tree{border:1px solid var(--line);border-radius:8px;border-right:1px solid var(--line)}
+.d-hero .tree ul{padding:6px 0}
+.d-hero .term{background:var(--surface-0);color:var(--ink-2);flex:none}
+.d-hero .term .p{color:var(--success)}.d-hero .term .d{color:var(--ink-3)}
+.d-hero .term .cur{background:var(--ink)}
+.d-hero a.hbtn,.d-hero button.hbtn{text-decoration:none;cursor:pointer;font-family:var(--ui)}
+.d-ask{border:1px solid var(--warning);background:var(--warning-soft);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.d-swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.d-swc{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:18px}
+.d-swc .b{height:72px;border-bottom:1px solid var(--line)}
+.d-swc .i{padding:8px 10px;color:var(--ink-2)}
+.d-swc .i b{display:block;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.d-story{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.d-story h3{margin:0 0 8px;font-size:15px;line-height:22px;display:flex;gap:10px;align-items:baseline}
+.d-story h3 .n{font:600 12px/20px var(--mono);color:var(--ink-3);flex:none;min-width:30px}
+.d-story ul{margin:0 0 10px;padding-left:20px}
+.d-story .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink-3);padding-top:8px;border-top:1px solid var(--line)}
+.d-story .meta a{display:inline-flex;align-items:center;min-height:28px}
+.d-layer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-layer .l{font:600 11px/16px var(--ui);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;width:90px;flex:none}
+.d-bx{border:1px solid var(--line-strong);border-radius:6px;padding:4px 9px;font-size:13px;line-height:18px;background:var(--surface-2);color:var(--ink)}
+.d-bx.built{border-color:var(--success)}
+.d-bx.add{border-style:dashed;border-color:var(--ink-2)}
+.d-arrow{text-align:center;color:var(--ink-3);font-size:12px;line-height:18px;padding:2px 0}
+.d-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px;counter-reset:s}
+.d-flow>div{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-flow>div::before{counter-increment:s;content:counter(s);font:600 12px/22px var(--mono);width:24px;height:24px;border-radius:6px;text-align:center;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
+.d-flow .who{font:600 11px/16px var(--ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.d-flow span.s{font-size:14px;line-height:20px;color:var(--ink-2)}
+.d-phase{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 10px}
+.d-phase.now{border-color:var(--ink-2)}
+.d-phase .n{font:700 22px/26px var(--mono);color:var(--ink-3)}
+.d-phase h3{margin:0 0 4px}
+.d-phase p{margin:0 0 6px}
+.d-src{columns:2 340px;column-gap:24px;padding:0;list-style:none;font-size:13px;line-height:20px}
+.d-src li{margin:0 0 6px;break-inside:avoid}
+.d-src a{overflow-wrap:anywhere}
+@media (max-width:600px){
+ .d-col{padding:24px 16px 48px}
+ .d-col h1{font-size:24px;line-height:30px}
+ .d-pair,.d-hero{grid-template-columns:1fr}
+ .d-layer .l{width:100%}
+ .d-phase{grid-template-columns:1fr}
+ .d-nav a,.d-col .d-btn{min-height:44px}
+ .d-story .meta a{min-height:44px}
+}
+</style>
+<style>
+.d-col .chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:600 11px/1 var(--ui);background:var(--surface-3);color:var(--ink-2)}
+.chip.ok{background:var(--success-soft);color:var(--success)}.chip.warn{background:var(--warning-soft);color:var(--warning)}
+.chip.bad{background:var(--danger-soft);color:var(--danger)}.chip.info{background:var(--info-soft);color:var(--info)}
+.adr{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.adr h3{margin:0 0 6px!important;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.adr h3 .n{font:600 12px/20px var(--mono);color:var(--ink-3)}
+.adr h4{margin:14px 0 4px;font:600 11px/16px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.opt{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 8px;color:var(--ink-2)}
+.opt b{color:var(--ink)}
+.opt.on{border:2px solid var(--success);background:var(--success-soft)}
+.opt .w{display:block;font-size:13px;line-height:19px;color:var(--ink-3)}
+.opt.on .w{color:var(--ink-2)}
+.tok{display:inline-block;width:40px;height:24px;border-radius:5px;border:1px solid var(--line-strong);vertical-align:middle}
+</style></helmet>
+<div class="c-root" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" style="width:100%;min-height:100%;overflow:visible" data-superseded-by="v4"><div class="d-col">
+<nav class="d-nav" aria-label="Pages"><a href="Main.dc.html">Cover</a><a href="S-Prompt.dc.html">Play</a><a href="Flow-Main.dc.html">Flows</a><a href="Arch-Map.dc.html">Architecture</a><a href="Direction.dc.html">Design</a><a href="Decisions.dc.html">Decisions</a><a href="Plan.dc.html">Plan</a><a href="Questions.dc.html">Questions</a><a href="History.dc.html">History</a></nav>
+<header><div class="d-kick">claude-node · Change log · created 2026-11-23 · updated 2026-11-23 · current</div><h1>History</h1><p class="d-lead">Every change to this canvas, newest last. Nothing earlier was wiped: old versions stay as Archive pages.</p></header>
+<div class="d-scroll"><table class="d-t"><thead><tr><th>Date</th><th>Page</th><th>Change</th></tr></thead><tbody><tr data-change data-date="2026-11-23" data-page="v1"><td class="m">2026-11-23</td><td><a href="#page-v1">v1</a></td><td>v1 first design: a phone-first Nodes section inside the Projects app.</td></tr><tr data-change data-date="2026-11-23" data-page="v2"><td class="m">2026-11-23</td><td><a href="#page-v2">v2</a></td><td>v2 Proxmox-style console centred on machines, with a browser panel.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="#page-v3">v3</a></td><td>v3 sessions console: node, sessions, workers and shells; Ops graphite look.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="S-Prompt.dc.html">play</a></td><td>Prototype moved to Play; 12 step-by-step scenarios and a status matrix added.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Flow-Main.dc.html">flows</a></td><td>Session status state diagram added; flow cards marked as nodes and edges.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Arch-Map.dc.html">architecture</a></td><td>Schema (ER) and sequence boards added; the MCP arrow on the map fixed; planned endpoints marked with when they are called.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Direction.dc.html">design</a></td><td>Spec and visual direction moved to Design; tokens board with contrast added.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Decisions.dc.html">decisions</a></td><td>Eight decision records written (ADR-001 to ADR-008).</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Cmux.dc.html">cmux</a></td><td>cmux reviewed: copy its decisions, do not build on it.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Plan.dc.html">plan</a></td><td>Plan split into two boards to fit the canvas.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Stories.dc.html">stories</a></td><td>User stories split into two boards.</td></tr><tr data-change data-date="2026-11-23" data-page="v2"><td class="m">2026-11-23</td><td><a href="#page-v2">v2</a></td><td>v2 renamed Archive and marked superseded by v3.</td></tr><tr data-change data-date="2026-11-23" data-page="v1"><td class="m">2026-11-23</td><td><a href="#page-v1">v1</a></td><td>v1 renamed Archive and marked superseded by v3.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="Main.dc.html">cover</a></td><td>Start page became the Cover, listing every page by name.</td></tr><tr data-change data-date="2026-11-23" data-page="v3"><td class="m">2026-11-23</td><td><a href="#page-v3">v3</a></td><td>Pages became versions: v3 holds every frame side by side; v2 and v1 are archive pages.</td></tr></tbody></table></div>
+</div></div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

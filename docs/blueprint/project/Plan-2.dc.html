@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Plan, part 2: setup fit, interface, roadmap, risks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.d-col{max-width:1120px;margin:0 auto;padding:40px 48px 64px;font:400 15px/24px var(--ui);color:var(--ink)}
+.d-col *{box-sizing:border-box}
+.d-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.d-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:13px}
+.d-nav a.on{background:var(--surface-3);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.d-kick{font:500 12px/16px var(--mono);color:var(--ink-3);letter-spacing:.02em}
+.d-col h1{font-size:28px;line-height:34px;margin:8px 0 8px;font-weight:700;letter-spacing:-.01em}
+.d-lead{font-size:16px;line-height:25px;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
+.d-col h2{font-size:18px;line-height:26px;font-weight:600;margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.d-col h3{font-size:15px;line-height:22px;font-weight:600;margin:22px 0 6px}
+.d-col p{margin:0 0 12px;color:var(--ink-2);max-width:74ch}
+.d-col ul,.d-col ol{margin:0 0 12px;padding-left:22px;color:var(--ink-2);max-width:78ch}
+.d-col li{margin:0 0 4px}
+.d-col a{color:var(--ink);text-underline-offset:2px}
+.d-col code{font:400 13px/18px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.d-col b,.d-col strong{color:var(--ink);font-weight:600}
+.d-muted{color:var(--ink-3)}
+.d-box{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;min-width:0}
+.d-box>:last-child{margin-bottom:0}
+.d-box h3:first-child{margin-top:0}
+.d-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;background:var(--surface-1)}
+table.d-t{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:20px}
+.d-t th{text-align:left;font:600 11px/16px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line-strong);background:var(--surface-2);white-space:nowrap}
+.d-t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.d-t tr:last-child td{border-bottom:0}
+.d-t td:first-child{color:var(--ink)}
+.d-t td.m{font-family:var(--mono);font-size:12.5px}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}
+.d-grid>.d-box{margin:0}
+.d-sw{display:block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line-strong)}
+.d-dot{display:inline-block;width:9px;height:9px;border-radius:9px;vertical-align:0}
+.d-status{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.d-do,.d-dont{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.d-do h3,.d-dont h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.d-do ul,.d-dont ul{margin:0;padding-left:20px}
+.d-hero{background:var(--surface-0);border:1px solid var(--line-strong);border-radius:10px;padding:16px;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;font:400 13px/18px var(--ui)}
+.d-hero .tree{border:1px solid var(--line);border-radius:8px;border-right:1px solid var(--line)}
+.d-hero .tree ul{padding:6px 0}
+.d-hero .term{background:var(--surface-0);color:var(--ink-2);flex:none}
+.d-hero .term .p{color:var(--success)}.d-hero .term .d{color:var(--ink-3)}
+.d-hero .term .cur{background:var(--ink)}
+.d-hero a.hbtn,.d-hero button.hbtn{text-decoration:none;cursor:pointer;font-family:var(--ui)}
+.d-ask{border:1px solid var(--warning);background:var(--warning-soft);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.d-swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.d-swc{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:18px}
+.d-swc .b{height:72px;border-bottom:1px solid var(--line)}
+.d-swc .i{padding:8px 10px;color:var(--ink-2)}
+.d-swc .i b{display:block;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.d-story{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.d-story h3{margin:0 0 8px;font-size:15px;line-height:22px;display:flex;gap:10px;align-items:baseline}
+.d-story h3 .n{font:600 12px/20px var(--mono);color:var(--ink-3);flex:none;min-width:30px}
+.d-story ul{margin:0 0 10px;padding-left:20px}
+.d-story .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink-3);padding-top:8px;border-top:1px solid var(--line)}
+.d-story .meta a{display:inline-flex;align-items:center;min-height:28px}
+.d-layer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-layer .l{font:600 11px/16px var(--ui);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;width:90px;flex:none}
+.d-bx{border:1px solid var(--line-strong);border-radius:6px;padding:4px 9px;font-size:13px;line-height:18px;background:var(--surface-2);color:var(--ink)}
+.d-bx.built{border-color:var(--success)}
+.d-bx.add{border-style:dashed;border-color:var(--ink-2)}
+.d-arrow{text-align:center;color:var(--ink-3);font-size:12px;line-height:18px;padding:2px 0}
+.d-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px;counter-reset:s}
+.d-flow>div{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-flow>div::before{counter-increment:s;content:counter(s);font:600 12px/22px var(--mono);width:24px;height:24px;border-radius:6px;text-align:center;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
+.d-flow .who{font:600 11px/16px var(--ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.d-flow span.s{font-size:14px;line-height:20px;color:var(--ink-2)}
+.d-phase{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 10px}
+.d-phase.now{border-color:var(--ink-2)}
+.d-phase .n{font:700 22px/26px var(--mono);color:var(--ink-3)}
+.d-phase h3{margin:0 0 4px}
+.d-phase p{margin:0 0 6px}
+.d-src{columns:2 340px;column-gap:24px;padding:0;list-style:none;font-size:13px;line-height:20px}
+.d-src li{margin:0 0 6px;break-inside:avoid}
+.d-src a{overflow-wrap:anywhere}
+@media (max-width:600px){
+ .d-col{padding:24px 16px 48px}
+ .d-col h1{font-size:24px;line-height:30px}
+ .d-pair,.d-hero{grid-template-columns:1fr}
+ .d-layer .l{width:100%}
+ .d-phase{grid-template-columns:1fr}
+ .d-nav a,.d-col .d-btn{min-height:44px}
+ .d-story .meta a{min-height:44px}
+}
+</style>
+</helmet>
+<div class="c-root" style="width:100%;min-height:100%;overflow:visible" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v4"><div class="d-col">
+<nav class="d-nav" aria-label="Design pages"><a href="Stories.dc.html">User stories</a><a href="Spec.dc.html">Design spec</a><a href="Direction.dc.html">Visual direction</a><a href="Plan.dc.html" class="on" aria-current="page">Plan</a></nav>
+<header><div class="d-kick">claude-node · Plan · 2026-11-23 · part 2</div><h1>Plan, part 2: setup fit, interface, roadmap, risks</h1><p class="d-lead">Continued from <a href="Plan.dc.html">part 1</a>. Updated 2026-11-23.</p></header>
+<h2 id="s6">6 · Fit with Mehdi's setup</h2><h3 style="margin-top:0">Where the node sits</h3><div class="d-grid"><div class="d-box"><h3>Boss and departments</h3><p>A department can run on the node through Remote Control, like any other machine. Long mechanical jobs move there first.</p></div><div class="d-box"><h3>Machines</h3><p>The laptop stays the main worker, the desktop stays free, and the Mac stays for Mac-only work. The node takes the always-on jobs that today wait for a machine to be awake.</p></div><div class="d-box"><h3>gh-runners and claude-sync</h3><p>The node joins gh-runners with a join code and runs claude-sync like any member machine. It never runs this repo's own CI.</p></div><div class="d-box"><h3>Decisions app</h3><p>It stays where it is. Later it could move to the node so it is always reachable, which is Mehdi's call.</p></div></div><h2 id="s7">7 · Interface</h2><h3 style="margin-top:0">What Mehdi sees: every Claude session, visual</h3><p>Laid out like Proxmox VE, but the tree holds Claude work: <b>node &gt; sessions &gt; workers (subagents) and shells</b>, plus the node's browser and resources. Each session shows <b>running</b>, <b>idle</b> or <b>waiting on Mehdi</b>; a bell at the top counts the waiting ones. Mehdi Apps look, not Proxmox branding.</p><ul><li><b>Session page:</b> the live chat, a prompt box with Interrupt, and tabs for Workers, Shells, Files changed and Details.</li><li><b>Waiting:</b> a permission card in the chat: Allow once, Allow for this session, Deny, or see the page first.</li><li><b>Workers:</b> each subagent is its own tree item with its read-only transcript and a Stop button.</li><li><b>New session:</b> folder, first prompt, permission mode, worktree on or off.</li><li><b>Stop vs Delete:</b> Stop ends the process and keeps the chat (send a message later to resume). Delete also removes chat, shells and worktree, and needs the session name typed.</li><li><b>Browser:</b> the node's real Chromium, live; Mehdi takes over for a sign-in and hands back.</li><li><b>Resources:</b> the CPU, RAM, disk and session limits this node was given, and where claude-node can run.</li><li><b>Phone:</b> session list first, tree as a drawer, chat and permission card full screen.</li></ul><h3>Built on what exists, gap only</h3><div class="d-scroll"><table class="d-t"><thead><tr><th>Piece</th><th>Already there</th><th>Gap Claude builds</th></tr></thead><tbody><tr><td>CloudCLI (siteboon/claudecodeui, AGPL-3.0, v1.37.9)</td><td>Session list from <code>~/.claude</code>, chat and prompt via the Agent SDK, web shell (node-pty), subagent panel, plugins, auth, arm64/amd64 Docker image</td><td>Tree layout node &gt; session &gt; workers/shells, waiting badge, Stop vs Delete dialog</td></tr><tr><td><code>claude agents --json</code> (Claude Code)</td><td>Each background session's state and what it waits for; start, stop, remove, respawn</td><td>Read it from the console (status source of truth)</td></tr><tr><td>Claude Code hooks</td><td>Notification, SubagentStart/Stop, Stop, HTTP hook type</td><td>Point them at the console so waiting and worker events show at once</td></tr><tr><td>Remote Control</td><td>Free phone view in the Claude app; server mode spawns sessions</td><td>Nothing; kept as is</td></tr><tr><td>linuxserver/chromium</td><td>Live web view, kept profile</td><td>Browser tab inside the console</td></tr></tbody></table></div><p class="d-muted">Changes go upstream to CloudCLI as plugins or PRs where they fit, so community updates keep coming; a fork patch only for what upstream does not take. AGPL is fine for Mehdi's own use; the console is never offered as a public service. Runners-up: agent-deck (MIT, terminal-first), Happy (relay server in the middle), vibe-kanban (being wound down), opcode (desktop app), claude-squad and ccmanager (terminal only).</p><p><a class="hbtn primary d-btn" style="height:44px;text-decoration:none;display:inline-flex;align-items:center;padding:0 18px" href="https://claude.ai/artifact/AD2RusFbSV6qgEwMs8PjhW">Open the screen designs →</a></p><h3>Later phase: one page for every node</h3><p>A Datacenter page lists every node (CPU, memory, sessions, waiting count, online or asleep) and opens each node's own console. <b>Finding nodes:</b> each node joins Mehdi's tailnet with the tag <code>tag:claude-node</code>; the page asks Tailscale for devices with that tag. <b>Sign-in:</b> Tailscale identity, so only Mehdi's devices get in, with no extra password; each node keeps its own Claude login. No central server and no public ports. Screen: <a href="C-Cluster.dc.html">C-Cluster</a>.</p><p class="d-muted">No screen code starts before Mehdi says yes to the design; corrections go as comments on it.</p><h2 id="s8">8 · Roadmap</h2><h3 style="margin-top:0">Phases</h3><div class="d-phase"><span class="n">0</span><div><h3>Base layer <span class="pill ok">built</span></h3><p>Installer and cloud-init (<a href="https://github.com/MehdiMamas/claude-node/issues/1">#1</a>), Remote Control unit (<a href="https://github.com/MehdiMamas/claude-node/issues/2">#2</a>), runner join (<a href="https://github.com/MehdiMamas/claude-node/issues/3">#3</a>), USB autoinstall (<a href="https://github.com/MehdiMamas/claude-node/issues/5">#5</a>), Pi guide (<a href="https://github.com/MehdiMamas/claude-node/issues/6">#6</a>). Merged in PRs #7–#12; not yet run on real hardware.</p></div></div><div class="d-phase now"><span class="n">1</span><div><h3>First real node (<a href="https://github.com/MehdiMamas/claude-node/issues/4">#4</a>) </h3><p>Oracle A1, plus the same seed in a Multipass VM on the desktop with fixed CPU, RAM and disk. Check it appears in the Claude app, survives a reboot, and has a working terminal.</p></div></div><div class="d-phase"><span class="n">2</span><div><h3>Sessions console, stock </h3><p>Install CloudCLI as a user service behind Tailscale Serve. Already gives chats, prompts, shells and the session list, with no code written.</p></div></div><div class="d-phase"><span class="n">3</span><div><h3>Status and the tree </h3><p>Hooks plus <code>claude agents --json</code> feed running, idle and waiting; the tree with workers and shells, the waiting bell, Stop vs Delete. Upstream PRs first, plugin or fork patch for the rest. A tester checks it against the design.</p></div></div><div class="d-phase"><span class="n">4</span><div><h3>Browser with take-over </h3><p>linuxserver/chromium, Playwright MCP over CDP, shown as the console's Browser tab. Done when Claude signs in to a test site and Mehdi takes over from the phone.</p></div></div><div class="d-phase"><span class="n">5</span><div><h3>Cluster page (later) </h3><p>Nodes found by <code>tag:claude-node</code> on the tailnet, Tailscale identity for sign-in, one page that opens each node's console. Then the old PC and a Pi if owned.</p></div></div><h2 id="s9">9 · Open risks</h2><h3 style="margin-top:0">What could go wrong</h3><ul><li>Oracle can refuse A1 capacity at signup; retrying another day usually works.</li><li>Remote Control refuses an untrusted folder when it runs without a terminal, so the seed must pre-trust the workspace.</li><li>Playwright MCP's default profile path is unclear in its own README, so set <code>--user-data-dir</code> explicitly.</li><li>A web terminal and a prompt box can run anything. Tailnet-only, never Funnel, plus CloudCLI's own login.</li><li>CloudCLI is one maintainer team; if it stalls, agent-deck is the fallback and the tree work ports over.</li><li>WSL limits are global, so a WSL node shares its caps with every other distro on that PC; use Multipass where fixed limits matter.</li><li><code>claude agents</code> is a newer Claude Code feature; its JSON fields may change between versions.</li></ul><h2 id="src">Sources, fetched 2026-11-23</h2><ul class="d-src"><li><a href="https://code.claude.com/docs/en/remote-control">code.claude.com/docs/en/remote-control</a></li><li><a href="https://code.claude.com/docs/en/setup">code.claude.com/docs/en/setup</a></li><li><a href="https://ubuntu.com/hardware/docs/boards/how-to/special_hardware/headless-usage/">ubuntu.com · headless Pi with cloud-init</a></li><li><a href="https://snapcraft.io/docs/reference/administration/reviewing-classic-confinement-snaps/">snapcraft.io · classic snaps not on Ubuntu Core</a></li><li><a href="https://github.com/microsoft/playwright-mcp">github.com/microsoft/playwright-mcp</a></li><li><a href="https://docs.linuxserver.io/images/docker-chromium/">docs.linuxserver.io/images/docker-chromium</a></li><li><a href="https://github.com/kasmtech/KasmVNC">github.com/kasmtech/KasmVNC</a></li><li><a href="https://neko.m1k1o.net/docs/v3/installation">neko.m1k1o.net · installation</a></li><li><a href="https://www.browserbase.com/pricing">browserbase.com/pricing</a></li><li><a href="https://www.browserless.io/pricing">browserless.io/pricing</a></li><li><a href="https://steel.dev/pricing">steel.dev/pricing</a></li><li><a href="https://launchpad.net/ubuntu/noble/arm64/cockpit-ws">launchpad · cockpit-ws noble arm64</a></li><li><a href="https://pve.proxmox.com/wiki/Graphical_User_Interface">Proxmox VE · GUI (layout reference)</a></li><li><a href="https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-launches-official-arm64-support">proxmox.com · arm64 support</a></li><li><a href="https://github.com/zabbly/incus-ui-canonical">github.com/zabbly/incus-ui-canonical</a></li><li><a href="https://github.com/webmin/webmin">github.com/webmin/webmin</a></li><li><a href="https://tailscale.com/kb/1242/tailscale-serve">tailscale.com/kb/1242/tailscale-serve</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">docs.oracle.com · Always Free resources</a></li><li><a href="https://pcworld.com/article/3275871/ouch-the-raspberry-pi-5-just-hit-an-eye-watering-385.html">pcworld.com · Pi 5 price</a></li><li><a href="https://www.raspberrypi.com/products/raspberry-pi-5/">raspberrypi.com · Pi 5</a></li><li><a href="https://www.hetzner.com/cloud/cost-optimized">hetzner.com · cost-optimized cloud</a></li><li><a href="https://github.com/siteboon/claudecodeui">github.com/siteboon/claudecodeui (CloudCLI)</a></li><li><a href="https://code.claude.com/docs/en/agent-view">code.claude.com · agent view (claude agents)</a></li><li><a href="https://code.claude.com/docs/en/hooks">code.claude.com · hooks</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/overview">code.claude.com · Agent SDK</a></li><li><a href="https://github.com/asheshgoplani/agent-deck">github.com/asheshgoplani/agent-deck</a></li><li><a href="https://github.com/slopus/happy">github.com/slopus/happy</a></li><li><a href="https://ubuntu.com/wsl/docs/latest/howto/cloud-init/">ubuntu.com · WSL with cloud-init</a></li><li><a href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config">learn.microsoft.com · .wslconfig</a></li><li><a href="https://documentation.ubuntu.com/multipass/en/latest/reference/command-line-interface/launch/">Multipass · launch</a></li><li><a href="https://tailscale.com/kb/1068/tags">tailscale.com · tags</a></li><li><a href="https://tailscale.com/kb/1312/serve#identity-headers">tailscale.com · Serve identity headers</a></li><li><a href="https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php">eia.gov · electricity price outlook</a></li></ul>
+</div></div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

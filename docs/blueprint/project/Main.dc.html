@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Start here</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.pg{max-width:1120px;margin:0 auto;padding:40px 48px 56px;display:flex;flex-direction:column;gap:28px;font-size:15px;line-height:24px}
+.pg h1{margin:0;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.01em}
+.pg h2{margin:0 0 10px;font-size:18px;line-height:24px;font-weight:600}
+.pg p{margin:0;color:var(--ink-2)}
+.meta{font:500 12px/16px var(--mono);color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--ink);text-decoration:none;min-height:116px}
+.card:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.card b{font-size:15px;font-weight:600}
+.card span{font-size:13px;line-height:19px;color:var(--ink-2)}
+.card .d{font:500 11px/1 var(--mono);color:var(--ink-3);margin-top:auto}
+.card.cur{border-color:var(--info)}
+.hist{border-style:dashed}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-1)}
+.tw table{border-collapse:collapse;width:100%;font-size:13px;line-height:19px}
+.tw th{text-align:left;font:600 11px/1 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--line)}
+.tw td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw tr:last-child td{border-bottom:0}
+.status{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--warning);background:var(--warning-soft);border-radius:10px}
+.status p{color:var(--ink)}
+ol{margin:0;padding-left:20px;color:var(--ink-2)}
+a{color:var(--info)}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pg{padding:24px 16px 40px}.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="c-root" style="width:100%;min-height:100%;overflow:visible" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-profile="change" data-superseded-by="v4">
+<div class="pg">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="meta"><span>claude-node · Cover</span><span>2026-11-23</span><span class="pill info">v3 is current</span><span>Updated 2026-11-23</span></div>
+    <h1>claude-node: a console for Claude sessions on Mehdi's own machines</h1>
+    <p>One Linux node runs many Claude Code sessions. The console shows them like Proxmox shows VMs: node, then sessions, then each session's workers and shells. Every session says if it is running, idle or waiting on Mehdi. This canvas holds the whole design, the plan and the history, page by page.</p>
+  </header>
+
+  <div class="status" role="note">
+    <span class="pill warn">Waiting on Mehdi</span>
+    <p>Design stage, no code yet. Next step: Mehdi plays the prototype, comments on any board, then says yes (phase 1 starts) or asks for changes. Nothing earlier was wiped: v2 and v1 stay as dated archive pages.</p>
+  </div>
+
+  <section> <h2>One page per version. v3 frames:</h2> <div class="cards"><a class="card cur" href="S-Prompt.dc.html"><b>Play</b><span>12 scenarios to step through (start, allow, deny, stop and delete, browser, offline, sign-in, crash, memory, long wait, empty) plus the full prototype.</span><span class="d">current</span></a><a class="card cur" href="C-Node.dc.html"><b>v3 · Sessions console · 2026-11-23 (current)</b><span>23 screens, desktop and phone: sessions, chat, waiting, workers, shells, new, stop and delete, browser, resources, all nodes.</span><span class="d">current</span></a><a class="card " href="Flow-Main.dc.html"><b>Flows</b><span>Main workflow, every edge case, and the session status diagram.</span><span class="d">current</span></a><a class="card " href="Arch-Map.dc.html"><b>Architecture</b><span>What runs where, cluster discovery, schema, sequence, every endpoint and when it is called.</span><span class="d">current</span></a><a class="card " href="Direction.dc.html"><b>Look and colours</b><span>&quot;Ops graphite&quot;: colour only for status. Tokens with the reason for each colour, and the full spec.</span><span class="d">current</span></a><a class="card " href="Decisions.dc.html"><b>Decisions</b><span>Eight decision records: CloudCLI base, cmux, packaging, status source, access, browser, layout, look.</span><span class="d">current</span></a><a class="card " href="Cmux.dc.html"><b>cmux: copy, not build on</b><span>Build on cmux or copy it? Copy six decisions; sources fetched today.</span><span class="d">current</span></a><a class="card " href="Stories.dc.html"><b>User stories</b><span>What Mehdi can do, with checks, the screen and the phase.</span><span class="d">current</span></a><a class="card " href="Plan.dc.html"><b>Plan</b><span>Research, stack, packaging (one cloud-init file for VM, WSL, cloud), phases 0 to 5, risks, sources.</span><span class="d">current</span></a><a class="card " href="Questions.dc.html"><b>Questions</b><span>What is still open and who answers it.</span><span class="d">current</span></a><a class="card " href="History.dc.html"><b>Change log</b><span>Every change, dated.</span><span class="d">current</span></a><a class="card hist" href="H2-C-Datacenter.dc.html"><b>Archive: v2 Proxmox console · 2026-11-23</b><span>Machine-centred Proxmox clone. Superseded by v3, kept unchanged.</span><span class="d">archive</span></a><a class="card hist" href="H1-Main.dc.html"><b>Archive: v1 first design · 2026-11-23</b><span>Phone-first Nodes list. Superseded by v3, kept unchanged.</span><span class="d">archive</span></a></div> </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Version</th><th>Date</th><th>Centred on</th><th>Why it changed</th></tr></thead>
+      <tbody>
+        <tr><td>v3 Sessions console (current)</td><td class="m">2026-11-23</td><td>Claude sessions, their workers and shells</td><td>Mehdi: "i was thinking we do it for the claude sessions and their workers and shells so everything is visual". New "Ops graphite" look made for claude-node.</td></tr>
+        <tr><td>v2 Proxmox console</td><td class="m">2026-11-23</td><td>Machines: nodes, services, logs, tasks</td><td>Mehdi asked for a Proxmox-style console with a browser panel.</td></tr>
+        <tr><td>v1 First design</td><td class="m">2026-11-23</td><td>A phone-first list of nodes</td><td>First pass inside the Projects app.</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>How to review</h2>
+    <ol>
+      <li>Open the Play page: step through each scenario with Next, or press Play on "Prototype (desktop)". Try a waiting session, a new session, delete, and the edge cases menu.</li>
+      <li>Look through the v3 screens; leave a comment on any board that is wrong.</li>
+      <li>Answer the claude-node item in the Decisions app: approve the design, or comment first.</li>
+    </ol>
+  </section>
+</div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

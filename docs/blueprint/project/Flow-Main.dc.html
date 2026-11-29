@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Main workflow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0;background:var(--surface-0)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;overflow:hidden;color:var(--ink)}
+.bx .who{display:block;font:600 10px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.bx b{display:block;font:600 13px/17px var(--ui)}
+.bx .sub{display:block;font:400 12px/16px var(--ui);color:var(--ink-2);margin-top:3px}
+.bx code,.lb code,.sub code{font:500 11px/14px var(--mono);color:var(--ink)}
+.bx.k-new{border:2px solid var(--info);background:var(--surface-1)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx.k-panel{background:transparent;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 14px;overflow:visible}
+.bx.k-lane{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:visible}
+.bx.k-lane>b{font-size:14px}
+.lb{position:absolute;font:500 11px/14px var(--mono);color:var(--ink-2);background:var(--surface-0);padding:1px 4px;border-radius:3px}
+.hd{position:absolute;left:32px;top:20px;font:600 15px/20px var(--ui);color:var(--ink)}
+.hd i{font-style:normal;color:var(--ink-3);font-weight:500}
+.lg{position:absolute;display:flex;align-items:center;gap:8px;font:400 12px/16px var(--ui);color:var(--ink-2)}
+.lg s{display:inline-block;width:26px;height:0;border-top:2px solid var(--line-strong);text-decoration:none}
+.sw{display:inline-block;width:22px;height:14px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-1)}
+</style>
+</helmet>
+<div class="c-root" style="position:relative;width:1600px;height:900px;overflow:hidden" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-diagram="flow" data-superseded-by="v4">
+<div class="hd">claude-node <i>·</i> Main workflow <i>·</i> 2026-11-23</div>
+<div class="bx k-" data-node="open" style="left:40px;top:90px;width:220px;height:88px;"><span class="who">Mehdi</span><b>1 · Open the console</b><span class="sub">Browser on desktop or phone, over Tailscale only.</span></div>
+<div class="bx k-" data-node="list" style="left:344px;top:90px;width:220px;height:88px;"><span class="who">Console</span><b>2 · Sessions list</b><span class="sub">Tree: node, sessions, workers, shells. Each shows its status.</span></div>
+<div class="bx k-" data-node="start" style="left:648px;top:90px;width:220px;height:88px;"><span class="who">Mehdi</span><b>3 · Open or start</b><span class="sub">Open a session, or New session: folder + first prompt.</span></div>
+<div class="bx k-" data-node="prompt" style="left:952px;top:90px;width:220px;height:88px;"><span class="who">Mehdi</span><b>4 · Prompt</b><span class="sub">Mehdi types in the prompt box and presses Send.</span></div>
+<div class="bx k-run" data-node="works" style="left:1256px;top:90px;width:220px;height:88px;"><span class="who">Claude</span><b>5 · Claude works</b><span class="sub">Workers spawn, shells run, browser used. Interrupt or Stop any time.</span></div>
+<svg style="position:absolute;left:252px;top:126px;width:100px;height:16px;overflow:visible" viewBox="0 0 100 16" role="img" aria-label="arrow from step 1 to step 2"><defs><marker id="ah-fm-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="92" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-fm-1)"/></svg>
+<svg style="position:absolute;left:556px;top:126px;width:100px;height:16px;overflow:visible" viewBox="0 0 100 16" role="img" aria-label="arrow from step 2 to step 3"><defs><marker id="ah-fm-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="92" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-fm-2)"/></svg>
+<svg style="position:absolute;left:860px;top:126px;width:100px;height:16px;overflow:visible" viewBox="0 0 100 16" role="img" aria-label="arrow from step 3 to step 4"><defs><marker id="ah-fm-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="92" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-fm-3)"/></svg>
+<svg style="position:absolute;left:1164px;top:126px;width:100px;height:16px;overflow:visible" viewBox="0 0 100 16" role="img" aria-label="arrow from step 4 to step 5"><defs><marker id="ah-fm-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="92" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-fm-4)"/></svg>
+<svg style="position:absolute;left:1292px;top:170px;width:16px;height:78px;overflow:visible" viewBox="0 0 16 78" role="img" aria-label="arrow from Claude works to Waiting on Mehdi"><line x1="8" y1="8" x2="8" y2="70" stroke="var(--warning)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:1054px;top:232px;width:254px;height:16px;overflow:visible" viewBox="0 0 254 16" role="img" aria-label="arrow from Claude works to Waiting on Mehdi"><line x1="246" y1="8" x2="8" y2="8" stroke="var(--warning)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:1054px;top:232px;width:16px;height:66px;overflow:visible" viewBox="0 0 16 66" role="img" aria-label="arrow from Claude works to Waiting on Mehdi"><defs><marker id="ah-fm-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warning)"/></marker></defs><line x1="8" y1="8" x2="8" y2="58" stroke="var(--warning)" stroke-width="1.5" marker-end="url(#ah-fm-7)"/></svg>
+<div class="lb" style="left:1112px;top:218px;white-space:nowrap;">needs approval</div>
+<div class="bx k-wait" data-node="waiting" style="left:952px;top:290px;width:220px;height:124px;"><span class="who">Claude asks</span><b>Waiting on Mehdi</b><span class="sub">Allow "Submit application"? on careers.example.com/apply/4812, step 3 of 3</span></div>
+<svg style="position:absolute;left:1424px;top:170px;width:16px;height:128px;overflow:visible" viewBox="0 0 16 128" role="img" aria-label="arrow from Claude works to Idle"><defs><marker id="ah-fm-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="8" y2="120" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-fm-8)"/></svg>
+<div class="lb" style="left:1440px;top:222px;white-space:nowrap;">turn ends</div>
+<div class="bx k-" data-node="idle" style="left:1256px;top:290px;width:220px;height:100px;"><span class="who">Session</span><b>Idle</b><span class="sub">Finished, nothing to do. Mehdi can prompt again: back to step 4.</span></div>
+<svg style="position:absolute;left:1054px;top:406px;width:16px;height:38px;overflow:visible" viewBox="0 0 16 38" role="img" aria-label="arrow from Waiting to Allow"><line x1="8" y1="8" x2="8" y2="30" stroke="var(--warning)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:552px;top:428px;width:518px;height:16px;overflow:visible" viewBox="0 0 518 16" role="img" aria-label="arrow from Waiting to Allow"><line x1="510" y1="8" x2="8" y2="8" stroke="var(--warning)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:552px;top:428px;width:16px;height:50px;overflow:visible" viewBox="0 0 16 50" role="img" aria-label="arrow from Waiting to Allow"><defs><marker id="ah-fm-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warning)"/></marker></defs><line x1="8" y1="8" x2="8" y2="42" stroke="var(--warning)" stroke-width="1.5" marker-end="url(#ah-fm-11)"/></svg>
+<svg style="position:absolute;left:832px;top:428px;width:16px;height:50px;overflow:visible" viewBox="0 0 16 50" role="img" aria-label="arrow from Waiting to Deny"><defs><marker id="ah-fm-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warning)"/></marker></defs><line x1="8" y1="8" x2="8" y2="42" stroke="var(--warning)" stroke-width="1.5" marker-end="url(#ah-fm-12)"/></svg>
+<svg style="position:absolute;left:1054px;top:428px;width:74px;height:16px;overflow:visible" viewBox="0 0 74 16" role="img" aria-label="arrow from Waiting to Reply"><line x1="8" y1="8" x2="66" y2="8" stroke="var(--warning)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:1112px;top:428px;width:16px;height:50px;overflow:visible" viewBox="0 0 16 50" role="img" aria-label="arrow from Waiting to Reply"><defs><marker id="ah-fm-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warning)"/></marker></defs><line x1="8" y1="8" x2="8" y2="42" stroke="var(--warning)" stroke-width="1.5" marker-end="url(#ah-fm-14)"/></svg>
+<div class="lb" style="left:660px;top:412px;white-space:nowrap;">6 · Mehdi answers from desktop or phone</div>
+<div class="bx k-" data-node="allow" style="left:460px;top:470px;width:200px;height:100px;"><span class="who">Mehdi</span><b>Allow</b><span class="sub">Claude does the step.</span></div>
+<div class="bx k-" data-node="deny" style="left:740px;top:470px;width:200px;height:100px;"><span class="who">Mehdi</span><b>Deny</b><span class="sub">Claude is told no and picks another way.</span></div>
+<div class="bx k-" data-node="reply" style="left:1020px;top:470px;width:200px;height:100px;"><span class="who">Mehdi</span><b>Reply</b><span class="sub">Mehdi types text, e.g. "use the other form". Claude reads it.</span></div>
+<div class="bx k-run" data-node="again" style="left:730px;top:640px;width:220px;height:90px;"><span class="who">Session</span><b>Running again</b><span class="sub">Session back to Running. Nothing times out into allow.</span></div>
+<svg style="position:absolute;left:552px;top:562px;width:16px;height:131px;overflow:visible" viewBox="0 0 16 131" role="img" aria-label="arrow from Allow to Running"><line x1="8" y1="8" x2="8" y2="123" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:552px;top:677px;width:186px;height:16px;overflow:visible" viewBox="0 0 186 16" role="img" aria-label="arrow from Allow to Running"><defs><marker id="ah-fm-16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs><line x1="8" y1="8" x2="178" y2="8" stroke="var(--info)" stroke-width="1.5" marker-end="url(#ah-fm-16)"/></svg>
+<svg style="position:absolute;left:832px;top:562px;width:16px;height:86px;overflow:visible" viewBox="0 0 16 86" role="img" aria-label="arrow from Deny to Running"><defs><marker id="ah-fm-17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs><line x1="8" y1="8" x2="8" y2="78" stroke="var(--info)" stroke-width="1.5" marker-end="url(#ah-fm-17)"/></svg>
+<svg style="position:absolute;left:1112px;top:562px;width:16px;height:131px;overflow:visible" viewBox="0 0 16 131" role="img" aria-label="arrow from Reply to Running"><line x1="8" y1="8" x2="8" y2="123" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:942px;top:677px;width:186px;height:16px;overflow:visible" viewBox="0 0 186 16" role="img" aria-label="arrow from Reply to Running"><defs><marker id="ah-fm-19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs><line x1="178" y1="8" x2="8" y2="8" stroke="var(--info)" stroke-width="1.5" marker-end="url(#ah-fm-19)"/></svg>
+<svg style="position:absolute;left:832px;top:722px;width:16px;height:76px;overflow:visible" viewBox="0 0 16 76" role="img" aria-label="arrow from Running again back to Claude works"><line x1="8" y1="8" x2="8" y2="68" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:832px;top:782px;width:696px;height:16px;overflow:visible" viewBox="0 0 696 16" role="img" aria-label="arrow from Running again back to Claude works"><line x1="8" y1="8" x2="688" y2="8" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:1512px;top:126px;width:16px;height:672px;overflow:visible" viewBox="0 0 16 672" role="img" aria-label="arrow from Running again back to Claude works"><line x1="8" y1="664" x2="8" y2="8" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:1468px;top:126px;width:60px;height:16px;overflow:visible" viewBox="0 0 60 16" role="img" aria-label="arrow from Running again back to Claude works"><defs><marker id="ah-fm-23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs><line x1="52" y1="8" x2="8" y2="8" stroke="var(--info)" stroke-width="1.5" marker-end="url(#ah-fm-23)"/></svg>
+<div class="lb" style="left:1000px;top:772px;white-space:nowrap;">continues step 5 until it finishes or asks again</div>
+<svg style="position:absolute;left:1358px;top:382px;width:16px;height:66px;overflow:visible" viewBox="0 0 16 66" role="img" aria-label="arrow from Idle to Stop"><defs><marker id="ah-fm-24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--danger)"/></marker></defs><line x1="8" y1="8" x2="8" y2="58" stroke="var(--danger)" stroke-width="1.5" marker-end="url(#ah-fm-24)"/></svg>
+<div class="bx k-bad" data-node="stop" style="left:1256px;top:440px;width:220px;height:100px;"><span class="who">Mehdi</span><b>7 · Stop</b><span class="sub">Process ends. Chat history is kept and can be resumed.</span></div>
+<svg style="position:absolute;left:1358px;top:532px;width:16px;height:66px;overflow:visible" viewBox="0 0 16 66" role="img" aria-label="arrow from Stop to Delete"><defs><marker id="ah-fm-25" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--danger)"/></marker></defs><line x1="8" y1="8" x2="8" y2="58" stroke="var(--danger)" stroke-width="1.5" marker-end="url(#ah-fm-25)"/></svg>
+<div class="bx k-bad" data-node="delete" style="left:1256px;top:590px;width:220px;height:130px;"><span class="who">Mehdi</span><b>8 · Delete</b><span class="sub">Removes the history. Mehdi types the session name to confirm. A running session must be stopped first.</span></div>
+<div class="bx k-" style="left:40px;top:240px;width:380px;height:128px;"><span class="who">Note</span><b>Phone</b><span class="sub">The same console opens in the phone browser over Tailscale. When a session turns Waiting on Mehdi, a push also reaches the phone (Remote Control app or Decisions).</span></div>
+<div class="bx k-" style="left:40px;top:388px;width:380px;height:116px;"><span class="who">Note</span><b>Status colours</b><span class="sub">Cyan = running, amber = waiting on Mehdi, grey = idle, red = stop, delete or error. Amber is the only warm colour, so it stands out.</span></div>
+<div class="bx k-" style="left:40px;top:524px;width:380px;height:96px;"><span class="who">Note</span><b>Several sessions at once</b><span class="sub">Steps 4 to 8 run per session. Many can be Running while one is Waiting.</span></div>
+<div class="lg" style="left:40px;top:836px"><s style="border-color:var(--info)"></s>running</div>
+<div class="lg" style="left:140px;top:836px"><s style="border-color:var(--warning)"></s>waiting on Mehdi</div>
+<div class="lg" style="left:290px;top:836px"><s style="border-color:var(--danger)"></s>stop / delete</div>
+<div class="lg" style="left:420px;top:836px"><s></s>neutral step</div>
+<div class="dstamp">2026-11-23</div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>
