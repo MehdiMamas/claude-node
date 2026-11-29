@@ -4,6 +4,8 @@
 Stdlib only (python3 ships on Ubuntu). Listens on 127.0.0.1 and nowhere else; publish it
 with `tailscale serve`. Claude Code http hooks POST to /hooks/event; `claude agents --json`
 is polled every 10 s as a second source. A hook wins over the poll for 30 s.
+/etc/claude-node/peers lists other nodes' board URLs; their /api/sessions is fetched every 10 s
+and /api/nodes (and /events) show this node plus every peer.
 """
 import json
 import os
@@ -11,7 +13,9 @@ import socket
 import subprocess
 import threading
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit, urlunsplit
 
 HOOK_WINS = 30  # seconds a hook-set state beats the poll
 STALE = 24 * 3600  # drop hook-only rows with no news for this long (missed SessionEnd)
@@ -21,6 +25,9 @@ MAX_BODY = 1 << 20
 RUNNING_EVENTS = {"UserPromptSubmit", "PostToolUse", "PostToolUseFailure"}
 WAITING_NOTIFY = {"permission_prompt", "elicitation_dialog"}
 ORDER = {"waiting": 0, "running": 1, "idle": 2}
+PEER_KEYS = ("id", "name", "cwd", "state", "detail", "since", "updated")
+PEER_TIMEOUT = 5  # seconds for the whole fetch, see fetch_peer
+PEER_SESSIONS = 200
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -132,19 +139,98 @@ def snapshot(rows):
     return out
 
 
+def read_peers(path):
+    """Peer board URLs from the peers file: one per line, `#` comments, http(s) only."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+    except (OSError, ValueError):
+        return []
+    urls = []
+    for line in lines:
+        u = line.split("#", 1)[0].strip().rstrip("/")
+        try:
+            sp = urlsplit(u)
+            if sp.scheme in ("http", "https") and sp.hostname:
+                u = urlunsplit(sp._replace(netloc=sp.netloc.rsplit("@", 1)[-1]))  # drop user:pw@
+                if u not in urls:
+                    urls.append(u)
+        except ValueError:  # e.g. an unclosed [ in an IPv6 host
+            continue
+    return urls
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **kw):
+        return None  # the 3xx surfaces as HTTPError: a peer must not bounce us to 127.0.0.1 or metadata
+
+
+# ProxyHandler({}): ignore http_proxy env, peers are reached directly over the tailnet
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
+
+
+def fetch_peer(url):
+    """Parsed JSON of a peer's /api/sessions, or raises. PEER_TIMEOUT is a deadline for the body."""
+    # shortcut: DNS lookup is not bounded by the deadline, upgrade to per-peer threads if a peer's DNS hangs
+    end = time.monotonic() + PEER_TIMEOUT
+    buf = b""
+    with _OPENER.open(url + "/api/sessions", timeout=PEER_TIMEOUT) as r:
+        while True:
+            if time.monotonic() > end:
+                raise TimeoutError("peer too slow")
+            chunk = r.read1(65536)
+            if not chunk:
+                break
+            buf += chunk
+            if len(buf) > MAX_BODY:
+                raise ValueError("peer body too big")
+    return json.loads(buf)
+
+
+def clean_peer(j):
+    """(node, sessions) from a peer's /api/sessions JSON, trusting nothing. Raises ValueError."""
+    if not isinstance(j, dict) or not isinstance(j.get("node"), str) or not isinstance(j.get("sessions"), list):
+        raise ValueError("not a board payload")
+    out = []
+    for s in j["sessions"]:
+        if not isinstance(s, dict) or s.get("state") not in ORDER:
+            continue
+        r = {}
+        for k in PEER_KEYS:
+            v = s.get(k)
+            if k in ("since", "updated"):
+                ok = isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e15  # false for nan, inf and huge ints
+                r[k] = v if ok else 0
+            else:
+                r[k] = clip(v) if isinstance(v, str) else ""
+        r["state"] = s["state"]
+        out.append(r)
+    out.sort(key=lambda r: (ORDER[r["state"]], -r["since"]))
+    return clip(j["node"], 80), out[:PEER_SESSIONS]
+
+
 class Board:
-    def __init__(self, claude_bin=None):
+    def __init__(self, claude_bin=None, peers_path=None):
         self.rows = {}
         self.agents_ok = False
         self.version = 0
         self.cond = threading.Condition()
         self.claude_bin = claude_bin or os.environ.get("CLAUDE_BIN") or os.path.expanduser("~/.local/bin/claude")
         self.node = socket.gethostname()
+        self.peers_path = peers_path or os.environ.get("BOARD_PEERS") or "/etc/claude-node/peers"
+        self.peers = {}
 
     def payload(self):
         with self.cond:
             return json.dumps({"node": self.node, "now": time.time(), "agents": self.agents_ok,
-                               "sessions": snapshot(self.rows)})
+                               "sessions": snapshot(self.rows)}, allow_nan=False)
+
+    def nodes_payload(self):
+        with self.cond:
+            mine = {"node": self.node, "url": "", "ok": True, "agents": self.agents_ok,
+                    "sessions": snapshot(self.rows)}
+            return json.dumps({"now": time.time(), "nodes": [mine] + list(self.peers.values())},
+                              allow_nan=False)
 
     def hook(self, p, now=None):
         with self.cond:
@@ -172,6 +258,34 @@ class Board:
     def poll_forever(self):
         while True:
             self.poll_once()
+            time.sleep(POLL_EVERY)
+
+    def poll_peers_once(self, now=None):
+        urls = read_peers(self.peers_path)
+        with self.cond:
+            old = dict(self.peers)
+        new = {}
+        for u in urls:
+            host = urlsplit(u).hostname
+            try:
+                node, sessions = clean_peer(fetch_peer(u))
+                e = {"url": u, "node": node, "ok": True, "sessions": sessions}
+            except Exception:  # one bad peer (network, bad JSON, RecursionError...) must not stop the rest
+                e = {"url": u, "node": old.get(u, {}).get("node", host), "ok": False, "sessions": []}
+            same = u in old and {k: v for k, v in old[u].items() if k != "at"} == e
+            new[u] = old[u] if same else dict(e, at=now or time.time())  # `at`: when it last changed
+        with self.cond:
+            self.peers = new
+            if json.dumps(new, sort_keys=True) != json.dumps(old, sort_keys=True):
+                self.version += 1
+                self.cond.notify_all()
+
+    def poll_peers_forever(self):
+        while True:
+            try:
+                self.poll_peers_once()
+            except Exception:  # the thread must never die
+                pass
             time.sleep(POLL_EVERY)
 
 
@@ -234,6 +348,8 @@ def make_handler(board):
                 return self._send(200, body, ctype)
             if path == "/api/sessions":
                 return self._send(200, board.payload().encode(), "application/json")
+            if path == "/api/nodes":
+                return self._send(200, board.nodes_payload().encode(), "application/json")
             if path == "/events":
                 return self._events()
             self._send(404)
@@ -249,7 +365,7 @@ def make_handler(board):
                             board.cond.wait(KEEPALIVE)
                         seen = board.version
                     # a snapshot on every wake-up doubles as the keepalive the page counts on
-                    self.wfile.write(b"data: " + board.payload().encode() + b"\n\n")
+                    self.wfile.write(b"data: " + board.nodes_payload().encode() + b"\n\n")
                     self.wfile.flush()
             except OSError:
                 pass
@@ -266,4 +382,5 @@ def make_server(board, port):
 if __name__ == "__main__":
     b = Board()
     threading.Thread(target=b.poll_forever, daemon=True).start()
+    threading.Thread(target=b.poll_peers_forever, daemon=True).start()
     make_server(b, int(os.environ.get("BOARD_PORT", "8790"))).serve_forever()
