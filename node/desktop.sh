@@ -24,6 +24,12 @@ echo "deb [arch=$arch signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.
 apt-get -o DPkg::Lock::Timeout=600 update
 apt-get -o DPkg::Lock::Timeout=600 install -y google-chrome-stable
 
+echo "== desktop: Chrome policy (Claude in Chrome blocked)"
+# The node's Chrome holds every synced sign-in; with the extension on, any Claude session of the
+# account could drive it. Blocked by local policy: disabled, data kept, not synced to other devices.
+install -d -m 0755 /etc/opt/chrome/policies/managed
+echo '{"ExtensionInstallBlocklist": ["fcoeoabgfenejglbffodgkkbkcdhcgfn"]}' >/etc/opt/chrome/policies/managed/claude-node.json
+
 echo "== desktop: passwords (created once, never printed)"
 sudo -u claude bash -s <<'CLAUDE'
 set -euo pipefail
