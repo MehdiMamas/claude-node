@@ -18,7 +18,7 @@ The first run asks questions ("Enable Remote Control?", "Trust this folder?") an
    ```
    mkdir -p ~/rc && cd ~/rc && claude remote-control --spawn same-dir --permission-mode bypassPermissions
    ```
-3. Answer every prompt with `y`, then press Ctrl+C.
+3. Answer every prompt with `y`, then press Ctrl+C. This run only accepts the first-run prompts; the service adds `--chrome` itself.
 4. From a user with sudo, start the unit:
    ```
    sudo systemctl --user -M claude@ start claude-remote-control
@@ -51,7 +51,7 @@ To turn it off, add a drop-in with `systemctl --user edit claude-remote-control`
 ```
 [Service]
 ExecStart=
-ExecStart=%h/.local/bin/claude remote-control --spawn same-dir --permission-mode default
+ExecStart=%h/.local/bin/claude remote-control --chrome --spawn same-dir --permission-mode default
 ```
 
 ## Known gaps
