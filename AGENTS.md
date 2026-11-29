@@ -9,6 +9,7 @@ A one-command setup that turns a plain Linux server (Ubuntu Server LTS, minimal)
 - One Claude account per node owner; never rotate accounts to get around usage limits.
 - Every change starts from an issue with a Plan; work in `.worktrees/<branch>`.
 - Must work on arm64 and x86_64, including Raspberry Pi 4/5 (Ubuntu Server for Pi or Raspberry Pi OS, both Debian-family). Follow normal Linux conventions: systemd units, /etc and /opt layout, apt packages, FHS paths, no distro-specific hacks.
+- Merge only in one command after the watch passes: `gh pr checks <n> --watch --fail-fast && gh pr merge <n> --squash`. A green report from earlier does not count: every push starts new checks (PR #22 was merged with install and boot still pending).
 - Public repo: anyone can contribute. Self-hosted runners never run this repo's CI (fork PRs could run code on them); CI uses GitHub-hosted runners.
 
 ## Layout (planned)
