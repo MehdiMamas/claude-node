@@ -15,7 +15,7 @@ import threading
 import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 HOOK_WINS = 30  # seconds a hook-set state beats the poll
 STALE = 24 * 3600  # drop hook-only rows with no news for this long (missed SessionEnd)
@@ -26,7 +26,8 @@ RUNNING_EVENTS = {"UserPromptSubmit", "PostToolUse", "PostToolUseFailure"}
 WAITING_NOTIFY = {"permission_prompt", "elicitation_dialog"}
 ORDER = {"waiting": 0, "running": 1, "idle": 2}
 PEER_KEYS = ("id", "name", "cwd", "state", "detail", "since", "updated")
-PEER_TIMEOUT = 5
+PEER_TIMEOUT = 5  # seconds for the whole fetch, see fetch_peer
+PEER_SESSIONS = 200
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -148,9 +149,42 @@ def read_peers(path):
     urls = []
     for line in lines:
         u = line.split("#", 1)[0].strip().rstrip("/")
-        if urlsplit(u).scheme in ("http", "https") and urlsplit(u).hostname and u not in urls:
-            urls.append(u)
+        try:
+            sp = urlsplit(u)
+            if sp.scheme in ("http", "https") and sp.hostname:
+                u = urlunsplit(sp._replace(netloc=sp.netloc.rsplit("@", 1)[-1]))  # drop user:pw@
+                if u not in urls:
+                    urls.append(u)
+        except ValueError:  # e.g. an unclosed [ in an IPv6 host
+            continue
     return urls
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **kw):
+        return None  # the 3xx surfaces as HTTPError: a peer must not bounce us to 127.0.0.1 or metadata
+
+
+# ProxyHandler({}): ignore http_proxy env, peers are reached directly over the tailnet
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
+
+
+def fetch_peer(url):
+    """Parsed JSON of a peer's /api/sessions, or raises. PEER_TIMEOUT is a deadline for the body."""
+    # shortcut: DNS lookup is not bounded by the deadline, upgrade to per-peer threads if a peer's DNS hangs
+    end = time.monotonic() + PEER_TIMEOUT
+    buf = b""
+    with _OPENER.open(url + "/api/sessions", timeout=PEER_TIMEOUT) as r:
+        while True:
+            if time.monotonic() > end:
+                raise TimeoutError("peer too slow")
+            chunk = r.read1(65536)
+            if not chunk:
+                break
+            buf += chunk
+            if len(buf) > MAX_BODY:
+                raise ValueError("peer body too big")
+    return json.loads(buf)
 
 
 def clean_peer(j):
@@ -165,13 +199,14 @@ def clean_peer(j):
         for k in PEER_KEYS:
             v = s.get(k)
             if k in ("since", "updated"):
-                r[k] = v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+                ok = isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e15  # false for nan, inf and huge ints
+                r[k] = v if ok else 0
             else:
                 r[k] = clip(v) if isinstance(v, str) else ""
         r["state"] = s["state"]
         out.append(r)
     out.sort(key=lambda r: (ORDER[r["state"]], -r["since"]))
-    return clip(j["node"], 80), out
+    return clip(j["node"], 80), out[:PEER_SESSIONS]
 
 
 class Board:
@@ -188,14 +223,14 @@ class Board:
     def payload(self):
         with self.cond:
             return json.dumps({"node": self.node, "now": time.time(), "agents": self.agents_ok,
-                               "sessions": snapshot(self.rows)})
+                               "sessions": snapshot(self.rows)}, allow_nan=False)
 
     def nodes_payload(self):
-        me = json.loads(self.payload())
-        mine = {"node": me["node"], "url": "", "ok": True, "agents": me["agents"], "sessions": me["sessions"]}
         with self.cond:
-            peers = list(self.peers.values())
-        return json.dumps({"now": me["now"], "nodes": [mine] + peers})
+            mine = {"node": self.node, "url": "", "ok": True, "agents": self.agents_ok,
+                    "sessions": snapshot(self.rows)}
+            return json.dumps({"now": time.time(), "nodes": [mine] + list(self.peers.values())},
+                              allow_nan=False)
 
     def hook(self, p, now=None):
         with self.cond:
@@ -233,10 +268,9 @@ class Board:
         for u in urls:
             host = urlsplit(u).hostname
             try:
-                with urllib.request.urlopen(u + "/api/sessions", timeout=PEER_TIMEOUT) as r:
-                    node, sessions = clean_peer(json.loads(r.read(MAX_BODY)))
+                node, sessions = clean_peer(fetch_peer(u))
                 e = {"url": u, "node": node, "ok": True, "sessions": sessions}
-            except (OSError, ValueError):  # URLError, timeouts and bad JSON all land here
+            except Exception:  # one bad peer (network, bad JSON, RecursionError...) must not stop the rest
                 e = {"url": u, "node": old.get(u, {}).get("node", host), "ok": False, "sessions": []}
             same = u in old and {k: v for k, v in old[u].items() if k != "at"} == e
             new[u] = old[u] if same else dict(e, at=now or time.time())  # `at`: when it last changed
@@ -248,7 +282,10 @@ class Board:
 
     def poll_peers_forever(self):
         while True:
-            self.poll_peers_once()
+            try:
+                self.poll_peers_once()
+            except Exception:  # the thread must never die
+                pass
             time.sleep(POLL_EVERY)
 
 

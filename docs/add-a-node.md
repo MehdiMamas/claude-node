@@ -61,3 +61,5 @@ https://pi.<tailnet>.ts.net
 ```
 
 Only `http://` and `https://` URLs count; blank lines and `#` comments are ignored. The board re-reads the file every 10 s, so no restart is needed. Each peer's `/api/sessions` is fetched from the node itself (5 s timeout) and shown as its own group with an online or "unreachable" pill. A peer that lists this node back is fine: `/api/sessions` only ever shows one node.
+
+`/api/nodes` re-serves every peer's sessions to anyone who can open this node's board, so list only peers whose viewers are the same people.

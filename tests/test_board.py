@@ -1,11 +1,13 @@
 """State logic and the hook endpoint (204 contract) of node/board/board.py. Stdlib only."""
 import http.client
+import http.server
 import json
 import os
 import socket
 import sys
 import tempfile
 import threading
+import time
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "node", "board"))
@@ -174,6 +176,153 @@ class Peers(unittest.TestCase):
             c.close()
             srv.shutdown()
         psrv.shutdown()
+
+
+class Serve:
+    """A tiny fake peer: handler(h) writes the response for every GET."""
+
+    def __init__(self, handler):
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                handler(self)
+
+            def log_message(self, *a):
+                pass
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.srv.daemon_threads = True
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.url = "http://127.0.0.1:%d" % self.srv.server_address[1]
+
+    def close(self):
+        self.srv.shutdown()
+
+
+def send(h, body, code=200):
+    h.send_response(code)
+    h.send_header("Content-Length", str(len(body)))
+    h.end_headers()
+    h.wfile.write(body)
+
+
+class Hostile(unittest.TestCase):
+    def poll(self, handler, **kw):
+        p = Serve(handler)
+        self.addCleanup(p.close)
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        f = os.path.join(d.name, "peers")
+        with open(f, "w") as fh:
+            fh.write(p.url + chr(10))
+        me = b.Board(claude_bin="/nonexistent", peers_path=f)
+        me.poll_peers_once()
+        return me, json.loads(me.nodes_payload())["nodes"][1]
+
+    def test_nan_and_infinity_become_zero(self):
+        body = b'{"node":"n","sessions":[{"state":"idle","since":NaN,"updated":Infinity},{"state":"idle","since":1e999,"updated":-Infinity}]}'
+        me, n = self.poll(lambda h: send(h, body))
+        self.assertTrue(n["ok"])
+        self.assertEqual([(s["since"], s["updated"]) for s in n["sessions"]], [(0, 0), (0, 0)])
+        me.nodes_payload().encode().decode()  # allow_nan=False would have raised on NaN
+        self.assertNotIn("NaN", me.nodes_payload())
+        self.assertNotIn("Infinity", me.nodes_payload())
+
+    def test_huge_int_is_zero(self):
+        body = b'{"node":"n","sessions":[{"state":"idle","since":1' + b"0" * 400 + b'}]}'
+        _, n = self.poll(lambda h: send(h, body))
+        self.assertEqual(n["sessions"][0]["since"], 0)
+
+    def test_deeply_nested_json_is_just_a_bad_peer(self):
+        _, n = self.poll(lambda h: send(h, b"[" * (1 << 20)))
+        self.assertFalse(n["ok"])
+
+    def test_body_over_cap_is_bad(self):
+        pad = b" " * (b.MAX_BODY + 10)
+        _, n = self.poll(lambda h: send(h, b'{"node":"n","sessions":[]}' + pad))
+        self.assertFalse(n["ok"])
+
+    def test_redirect_is_not_followed(self):
+        target = Serve(lambda h: send(h, b'{"node":"evil","sessions":[]}'))
+        self.addCleanup(target.close)
+
+        def go(h):
+            h.send_response(302)
+            h.send_header("Location", target.url + "/api/sessions")
+            h.send_header("Content-Length", "0")
+            h.end_headers()
+        _, n = self.poll(go)
+        self.assertFalse(n["ok"])
+        self.assertNotEqual(n["node"], "evil")
+
+    def test_session_cap(self):
+        ss = [{"state": "idle", "id": str(i)} for i in range(500)]
+        _, out = b.clean_peer({"node": "n", "sessions": ss})
+        self.assertEqual(len(out), b.PEER_SESSIONS)
+
+    def test_slow_drip_is_cut_off(self):
+        old = b.PEER_TIMEOUT
+        b.PEER_TIMEOUT = 1
+        self.addCleanup(setattr, b, "PEER_TIMEOUT", old)
+
+        def drip(h):
+            h.send_response(200)
+            h.send_header("Content-Length", "100000")
+            h.end_headers()
+            try:
+                for _ in range(40):
+                    h.wfile.write(b" ")
+                    h.wfile.flush()
+                    time.sleep(0.2)
+            except OSError:
+                pass
+        t = time.monotonic()
+        _, n = self.poll(drip)
+        self.assertFalse(n["ok"])
+        self.assertLess(time.monotonic() - t, 4)
+
+    def test_bad_peer_lines_and_userinfo(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "peers")
+            with open(f, "w") as fh:
+                fh.write(chr(10).join(["http://[::1", "http://h:abc", "http://u:pw@good.example:81/", chr(0) + "junk"]))
+            urls = b.read_peers(f)
+            self.assertIn("http://good.example:81", urls)
+            self.assertFalse([u for u in urls if "pw" in u or "[" in u])
+            me = b.Board(claude_bin="/nonexistent", peers_path=f)
+            me.poll_peers_once()  # InvalidURL for http://h:abc must not escape
+            self.assertTrue(all(not n["ok"] for n in json.loads(me.nodes_payload())["nodes"][1:]))
+
+    def test_loop_survives_exceptions(self):
+        me = b.Board(claude_bin="/nonexistent")
+        calls = []
+
+        def boom(now=None):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RecursionError()
+            raise SystemExit  # ends the loop for the test
+
+        me.poll_peers_once = boom
+        old = b.POLL_EVERY
+        b.POLL_EVERY = 0
+        self.addCleanup(setattr, b, "POLL_EVERY", old)
+        with self.assertRaises(SystemExit):
+            me.poll_peers_forever()
+        self.assertEqual(len(calls), 2)
+
+    def test_events_first_message_has_nodes_shape(self):
+        board = b.Board(claude_bin="/nonexistent")
+        srv = b.make_server(board, 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.shutdown)
+        c = http.client.HTTPConnection("127.0.0.1", srv.server_address[1], timeout=5)
+        c.request("GET", "/events")
+        r = c.getresponse()
+        line = r.fp.readline()
+        c.close()
+        j = json.loads(line[len(b"data: "):])
+        self.assertEqual(sorted(j), ["nodes", "now"])
+        self.assertEqual(j["nodes"][0]["url"], "")
+        self.assertTrue(j["nodes"][0]["ok"])
 
 
 if __name__ == "__main__":
