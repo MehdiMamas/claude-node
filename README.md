@@ -30,6 +30,16 @@ CI checks both profiles with `cloud-init schema`, fails if a placeholder is miss
 - Tailscale for access, key-only SSH, no public ports.
 - Memory limits on the systemd units so several sessions can share one small machine.
 
+## Fleet: the owner's own tools every node uses
+
+The owner's desktop (desktop-mehdi-1) is the source of truth; GitHub stays the fallback for working from anywhere (clone, push, done).
+
+| Tool | What it does on the fleet |
+|---|---|
+| [claude-sync](https://github.com/MehdiMamas/claude-sync) / claude-sync-data | Same Claude settings, rules and memory on every machine. |
+| [chrome-session-sync](https://github.com/MehdiMamas/chrome-session-sync) | Nodes open the owner's sites already signed in; the hub runs on the desktop, nodes receive. Plan: [#26](../../issues/26). |
+| [pc-projects](https://github.com/MehdiMamas/pc-projects) | The desktop's Projects folder shared over Tailscale (SMB), so the laptop and Mac edit on the desktop instead of keeping their own copies. |
+
 ## Roadmap
 
 Work runs in parallel lanes; a step waits only for what it needs.
