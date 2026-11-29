@@ -1,6 +1,7 @@
 # claude-node
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MehdiMamas/claude-node/badge)](https://scorecard.dev/viewer/?uri=github.com/MehdiMamas/claude-node)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17259/badge)](https://www.bestpractices.dev/projects/17259)
 
 Turn a plain Linux box (Ubuntu Server, Raspberry Pi, a cloud VM, an old PC) into an always-on [Claude Code](https://docs.anthropic.com/en/docs/claude-code) node.
 
