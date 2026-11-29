@@ -1706,34 +1706,52 @@
       "title": "First node and sign-in sync: start here",
       "page": "v6"
     },
-    "V7-Progress.dc.html": {
+    "V7-Main.dc.html": {
       "x": 0,
       "y": 0,
-      "w": 760,
-      "h": 420,
-      "title": "v7 progress",
+      "w": 1280,
+      "h": 1700,
+      "title": "claude-node laptop OS: start here",
       "page": "v7"
     },
-    "V7-Main.dc.html": {
-      "x": 860,
+    "V7-Answer.dc.html": {
+      "x": 1380,
       "y": 0,
-      "w": 1280,
-      "h": 1500,
-      "title": "claude-node laptop OS: start here",
+      "w": 1240,
+      "h": 780,
+      "title": "Answer: is the board what I will see?",
       "page": "v7"
     },
     "V7-ScDesktop.dc.html": {
       "x": 0,
-      "y": 1600,
+      "y": 1800,
       "w": 1280,
       "h": 720,
       "title": "Desktop: The board is the desktop",
       "page": "v7",
       "is_interactive": true
     },
-    "V7-ScApp.dc.html": {
+    "V7-ScDesktopEmpty.dc.html": {
       "x": 1380,
-      "y": 1600,
+      "y": 1800,
+      "w": 1280,
+      "h": 720,
+      "title": "Desktop-Empty: Nothing needs you",
+      "page": "v7",
+      "is_interactive": true
+    },
+    "V7-ScDesktopOffline.dc.html": {
+      "x": 2760,
+      "y": 1800,
+      "w": 1280,
+      "h": 720,
+      "title": "Desktop-Offline: Node unreachable over Tailscale",
+      "page": "v7",
+      "is_interactive": true
+    },
+    "V7-ScApp.dc.html": {
+      "x": 0,
+      "y": 2620,
       "w": 1280,
       "h": 720,
       "title": "DesktopApp: Firefox window above the board",
@@ -1741,8 +1759,8 @@
       "is_interactive": true
     },
     "V7-ScSearch.dc.html": {
-      "x": 2760,
-      "y": 1600,
+      "x": 1380,
+      "y": 2620,
       "w": 1280,
       "h": 720,
       "title": "Discover-Search: Discover: search results",
@@ -1750,8 +1768,8 @@
       "is_interactive": true
     },
     "V7-ScAppPage.dc.html": {
-      "x": 0,
-      "y": 2420,
+      "x": 2760,
+      "y": 2620,
       "w": 1280,
       "h": 720,
       "title": "Discover-App: Discover: app page with source picker",
@@ -1759,8 +1777,8 @@
       "is_interactive": true
     },
     "V7-ScInstalling.dc.html": {
-      "x": 1380,
-      "y": 2420,
+      "x": 0,
+      "y": 3440,
       "w": 1280,
       "h": 720,
       "title": "Discover-Installing: Discover: installing",
@@ -1768,8 +1786,8 @@
       "is_interactive": true
     },
     "V7-ScDone.dc.html": {
-      "x": 2760,
-      "y": 2420,
+      "x": 1380,
+      "y": 3440,
       "w": 1280,
       "h": 720,
       "title": "Discover-Done: Discover: installed, Launch",
@@ -1777,8 +1795,8 @@
       "is_interactive": true
     },
     "V7-ScNoFlathub.dc.html": {
-      "x": 0,
-      "y": 3240,
+      "x": 2760,
+      "y": 3440,
       "w": 1280,
       "h": 720,
       "title": "Discover-NoFlathub: Discover: no Flathub source",
@@ -1786,8 +1804,8 @@
       "is_interactive": true
     },
     "V7-ScError.dc.html": {
-      "x": 1380,
-      "y": 3240,
+      "x": 0,
+      "y": 4260,
       "w": 1280,
       "h": 720,
       "title": "Discover-Error: Discover: install failed",
@@ -1795,8 +1813,8 @@
       "is_interactive": true
     },
     "V7-ScRestarting.dc.html": {
-      "x": 2760,
-      "y": 3240,
+      "x": 1380,
+      "y": 4260,
       "w": 1280,
       "h": 720,
       "title": "BoardRestarting: Board closed, coming back",
@@ -1804,8 +1822,8 @@
       "is_interactive": true
     },
     "V7-ScFullscreen.dc.html": {
-      "x": 0,
-      "y": 4060,
+      "x": 2760,
+      "y": 4260,
       "w": 1280,
       "h": 720,
       "title": "AppFullscreen: App fullscreen over the board",
@@ -1813,8 +1831,8 @@
       "is_interactive": true
     },
     "V7-ScLocked.dc.html": {
-      "x": 1380,
-      "y": 4060,
+      "x": 0,
+      "y": 5080,
       "w": 1280,
       "h": 720,
       "title": "Locked: Lock screen",
@@ -1823,16 +1841,16 @@
     },
     "V7-Happy.dc.html": {
       "x": 0,
-      "y": 4880,
+      "y": 5900,
       "w": 960,
-      "h": 644,
+      "h": 706,
       "title": "Happy: install an app and open it above the board",
       "page": "v7",
       "is_interactive": true
     },
     "V7-SFlathub.dc.html": {
       "x": 1060,
-      "y": 4880,
+      "y": 5900,
       "w": 960,
       "h": 334,
       "title": "Edge: Flathub missing",
@@ -1841,16 +1859,16 @@
     },
     "V7-SFail.dc.html": {
       "x": 2120,
-      "y": 4880,
+      "y": 5900,
       "w": 960,
-      "h": 334,
+      "h": 396,
       "title": "Error: install fails",
       "page": "v7",
       "is_interactive": true
     },
     "V7-SClosed.dc.html": {
       "x": 3180,
-      "y": 4880,
+      "y": 5900,
       "w": 960,
       "h": 334,
       "title": "Edge: board closed",
@@ -1859,7 +1877,7 @@
     },
     "V7-SFull.dc.html": {
       "x": 4240,
-      "y": 4880,
+      "y": 5900,
       "w": 960,
       "h": 334,
       "title": "Edge: app fullscreen",
@@ -1868,16 +1886,16 @@
     },
     "V7-SLid.dc.html": {
       "x": 0,
-      "y": 5624,
+      "y": 6706,
       "w": 960,
-      "h": 334,
+      "h": 396,
       "title": "Edge: lid closed",
       "page": "v7",
       "is_interactive": true
     },
     "V7-SRemote.dc.html": {
       "x": 1060,
-      "y": 5624,
+      "y": 6706,
       "w": 960,
       "h": 334,
       "title": "Edge: remote take-over while locked",
@@ -1886,7 +1904,7 @@
     },
     "V7-Flow.dc.html": {
       "x": 0,
-      "y": 6058,
+      "y": 7202,
       "w": 1240,
       "h": 960,
       "title": "Flow: install an app on the laptop",
@@ -1894,15 +1912,15 @@
     },
     "V7-Edge.dc.html": {
       "x": 1340,
-      "y": 6058,
+      "y": 7202,
       "w": 1240,
-      "h": 880,
+      "h": 1060,
       "title": "Edge cases",
       "page": "v7"
     },
     "V7-Deploy.dc.html": {
       "x": 2680,
-      "y": 6058,
+      "y": 7202,
       "w": 1000,
       "h": 640,
       "title": "UML deployment diagram",
@@ -1910,7 +1928,7 @@
     },
     "V7-Component.dc.html": {
       "x": 3780,
-      "y": 6058,
+      "y": 7202,
       "w": 760,
       "h": 600,
       "title": "UML component diagram: new and kept",
@@ -1918,7 +1936,7 @@
     },
     "V7-ER.dc.html": {
       "x": 0,
-      "y": 7118,
+      "y": 8362,
       "w": 800,
       "h": 560,
       "title": "Data: board payloads",
@@ -1926,7 +1944,7 @@
     },
     "V7-Seq.dc.html": {
       "x": 900,
-      "y": 7118,
+      "y": 8362,
       "w": 900,
       "h": 600,
       "title": "UML sequence: board load and hook",
@@ -1934,7 +1952,7 @@
     },
     "V7-Api.dc.html": {
       "x": 1900,
-      "y": 7118,
+      "y": 8362,
       "w": 1240,
       "h": 520,
       "title": "Endpoints",
@@ -1942,7 +1960,7 @@
     },
     "V7-Why.dc.html": {
       "x": 3240,
-      "y": 7118,
+      "y": 8362,
       "w": 1100,
       "h": 640,
       "title": "Why this and not that",
@@ -1950,7 +1968,7 @@
     },
     "V7-Design.dc.html": {
       "x": 0,
-      "y": 7858,
+      "y": 9102,
       "w": 1280,
       "h": 900,
       "title": "Design: colours and type",
@@ -1958,31 +1976,31 @@
     },
     "V7-Decisions.dc.html": {
       "x": 1380,
-      "y": 7858,
+      "y": 9102,
       "w": 1300,
-      "h": 1250,
+      "h": 2100,
       "title": "Decisions",
       "page": "v7"
     },
     "V7-Plan.dc.html": {
       "x": 2780,
-      "y": 7858,
+      "y": 9102,
       "w": 1300,
-      "h": 960,
+      "h": 1120,
       "title": "Plan",
       "page": "v7"
     },
     "V7-Questions.dc.html": {
       "x": 0,
-      "y": 9208,
+      "y": 11302,
       "w": 1100,
-      "h": 520,
+      "h": 640,
       "title": "Questions and risks",
       "page": "v7"
     },
     "V7-Sources.dc.html": {
       "x": 1200,
-      "y": 9208,
+      "y": 11302,
       "w": 1000,
       "h": 640,
       "title": "Sources",
@@ -1990,17 +2008,19 @@
     },
     "V7-History.dc.html": {
       "x": 2300,
-      "y": 9208,
+      "y": 11302,
       "w": 1000,
-      "h": 420,
+      "h": 520,
       "title": "History",
       "page": "v7"
     }
   },
   "order": [
-    "V7-Progress.dc.html",
     "V7-Main.dc.html",
+    "V7-Answer.dc.html",
     "V7-ScDesktop.dc.html",
+    "V7-ScDesktopEmpty.dc.html",
+    "V7-ScDesktopOffline.dc.html",
     "V7-ScApp.dc.html",
     "V7-ScSearch.dc.html",
     "V7-ScAppPage.dc.html",

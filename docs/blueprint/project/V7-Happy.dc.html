@@ -21,7 +21,7 @@ body{margin:0;background:var(--surface-0)}
 .card.hist{border-style:dashed}
 .tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
 .tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
-.tbx th{text-align:left;font:600 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx th{text-align:left;font:600 11px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
 .tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbx tr:last-child td{border-bottom:0}
 .tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
@@ -31,7 +31,7 @@ body{margin:0;background:var(--surface-0)}
 .tg.z{background:var(--surface-2);color:var(--ink-2)}
 .tg.i{background:var(--info-soft);color:var(--info)}
 .bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
-.bx .who{display:block;font:600 9px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx .who{display:block;font:600 11px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
 .bx b{display:block;font:600 12px/15px var(--ui)}
 .bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
 .bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
@@ -40,7 +40,7 @@ body{margin:0;background:var(--surface-0)}
 .bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
 .bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
 .bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
-.bx .nn{position:absolute;right:6px;top:5px;font:600 10px/14px var(--mono);color:var(--ink-3)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 11px/14px var(--mono);color:var(--ink-3)}
 .lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
 .lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
 .dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
@@ -77,9 +77,9 @@ body{margin:0;background:var(--surface-0)}
 .sbtn.d{color:var(--danger)!important}
 </style>
 </helmet>
-<div class="sc v4" data-page="v7" data-created="2026-11-29" data-updated="2026-11-29" data-status="current" data-scenario="V7-Happy" data-kind="happy" data-story="As a laptop owner, I want to install an app from a store and open it above the board, so that the laptop works like a normal Linux laptop while the board stays my desktop" style="width:960px;height:644px;overflow:hidden"><h1 style="margin-bottom:6px;">Happy: install an app and open it above the board</h1><div class="meta" style="margin:6px 0 10px"><span>happy</span><span>Status: current</span><span>Updated 2026-11-29</span></div><p>As a laptop owner, I want to install an app from a store and open it above the board, so that the laptop works like a normal Linux laptop while the board stays my desktop. Click a step to open its screen. <a href="V7-Flow.dc.html">See the flow</a> · <a href="V7-Edge.dc.html">edge cases</a> · <a href="V7-Main.dc.html">cover</a>.</p><ol><li><a href="V7-ScDesktop.dc.html" data-flow="V7-Flow:n1" data-endpoint="GET /events">Boot to the board</a><span>Plasma autologins and the board is the desktop; its live stream starts. Calls GET /events.</span></li><li><a href="V7-ScSearch.dc.html" data-flow="V7-Flow:n2">Open Discover and search</a><span>Results show Flathub and Snap Store sources.</span></li><li><a href="V7-ScAppPage.dc.html" data-flow="V7-Flow:n3">Pick the source</a><span>Flathub is the source.</span></li><li><a href="V7-ScInstalling.dc.html" data-flow="V7-Flow:n4">Install</a><span>Discover installs from Flathub.</span></li><li><a href="V7-ScDone.dc.html" data-flow="V7-Flow:n5">Installed</a><span>Launch is offered.</span></li><li><a href="V7-ScApp.dc.html" data-flow="V7-Flow:n6">Launch above the board</a><span>The window opens above the board, which stays below.</span></li><li><a href="V7-ScDesktop.dc.html" data-flow="V7-Flow:n7" data-endpoint="POST /hooks/event">Close the app, see what needs you</a><span>A Claude session needing an answer posts a hook event and the board shows it. Calls POST /hooks/event.</span></li></ol></div>
+<div class="sc v4" data-page="v7" data-created="2026-11-29" data-updated="2026-11-29" data-status="current" data-scenario="V7-Happy" data-kind="happy" data-story="As a laptop owner, I want to install an app from a store and open it above the board, so that the laptop works like a normal Linux laptop while the board stays my desktop" style="width:960px;height:706px;overflow:hidden"><h1 style="margin-bottom:6px;">Happy: install an app and open it above the board</h1><div class="meta" style="margin:6px 0 10px"><span>happy</span><span>Status: current</span><span>Updated 2026-11-29</span></div><p>As a laptop owner, I want to install an app from a store and open it above the board, so that the laptop works like a normal Linux laptop while the board stays my desktop. Click a step to open its screen. <a href="V7-Flow.dc.html">See the flow</a> · <a href="V7-Edge.dc.html">edge cases</a> · <a href="V7-Main.dc.html">cover</a>.</p><ol><li><a href="V7-ScDesktop.dc.html" data-flow="V7-Flow:n1" data-endpoint="GET /events">Boot to the board</a><span>Plasma autologins and the board is the desktop; its live stream starts. Calls GET /events.</span></li><li><a href="V7-ScSearch.dc.html" data-flow="V7-Flow:n2">Open Discover and search</a><span>Results show Flathub and Snap Store sources.</span></li><li><a href="V7-ScAppPage.dc.html" data-flow="V7-Flow:n3">Pick the source</a><span>Flathub is the source.</span></li><li><a href="V7-ScInstalling.dc.html" data-flow="V7-Flow:n4">Install</a><span>Discover installs from Flathub.</span></li><li><a href="V7-ScDone.dc.html" data-flow="V7-Flow:n5">Installed</a><span>Launch is offered.</span></li><li><a href="V7-ScApp.dc.html" data-flow="V7-Flow:n6">Launch above the board</a><span>The window opens above the board, which stays below.</span></li><li><a href="V7-ScDesktop.dc.html" data-flow="V7-Flow:n7" data-endpoint="POST /hooks/event">Close the app, see what needs you</a><span>A Claude session needing an answer posts a hook event and the board shows it. Calls POST /hooks/event.</span></li><li><a href="V7-ScDesktopEmpty.dc.html" data-flow="V7-Flow:n7">Answer it, nothing is left</a><span>The board shows "Nothing needs you." once no session waits.</span></li></ol></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":644}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":706}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

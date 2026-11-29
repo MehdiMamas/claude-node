@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>v7 progress</title>
+<html lang="en"><head><meta charset="utf-8"><title>Answer: is the board what I will see?</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="console.css">
 </head><body><x-dc>
@@ -21,7 +21,7 @@ body{margin:0;background:var(--surface-0)}
 .card.hist{border-style:dashed}
 .tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
 .tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
-.tbx th{text-align:left;font:600 10px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx th{text-align:left;font:600 11px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
 .tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbx tr:last-child td{border-bottom:0}
 .tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
@@ -31,7 +31,7 @@ body{margin:0;background:var(--surface-0)}
 .tg.z{background:var(--surface-2);color:var(--ink-2)}
 .tg.i{background:var(--info-soft);color:var(--info)}
 .bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
-.bx .who{display:block;font:600 9px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx .who{display:block;font:600 11px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
 .bx b{display:block;font:600 12px/15px var(--ui)}
 .bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
 .bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
@@ -40,7 +40,7 @@ body{margin:0;background:var(--surface-0)}
 .bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
 .bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
 .bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
-.bx .nn{position:absolute;right:6px;top:5px;font:600 10px/14px var(--mono);color:var(--ink-3)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 11px/14px var(--mono);color:var(--ink-3)}
 .lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
 .lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
 .dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
@@ -77,9 +77,9 @@ body{margin:0;background:var(--surface-0)}
 .sbtn.d{color:var(--danger)!important}
 </style>
 </helmet>
-<div class="v4 pad" data-page="v7" data-created="2026-11-29" data-updated="2026-11-29" data-status="current" style="position:relative;width:760px;height:420px;overflow:hidden"><div class="meta" style="margin-bottom:8px"><span>Progress</span><span>Status: current</span><span>Updated 2026-11-29</span></div><h1 style="margin-bottom:6px;">v7 in progress</h1><p style="margin:6px 0 10px;">34 of 34 frames built. Now building: nothing, running the gate. Blocker: none.</p><div class="bar" style="height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:var(--accent)"></i></div><p style="margin:6px 0 10px;color:var(--ink-2)">This page is the laptop-as-OS plan from <a href="https://github.com/MehdiMamas/claude-node/issues/29">issue 29</a>. Start at <a href="V7-Main.dc.html">the cover</a>. The page is renamed to a dated version when the checks pass.</p></div>
+<div class="v4 pad" data-page="v7" data-created="2026-11-29" data-updated="2026-11-29" data-status="current" style="position:relative;width:1240px;height:780px;overflow:hidden"><div class="meta" style="margin-bottom:8px"><span>Answer</span><span>Status: current</span><span>Updated 2026-11-29</span></div><h1 style="margin-bottom:6px;margin-bottom:10px">Is the board what I will see on the laptop?</h1><p style="margin:0 0 14px;font:600 17px/26px var(--ui);max-width:1000px">Yes, the board is what you'd see, as the desktop of a normal Linux laptop; apps open in their own windows on top.</p><p style="margin:0 0 6px;max-width:1000px">Not a custom distro: stock Ubuntu 26.04 LTS with its own KDE Plasma packages (kubuntu-desktop), and the claude-node layer on top with the autoinstall we already have. <a href="V7-Main.dc.html">Back to the start page</a> · <a href="V7-Decisions.dc.html">Decisions</a></p><h2 style="margin:14px 0 6px">What is weak in the idea, and the better option</h2><div class="tbx"><table><thead><tr><th>Part of the idea</th><th>Why it is weak</th><th>Better</th></tr></thead><tbody><tr><td>"a distro of linux"</td><td>A remix ISO (Cubic, live-build) must be rebuilt for every point release; Cubic's newest Launchpad build is 2024.02 for 24.04, so 26.04 support is unconfirmed; it breaks the repo rule "Base OS stays stock Ubuntu … no custom distro".</td><td>Stock Ubuntu Server 26.04 autoinstall (autoinstall/user-data, already tested in CI) plus the kubuntu-desktop package plus our layer; same result, nothing to maintain.</td></tr><tr><td>"the interface should be there as the desktop" (a web page as the wallpaper)</td><td>The Plasma HTML Wallpaper plugin was last updated about 991 days ago; a wallpaper is not a real window, so clicks only reach it in a special "Desktop View" mode; a layer-shell WebKit background needs labwc or Sway (niche) and does not run on GNOME.</td><td>The board opens as a normal Chrome --app window; a KWin window rule (plain KDE config) keeps it below every other window, without a frame, and out of the taskbar and Alt+Tab; all stock KDE and Chrome.</td></tr><tr><td>Today's VM screen (Xvnc + Openbox + one Chrome)</td><td>Kubuntu 26.04 is Wayland only and X11 is not installed, so Xvnc and Openbox do not carry over.</td><td>Plasma Wayland; remote take-over goes through KRdp (built into Plasma, shares the live session); it needs autologin because it cannot show the login screen.</td></tr><tr><td>"supports all sort of apps"</td><td>Works out of the box; the one gap is that Discover has no Flathub until we add it.</td><td>Discover is the store for apt, Snap and Flatpak, and we add Flathub.</td></tr><tr><td>Claude in Chrome on that desktop</td><td>Blocked on nodes since #28, because the node's Chrome holds every synced sign-in.</td><td>This is decision 3 on the Decisions frame.</td></tr></tbody></table></div></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":780}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }
