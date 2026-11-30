@@ -1,0 +1,13 @@
+[Unit]
+Description=Needs-you board as the desktop window (laptop profile)
+After=graphical-session.target claude-board.service
+PartOf=graphical-session.target
+
+[Service]
+# Own profile: no sign-ins, so a Claude session can never drive the owner's synced Chrome.
+ExecStart=/usr/bin/google-chrome-stable --app=http://127.0.0.1:8790 --class=claude-node-board --user-data-dir=%h/.config/claude-board-chrome --ozone-platform=wayland --password-store=basic --no-first-run --no-default-browser-check
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

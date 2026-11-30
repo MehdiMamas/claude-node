@@ -1,0 +1,38 @@
+#cloud-config
+# Ubuntu autoinstall for the laptop profile: stock Ubuntu Server plus kubuntu-desktop (Plasma Wayland)
+# and the claude-node layer (node/install.sh --profile laptop). WIPES THE WHOLE DISK.
+# Two things to fill in on your own copy; neither is committed:
+#   REPLACE-WITH-YOUR-PUBLIC-KEY      your SSH public key (key-only SSH for user claude)
+#   REPLACE-WITH-LUKS-PASSPHRASE      the disk-encryption passphrase, typed at every boot
+# The installer asks for the claude user's login password on the laptop (interactive identity).
+autoinstall:
+  version: 1
+  interactive-sections:
+    - identity
+  identity:
+    hostname: claude-laptop
+    username: claude
+    password: "!"  # locked default; the installer screen asks for the real one
+  storage:
+    layout:
+      name: lvm
+      # LUKS on LVM. TPM-backed unlock is not available in a Server autoinstall (see docs/laptop.md).
+      password: REPLACE-WITH-LUKS-PASSPHRASE
+  ssh:
+    install-server: true
+    allow-pw: false
+    authorized-keys:
+      - ssh-ed25519 REPLACE-WITH-YOUR-PUBLIC-KEY
+  packages:
+    - kubuntu-desktop
+    - sddm
+  late-commands:
+    # Autologin so the board and KRdp have a session; desktop-plasma.sh adds the lock at login.
+    - mkdir -p /target/etc/sddm.conf.d
+    - printf '[Autologin]\nUser=claude\nSession=plasma\n' > /target/etc/sddm.conf.d/claude-node-autologin.conf
+  user-data:
+    packages:
+      - git
+    runcmd:
+      - git clone --depth 1 https://github.com/MehdiMamas/claude-node /opt/claude-node
+      - /opt/claude-node/node/install.sh --profile laptop

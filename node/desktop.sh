@@ -14,21 +14,7 @@ echo "== desktop: packages"
 apt-get -o DPkg::Lock::Timeout=600 install -y tigervnc-standalone-server openbox gnome-keyring \
   libsecret-tools dbus-user-session x11-utils gpg ca-certificates
 
-echo "== desktop: Google Chrome stable ($arch)"
-if [ ! -s /etc/apt/keyrings/google-chrome.gpg ]; then
-  install -d -m 0755 /etc/apt/keyrings
-  curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor --yes -o /etc/apt/keyrings/google-chrome.gpg
-fi
-echo "deb [arch=$arch signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" \
-  >/etc/apt/sources.list.d/google-chrome.list
-apt-get -o DPkg::Lock::Timeout=600 update
-apt-get -o DPkg::Lock::Timeout=600 install -y google-chrome-stable
-
-echo "== desktop: Chrome policy (Claude in Chrome blocked)"
-# The node's Chrome holds every synced sign-in; with the extension on, any Claude session of the
-# account could drive it. Blocked by local policy: disabled, data kept, not synced to other devices.
-install -d -m 0755 /etc/opt/chrome/policies/managed
-echo '{"ExtensionInstallBlocklist": ["fcoeoabgfenejglbffodgkkbkcdhcgfn"]}' >/etc/opt/chrome/policies/managed/claude-node.json
+"$SRC/chrome.sh"
 
 echo "== desktop: passwords (created once, never printed)"
 sudo -u claude bash -s <<'CLAUDE'

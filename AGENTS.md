@@ -3,7 +3,7 @@
 A one-command setup that turns a plain Linux server (Ubuntu Server LTS, minimal) into an always-on Claude Code node: Claude Code, Remote Control kept alive, an optional self-hosted CI runner (gh-runners) for private repos. First target: Oracle Always Free (Ampere ARM). Also: Raspberry Pi, old PCs via a USB autoinstall, any Debian/Ubuntu box.
 
 ## Rules
-- Base OS stays stock Ubuntu Server LTS: no custom distro, no forked packages. Our layer goes on top with cloud-init (servers) and Ubuntu autoinstall (USB).
+- Base OS stays stock Ubuntu LTS (Server; the laptop adds stock `kubuntu-desktop`): no custom distro, no forked packages. Our layer goes on top with cloud-init (servers) and Ubuntu autoinstall (USB).
 - Use maintained tools first (cloud-init, systemd, Tailscale, gh-runners over the official actions/runner); home-made code only for the gap, with the reason written in the issue.
 - Security: no secrets in this repo or in cloud-init user-data; sign-ins happen on the node once. SSH by key only, Tailscale only, no public ports. Runner as an unprivileged user, private repos only.
 - One Claude account per node owner; never rotate accounts to get around usage limits.
@@ -15,6 +15,6 @@ A one-command setup that turns a plain Linux server (Ubuntu Server LTS, minimal)
 
 ## Layout (planned)
 - `cloud-init/` user-data for Oracle and other clouds
-- `autoinstall/` Ubuntu autoinstall for USB installs
+- `autoinstall/` Ubuntu autoinstall for USB installs (`user-data-laptop`: laptop profile)
 - `node/` scripts and systemd units installed on the node
 - `docs/` how to add a node
