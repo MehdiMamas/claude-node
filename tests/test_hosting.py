@@ -12,7 +12,7 @@ class Hosting(unittest.TestCase):
             text = f.read_text()
             self.assertNotIn("0.0.0.0", text, f.name)
             # a published port must name an address: "$TS_IP:8000:8080", never "8000:8080"
-            self.assertIsNone(re.search(r'^\s*-\s*"\d+:\d+', text, re.M), f.name)
+            self.assertIsNone(re.search(r'^\s*-\s*["\']\d+:\d+', text, re.M), f.name)
 
     def test_coolify_ports_use_tailscale_ip(self):
         text = (NODE / "hosting.sh").read_text()
@@ -28,6 +28,25 @@ class Hosting(unittest.TestCase):
     def test_runner_cap(self):
         self.assertIn("MemoryMax=6G", (NODE / "runners-slice.conf").read_text())
         self.assertIn("runners-slice.conf", (NODE / "runner.sh").read_text())
+
+    def test_proxy_binds_loopback(self):
+        text = (NODE / "hosting.sh").read_text()
+        for p in ("80:80", "443:443", "443:443/udp"):
+            self.assertIn(f"'127.0.0.1:{p}'", text)
+        self.assertIn("/data/coolify/proxy/docker-compose.yml", text)
+        # written before the installer runs
+        self.assertLess(text.index("PROXY_FILE\" ]"), text.index("AUTOUPDATE=false bash"))
+
+    def test_docker_user_guard(self):
+        guard = (NODE / "docker-ports-guard.sh").read_text()
+        self.assertIn("DOCKER-USER", guard)
+        self.assertIn("PORTS=(80 443)", guard)
+        self.assertIn("! -i lo ! -i tailscale0 -j DROP", guard)
+        self.assertIn('-C DOCKER-USER', guard)  # idempotent: checks before inserting
+        text = (NODE / "hosting.sh").read_text()
+        self.assertIn("After=docker.service", text)
+        self.assertIn("Type=oneshot", text)
+        self.assertIn("enable docker-ports-guard", text)
 
     def test_flag_wired(self):
         text = (NODE / "install.sh").read_text()

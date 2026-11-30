@@ -13,6 +13,7 @@ set -euo pipefail
 # Bump it on purpose (and re-run), after reading the release notes.
 COOLIFY_VERSION=4.7.10
 COOLIFY_DIR=/data/coolify/source
+PROXY_FILE=/data/coolify/proxy/docker-compose.yml
 TOKEN_FILE=/etc/cloudflared/token
 
 [ "$(id -u)" -eq 0 ] || { echo "run as root (sudo)" >&2; exit 1; }
@@ -48,6 +49,62 @@ services:
       - "$TS_IP:6001:6001"
       - "$TS_IP:6002:6002"
 YML
+# The proxy (Traefik) publishes 80 and 443 on all interfaces by default. On its first start Coolify reads
+# this file from disk when its database has no proxy config yet (GetProxyConfiguration::backfillFromDisk,
+# v4.7.10), so write it first, only if absent (a copy edited in the UI is never overwritten). It is the
+# default Coolify generates, minus the dashboard port 8080, with ports on loopback: cloudflared connects
+# on localhost. docker-ports-guard (below) covers the case that the UI regenerates the file.
+if [ ! -e "$PROXY_FILE" ]; then
+  install -d -m 0755 "$(dirname "$PROXY_FILE")"
+  write_file "$PROXY_FILE" 0644 <<'YML'
+name: coolify-proxy
+networks:
+  coolify:
+    external: true
+services:
+  traefik:
+    container_name: coolify-proxy
+    image: 'traefik:v3.8'
+    restart: unless-stopped
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    networks:
+      - coolify
+    ports:
+      - '127.0.0.1:80:80'
+      - '127.0.0.1:443:443'
+      - '127.0.0.1:443:443/udp'
+    healthcheck:
+      test: 'wget -qO- http://localhost:80/ping || exit 1'
+      interval: 4s
+      timeout: 2s
+      retries: 5
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - '/data/coolify/proxy:/traefik'
+    command:
+      - '--ping=true'
+      - '--ping.entrypoint=http'
+      - '--api.dashboard=true'
+      - '--entrypoints.http.address=:80'
+      - '--entrypoints.https.address=:443'
+      - '--entrypoints.http.http.encodequerysemicolons=true'
+      - '--entryPoints.http.http2.maxConcurrentStreams=250'
+      - '--entrypoints.https.http.encodequerysemicolons=true'
+      - '--entryPoints.https.http2.maxConcurrentStreams=250'
+      - '--entrypoints.https.http3'
+      - '--providers.file.directory=/traefik/dynamic/'
+      - '--providers.file.watch=true'
+      - '--certificatesresolvers.letsencrypt.acme.httpchallenge=true'
+      - '--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http'
+      - '--certificatesresolvers.letsencrypt.acme.storage=/traefik/acme.json'
+      - '--api.insecure=false'
+    labels:
+      - traefik.enable=false
+      - coolify.managed=true
+      - coolify.proxy=true
+YML
+fi
 if [ ! -f "$COOLIFY_DIR/.env" ] || ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx coolify; then
   inst="$(mktemp)"
   curl -fsSL https://cdn.coollabs.io/coolify/install.sh -o "$inst"
@@ -56,6 +113,27 @@ if [ ! -f "$COOLIFY_DIR/.env" ] || ! docker ps --format '{{.Names}}' 2>/dev/null
 else
   echo "coolify already installed; the pinned version changes only on a deliberate bump (docs/hosting.md)"
 fi
+
+echo "== hosting: firewall guard for ports 80 and 443 (DOCKER-USER)"
+install -D -m 0755 "$(dirname "${BASH_SOURCE[0]}")/docker-ports-guard.sh" /usr/local/lib/claude-node/docker-ports-guard.sh
+write_file /etc/systemd/system/docker-ports-guard.service 0644 <<'UNIT'
+[Unit]
+Description=Drop outside traffic to container ports 80 and 443 (only lo and tailscale0 may reach them)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/claude-node/docker-ports-guard.sh
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable docker-ports-guard
+systemctl restart docker-ports-guard
 
 echo "== hosting: metrics and telemetry off (best effort)"
 # Sentinel (server metrics) is a setting stored in Coolify's own database; the installer has no flag for it.

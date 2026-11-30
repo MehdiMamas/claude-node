@@ -60,6 +60,18 @@ jobs:
           test -f /etc/claude-node/peers
           curl -fs http://127.0.0.1:8790/api/nodes | jq -e '.nodes | type == "array" and length >= 1'
           ! ss -ltn | grep -E ':8790' | grep -v '127.0.0.1:8790'
+  docker-guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Guard rules are added once and twice-run safe
+        run: |
+          sudo node/docker-ports-guard.sh
+          n=$(sudo iptables -S DOCKER-USER | grep -c 'ctorigdstport')
+          sudo node/docker-ports-guard.sh
+          test "$(sudo iptables -S DOCKER-USER | grep -c 'ctorigdstport')" = "$n"
+          test "$n" = 4
+          sudo iptables -S DOCKER-USER | grep -- '--ctorigdstport 443' | grep -q 'DROP'
   boot:
     runs-on: ubuntu-24.04
     steps:
