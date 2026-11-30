@@ -31,9 +31,5 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.
 apt-get "${APT[@]}" update
 
 echo "== docker: install"
-if [ ! -e /etc/docker/daemon.json ]; then
-  install -d -m 0755 /etc/docker
-  echo '{"ip": "127.0.0.1"}' >/etc/docker/daemon.json
-fi
 apt-get "${APT[@]}" install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 systemctl enable --now docker

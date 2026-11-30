@@ -7,6 +7,15 @@
 # The installer asks for the claude user's login password on the laptop (interactive identity).
 autoinstall:
   version: 1
+  early-commands:
+    # Abort before the disk is touched while a placeholder is still in this file (a placeholder passphrase is public).
+    - |
+      u="$(cat /autoinstall.yaml 2>/dev/null; cloud-init query userdata 2>/dev/null)"
+      echo "$u" | grep -q 'storage:' || { echo "guard: cannot read the autoinstall config; aborting" >&2; exit 1; }
+      if echo "$u" | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then
+        echo "guard: fill in the SSH key and the LUKS passphrase in user-data first; aborting" >&2
+        exit 1
+      fi
   interactive-sections:
     - identity
   identity:
@@ -16,7 +25,7 @@ autoinstall:
   storage:
     layout:
       name: lvm
-      # LUKS on LVM. TPM-backed unlock is not available in a Server autoinstall (see docs/laptop.md).
+      # LUKS on LVM with a passphrase. TPM unlock is added after install by node/luks-tpm.sh (docs/laptop.md).
       password: REPLACE-WITH-LUKS-PASSPHRASE
   ssh:
     install-server: true
@@ -30,9 +39,14 @@ autoinstall:
     # Autologin so the board and KRdp have a session; desktop-plasma.sh adds the lock at login.
     - mkdir -p /target/etc/sddm.conf.d
     - printf '[Autologin]\nUser=claude\nSession=plasma\n' > /target/etc/sddm.conf.d/claude-node-autologin.conf
+    # Wi-Fi: hand the network to NetworkManager (the desktop default), as Ubuntu Desktop does.
+    - "printf 'network:\\n  version: 2\\n  renderer: NetworkManager\\n' > /target/etc/netplan/01-network-manager-all.yaml"
+    - chmod 600 /target/etc/netplan/01-network-manager-all.yaml
   user-data:
     packages:
       - git
     runcmd:
       - git clone --depth 1 https://github.com/MehdiMamas/claude-node /opt/claude-node
       - /opt/claude-node/node/install.sh --profile laptop
+      # the installer keeps a copy of this file, LUKS passphrase included; rotate it anyway (docs/laptop.md)
+      - find /var/log/installer -name autoinstall-user-data -delete

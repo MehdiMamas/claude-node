@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   # Only when these files change (the ISO download is large).
   pull_request:
-    paths: [autoinstall/**, node/desktop-plasma.sh, node/docker.sh, node/chrome.sh, node/systemd/user/claude-board-window.service, .github/workflows/autoinstall.yml]
+    paths: [autoinstall/**, node/install.sh, node/luks-tpm.sh, node/desktop-plasma.sh, node/docker.sh, node/chrome.sh, node/systemd/user/claude-board-window.service, .github/workflows/autoinstall.yml]
 permissions:
   contents: read
 jobs:
@@ -71,7 +71,7 @@ jobs:
           fi
           # test the branch under review, not main
           sed -i "s|git clone --depth 1 https://github.com/MehdiMamas/claude-node|git clone --depth 1 --branch $BRANCH https://github.com/$REPO|" user-data
-          ! grep -q REPLACE-WITH user-data
+          if grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)' user-data; then echo 'placeholder left'; exit 1; fi
           cp autoinstall/meta-data meta-data
           cloud-localds seed.img user-data meta-data
       - name: Extract kernel and initrd
@@ -125,6 +125,12 @@ jobs:
             ssh_node 'pgrep -u claude -x plasmashell'
             ssh_node 'sudo docker --version'
             ssh_node 'sudo ufw status | grep -q "Status: active"'
+            # RDP (3389): nothing listens on a non-tailscale address (KRdp is off until the owner enables it)
+            if ssh_node 'ss -Hltn' | awk '$4 ~ /:3389$/ && $4 !~ /^(100\.|127\.|\[::1\])/' | grep -q .; then echo "3389 is public"; exit 1; fi
+            # the autologin session must be locked: no open desktop after power-on
+            locked() { ssh_node 'for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do loginctl show-session $s -p User -p LockedHint; done' | tr '\n' ' ' | grep -q 'LockedHint=yes'; }
+            for i in $(seq 1 30); do locked && break; sleep 10; done
+            locked
           fi
       - name: Logs
         if: failure()

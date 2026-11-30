@@ -47,9 +47,13 @@ jobs:
         run: |
           sudo useradd -m -s /bin/bash claude
           echo 'claude:ci-throwaway-1' | sudo chpasswd
-      - run: sudo node/install.sh ${{ matrix.flags }}
+      - run: sudo --preserve-env=CLAUDE_NODE_ALLOW_NO_KRDP node/install.sh ${{ matrix.flags }}
+        env:
+          CLAUDE_NODE_ALLOW_NO_KRDP: '1'  # the runner is Ubuntu 24.04, which has no krdp
       - name: Run again (idempotent)
-        run: sudo node/install.sh ${{ matrix.flags }}
+        run: sudo --preserve-env=CLAUDE_NODE_ALLOW_NO_KRDP node/install.sh ${{ matrix.flags }}
+        env:
+          CLAUDE_NODE_ALLOW_NO_KRDP: '1'
       - name: Laptop profile checks
         if: matrix.flags != ''
         run: |
@@ -58,6 +62,8 @@ jobs:
           sudo passwd -S ghrunner | grep -q ' L '
           test "$(sudo systemctl --user -M claude@ is-enabled claude-board-window)" = enabled
           sudo grep -q 'below=true' /home/claude/.config/kwinrulesrc
+          grep -q '^LockOnStart=true' /etc/xdg/kscreenlockerrc
+          grep -q 'lock-session' /etc/xdg/autostart/claude-node-lock.desktop
           sudo grep -q '^User=claude' /etc/sddm.conf.d/claude-node-autologin.conf
           sudo test -f /home/claude/.config/systemd/user/claude-remote-control.service.d/laptop.conf
           flatpak remotes | grep -qw flathub
