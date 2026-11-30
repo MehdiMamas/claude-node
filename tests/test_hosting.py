@@ -41,7 +41,9 @@ class Hosting(unittest.TestCase):
         guard = (NODE / "docker-ports-guard.sh").read_text()
         self.assertIn("DOCKER-USER", guard)
         self.assertIn("PORTS=(80 443)", guard)
-        self.assertIn("! -i lo ! -i tailscale0 -j DROP", guard)
+        self.assertIn("for iface in lo tailscale0", guard)
+        self.assertIn("-j DROP", guard)
+        self.assertIn("-j RETURN", guard)
         self.assertIn('-C DOCKER-USER', guard)  # idempotent: checks before inserting
         text = (NODE / "hosting.sh").read_text()
         self.assertIn("After=docker.service", text)

@@ -70,7 +70,8 @@ jobs:
           n=$(sudo iptables -S DOCKER-USER | grep -c 'ctorigdstport')
           sudo node/docker-ports-guard.sh
           test "$(sudo iptables -S DOCKER-USER | grep -c 'ctorigdstport')" = "$n"
-          test "$n" = 4
+          test "$n" = 12
+          test "$(sudo iptables -S DOCKER-USER | grep -c -- '-j DROP')" = 4
           sudo iptables -S DOCKER-USER | grep -- '--ctorigdstport 443' | grep -q 'DROP'
   boot:
     runs-on: ubuntu-24.04
