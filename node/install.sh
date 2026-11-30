@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # claude-node installer: turns a stock Ubuntu/Debian server into a node.
-# Run as root. Safe to run again. Flag: --close-public-ssh (see step 6).
+# Run as root. Safe to run again. Flags: --close-public-ssh (see step 6), --hosting (Coolify + Cloudflare Tunnel).
 set -euo pipefail
 
 CLOSE_SSH=0
+HOSTING=0
 for a in "$@"; do
   case "$a" in
     --close-public-ssh) CLOSE_SSH=1 ;;
+    --hosting) HOSTING=1 ;;
     *) echo "unknown flag: $a" >&2; exit 2 ;;
   esac
 done
@@ -124,6 +126,11 @@ echo "== 8b. chrome and vnc"
 
 echo "== 8c. needs-you board"
 "$SRC/board.sh"
+
+if [ "$HOSTING" -eq 1 ]; then
+  echo "== 8d. hosting"
+  "$SRC/hosting.sh"
+fi
 
 echo "== 9. summary"
 cat <<MSG

@@ -33,6 +33,10 @@ if ! id "$user" >/dev/null 2>&1; then
 	passwd -l "$user" >/dev/null
 fi
 uid=$(id -u "$user")
+# Memory cap for everything this user runs (node/runners-slice.conf, 6 GB).
+install -D -m 0644 "$(dirname "${BASH_SOURCE[0]}")/runners-slice.conf" \
+	"/etc/systemd/system/user-${uid}.slice.d/50-claude-node-runner.conf"
+systemctl daemon-reload
 loginctl enable-linger "$user"
 systemctl start "user@${uid}.service"
 
