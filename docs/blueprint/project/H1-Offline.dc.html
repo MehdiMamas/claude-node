@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Node offline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="h1-node.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div data-page="v1" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v3" style="display:contents"><a href="C-Node.dc.html" style="position:absolute;left:0;right:0;top:0;z-index:999;display:block;padding:6px 12px;background:#33280f;color:#f2b23a;border-bottom:1px solid #f2b23a;font:600 12px/16px IBM Plex Sans,system-ui,sans-serif;text-decoration:none">Superseded by v3 Sessions console on 2026-11-23. Archive copy, kept unchanged. Open v3</a><div style="position:absolute;right:8px;bottom:6px;z-index:50;pointer-events:none;font:600 10px/1 ui-monospace,Menlo,monospace;color:#ffd27a;background:#2b2210;border:1px solid #6b5520;border-radius:4px;padding:3px 6px">v1 first design · history · 2026-11-23</div>
+<div class="m-root phone">
+  <header class="appbar">
+    <a class="iconbtn" href="H1-Main.dc.html" aria-label="Back to nodes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1>old-pc</h1>
+    <span class="pill bad"><span class="dot"></span>Offline</span>
+  </header>
+  <main class="scroll">
+    <div class="banner warn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"></path></svg>
+      <div><strong>Not reachable for 2 h.</strong> Tailscale last saw it at 12:04. It is probably off or lost power. Sessions on it are paused, not lost; they come back for about 4 h after it returns.</div>
+    </div>
+    <section class="card">
+      <span class="t-label">What Claude already tried</span>
+      <div class="log">12:06 ping over Tailscale: no answer
+12:30 Wake-on-LAN from pi5: no answer
+13:00 retry every 15 min, still trying</div>
+    </section>
+    <section class="card">
+      <span class="t-label">What Mehdi can do</span>
+      <p class="t-callout">Check the PC is plugged in and press its power button. Nothing else is needed: it rejoins by itself.</p>
+    </section>
+  </main>
+  <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:8px">
+    <button type="button" class="btn full">Move its work to oracle-a1</button>
+  </div>
+  <nav class="tabbar" aria-label="Sections">
+    <a class="tab" href="#page-v1" title="Not designed in this version">Decisions</a>
+    <a class="tab" href="#page-v1" title="Not designed in this version">Projects</a>
+    <a class="tab on" href="H1-Main.dc.html" aria-current="page">Nodes</a>
+  </nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

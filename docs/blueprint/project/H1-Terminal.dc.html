@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terminal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="h1-node.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+.term{flex:1;background:#0a1214;border:1px solid var(--line);border-radius:14px;padding:12px;font:500 12px/18px var(--mono);color:#d7e4e1;white-space:pre-wrap;overflow:hidden}
+.term .p{color:#4cd3b4}.term .d{color:#8aa39f}.term .c{display:inline-block;width:7px;height:14px;background:#f6c25a;vertical-align:-2px}
+</style>
+</helmet>
+<div data-page="v1" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v3" style="display:contents"><a href="C-Node.dc.html" style="position:absolute;left:0;right:0;top:0;z-index:999;display:block;padding:6px 12px;background:#33280f;color:#f2b23a;border-bottom:1px solid #f2b23a;font:600 12px/16px IBM Plex Sans,system-ui,sans-serif;text-decoration:none">Superseded by v3 Sessions console on 2026-11-23. Archive copy, kept unchanged. Open v3</a><div style="position:absolute;right:8px;bottom:6px;z-index:50;pointer-events:none;font:600 10px/1 ui-monospace,Menlo,monospace;color:#ffd27a;background:#2b2210;border:1px solid #6b5520;border-radius:4px;padding:3px 6px">v1 first design · history · 2026-11-23</div>
+<div class="m-root phone">
+  <header class="appbar">
+    <a class="iconbtn" href="H1-Node.dc.html" aria-label="Back to oracle-a1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1>Terminal · oracle-a1</h1>
+    <span class="pill info"><span class="dot"></span>tmux</span>
+  </header>
+  <main class="scroll">
+    <div class="chips" role="tablist" aria-label="Terminal tabs">
+      <button class="chip on" type="button" role="tab" aria-selected="true">mehdi</button>
+      <button class="chip" type="button" role="tab" aria-selected="false">claude (read only)</button>
+      <button class="chip" type="button">+ New</button>
+    </div>
+    <div class="term" role="img" aria-label="Terminal session installing claude-sync"><span class="p">mehdi@oracle-a1:~$</span> curl -fsSL https://…/claude-sync/install.sh | sh
+<span class="d">→ claude-sync 3.4.0 (arm64)
+→ systemd user unit claude-sync.service enabled
+→ first pull: 18 files</span>
+<span class="p">mehdi@oracle-a1:~$</span> systemctl --user status claude-sync
+<span class="d">● claude-sync.service: active (running) since 14:11</span>
+<span class="p">mehdi@oracle-a1:~$</span> sudo apt install -y ffmpeg
+<span class="d">Setting up ffmpeg (7:6.1.1-3ubuntu5) ...</span>
+<span class="p">mehdi@oracle-a1:~$</span> <span class="c"></span></div>
+    <div class="t-caption">Cockpit web terminal over Tailscale. The tmux session keeps running when the phone locks. Also reachable by plain SSH from any machine on the tailnet.</div>
+    <div class="chips" role="group" aria-label="Keys">
+      <button class="chip" type="button">Esc</button>
+      <button class="chip" type="button">Tab</button>
+      <button class="chip" type="button">Ctrl</button>
+      <button class="chip" type="button">↑</button>
+      <button class="chip" type="button">Paste</button>
+    </div>
+  </main>
+  <nav class="tabbar" aria-label="Sections">
+    <a class="tab" href="#page-v1" title="Not designed in this version">Decisions</a>
+    <a class="tab" href="#page-v1" title="Not designed in this version">Projects</a>
+    <a class="tab on" href="H1-Main.dc.html" aria-current="page">Nodes</a>
+  </nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Session status (state diagram)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0;background:var(--surface-0)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;overflow:hidden;color:var(--ink)}
+.bx .who{display:block;font:600 10px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.bx b{display:block;font:600 13px/17px var(--ui)}
+.bx .sub{display:block;font:400 12px/16px var(--ui);color:var(--ink-2);margin-top:3px}
+.bx code,.lb code,.sub code{font:500 11px/14px var(--mono);color:var(--ink)}
+.bx.k-new{border:2px solid var(--info);background:var(--surface-1)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx.k-panel{background:transparent;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 14px;overflow:visible}
+.bx.k-lane{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:visible}
+.bx.k-lane>b{font-size:14px}
+.lb{position:absolute;font:500 11px/14px var(--mono);color:var(--ink-2);background:var(--surface-0);padding:1px 4px;border-radius:3px}
+.hd{position:absolute;left:32px;top:20px;font:600 15px/20px var(--ui);color:var(--ink)}
+.hd i{font-style:normal;color:var(--ink-3);font-weight:500}
+.lg{position:absolute;display:flex;align-items:center;gap:8px;font:400 12px/16px var(--ui);color:var(--ink-2)}
+.lg s{display:inline-block;width:26px;height:0;border-top:2px solid var(--line-strong);text-decoration:none}
+.sw{display:inline-block;width:22px;height:14px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-1)}
+</style>
+</helmet>
+<div class="c-root" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-diagram="state" style="position:relative;width:1180px;height:760px;overflow:hidden" data-superseded-by="v4">
+<div class="hd">claude-node <i>·</i> Session status (state diagram) <i>·</i> 2026-11-23</div>
+<div class="bx k-" data-node="starting" style="left:40px;top:110px;width:230px;height:110px;"><span class="who">State</span><b>Starting</b><span class="sub">Session process launched. SessionStart hook not seen yet. Grey row with a spinner.</span></div>
+<div class="bx k-run" data-node="running" style="left:420px;top:110px;width:250px;height:110px;"><span class="who">State</span><b>Running</b><span class="sub">Claude is working: a turn is open, tools run. <b>Cyan</b> row.</span></div>
+<div class="bx k-wait" data-node="waiting" style="left:820px;top:110px;width:260px;height:110px;"><span class="who">State</span><b>Waiting on Mehdi</b><span class="sub">A PermissionRequest or question is open. <b>Amber</b> row, header badge, phone push.</span></div>
+<div class="bx k-" data-node="idle" style="left:420px;top:330px;width:250px;height:110px;"><span class="who">State</span><b>Idle</b><span class="sub">Turn ended (Stop hook). Process alive, nothing to do. <b>Grey</b> row, prompt box ready.</span></div>
+<div class="bx k-bad" data-node="error" data-edge style="left:820px;top:330px;width:260px;height:110px;"><span class="who">State</span><b>Error</b><span class="sub">Process gone without SessionEnd, or an API error. <b>Red</b> row with the reason. Resume or Stop.</span></div>
+<div class="bx k-" data-node="stopped" style="left:420px;top:550px;width:250px;height:110px;"><span class="who">State</span><b>Stopped</b><span class="sub">Process ended by Mehdi. History kept on disk. Grey outline row, Resume button.</span></div>
+<div class="bx k-bad" data-node="deleted" style="left:820px;top:550px;width:260px;height:110px;"><span class="who">State</span><b>Deleted</b><span class="sub">History removed after the typed-name confirm. Row leaves the tree.</span></div>
+<svg style="position:absolute;left:0;top:0;width:1180px;height:760px;overflow:visible;pointer-events:none" viewBox="0 0 1180 760" role="img" aria-label="Session status transitions: Starting to Running; Running to Waiting on Mehdi and back; Running to Idle and back; Running to Error; Error to Running on resume; Idle or Error to Stopped; Stopped to Running on resume; Stopped to Deleted.">
+<defs>
+<marker id="ah-fs-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker>
+<marker id="ah-fs-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker>
+<marker id="ah-fs-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warning)"/></marker>
+<marker id="ah-fs-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--danger)"/></marker>
+<marker id="ah-fs-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--success)"/></marker>
+</defs>
+<line x1="270" y1="165" x2="420" y2="165" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-fs-n)"/>
+<text x="345.0" y="159.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">SessionStart hook</text>
+<line x1="670" y1="150" x2="820" y2="150" stroke="var(--warning)" stroke-width="1.6" marker-end="url(#ah-fs-w)"/>
+<text x="745.0" y="144.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">PermissionRequest</text>
+<line x1="820" y1="185" x2="670" y2="185" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-fs-r)"/>
+<text x="745.0" y="203.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Allow / Deny / Reply</text>
+<line x1="530" y1="220" x2="530" y2="330" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-fs-n)"/>
+<text x="490.0" y="275.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Stop hook</text>
+<line x1="580" y1="330" x2="580" y2="220" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-fs-r)"/>
+<text x="610.0" y="275.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">prompt</text>
+<line x1="670" y1="210" x2="820" y2="340" stroke="var(--danger)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-fs-b)"/>
+<text x="779.0" y="273.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">crash / 401</text>
+<line x1="820" y1="415" x2="670" y2="220" stroke="var(--info)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-fs-r)"/>
+<text x="735.0" y="357.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Resume</text>
+<line x1="470" y1="440" x2="470" y2="550" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-fs-n)"/>
+<text x="416.0" y="495.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Stop (confirm)</text>
+<line x1="630" y1="550" x2="630" y2="440" stroke="var(--info)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-fs-r)"/>
+<text x="662.0" y="495.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Resume</text>
+<line x1="950" y1="440" x2="950" y2="550" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-fs-n)"/>
+<text x="972.0" y="495.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Stop</text>
+<line x1="670" y1="605" x2="820" y2="605" stroke="var(--danger)" stroke-width="1.6" marker-end="url(#ah-fs-b)"/>
+<text x="745.0" y="599.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">Delete (typed name)</text>
+</svg>
+<div class="lg" style="left:40px;top:700px">Rules: nothing times out into Allow. Delete only from Stopped (server returns 409 otherwise). Status comes from <code>claude agents --json</code> plus hook events; hook reports win over polling for 30 s, an idea taken from cmux.</div>
+<div class="lg" style="left:40px;top:60px"><a href="Flow-Main.dc.html" style="color:var(--ink)">Main workflow</a> · <a href="Flow-Edge.dc.html" style="color:var(--ink)">Edge cases</a> · <a href="S-Crash.dc.html" style="color:var(--ink)">Play the error scenario</a></div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

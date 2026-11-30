@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>User stories</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.d-col{max-width:1120px;margin:0 auto;padding:40px 48px 64px;font:400 15px/24px var(--ui);color:var(--ink)}
+.d-col *{box-sizing:border-box}
+.d-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.d-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:13px}
+.d-nav a.on{background:var(--surface-3);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.d-kick{font:500 12px/16px var(--mono);color:var(--ink-3);letter-spacing:.02em}
+.d-col h1{font-size:28px;line-height:34px;margin:8px 0 8px;font-weight:700;letter-spacing:-.01em}
+.d-lead{font-size:16px;line-height:25px;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
+.d-col h2{font-size:18px;line-height:26px;font-weight:600;margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.d-col h3{font-size:15px;line-height:22px;font-weight:600;margin:22px 0 6px}
+.d-col p{margin:0 0 12px;color:var(--ink-2);max-width:74ch}
+.d-col ul,.d-col ol{margin:0 0 12px;padding-left:22px;color:var(--ink-2);max-width:78ch}
+.d-col li{margin:0 0 4px}
+.d-col a{color:var(--ink);text-underline-offset:2px}
+.d-col code{font:400 13px/18px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.d-col b,.d-col strong{color:var(--ink);font-weight:600}
+.d-muted{color:var(--ink-3)}
+.d-box{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;min-width:0}
+.d-box>:last-child{margin-bottom:0}
+.d-box h3:first-child{margin-top:0}
+.d-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;background:var(--surface-1)}
+table.d-t{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:20px}
+.d-t th{text-align:left;font:600 11px/16px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line-strong);background:var(--surface-2);white-space:nowrap}
+.d-t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.d-t tr:last-child td{border-bottom:0}
+.d-t td:first-child{color:var(--ink)}
+.d-t td.m{font-family:var(--mono);font-size:12.5px}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}
+.d-grid>.d-box{margin:0}
+.d-sw{display:block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line-strong)}
+.d-dot{display:inline-block;width:9px;height:9px;border-radius:9px;vertical-align:0}
+.d-status{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.d-do,.d-dont{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.d-do h3,.d-dont h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.d-do ul,.d-dont ul{margin:0;padding-left:20px}
+.d-hero{background:var(--surface-0);border:1px solid var(--line-strong);border-radius:10px;padding:16px;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;font:400 13px/18px var(--ui)}
+.d-hero .tree{border:1px solid var(--line);border-radius:8px;border-right:1px solid var(--line)}
+.d-hero .tree ul{padding:6px 0}
+.d-hero .term{background:var(--surface-0);color:var(--ink-2);flex:none}
+.d-hero .term .p{color:var(--success)}.d-hero .term .d{color:var(--ink-3)}
+.d-hero .term .cur{background:var(--ink)}
+.d-hero a.hbtn,.d-hero button.hbtn{text-decoration:none;cursor:pointer;font-family:var(--ui)}
+.d-ask{border:1px solid var(--warning);background:var(--warning-soft);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.d-swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin:0 0 16px}
+.d-swc{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:18px}
+.d-swc .b{height:72px;border-bottom:1px solid var(--line)}
+.d-swc .i{padding:8px 10px;color:var(--ink-2)}
+.d-swc .i b{display:block;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.d-story{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.d-story h3{margin:0 0 8px;font-size:15px;line-height:22px;display:flex;gap:10px;align-items:baseline}
+.d-story h3 .n{font:600 12px/20px var(--mono);color:var(--ink-3);flex:none;min-width:30px}
+.d-story ul{margin:0 0 10px;padding-left:20px}
+.d-story .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink-3);padding-top:8px;border-top:1px solid var(--line)}
+.d-story .meta a{display:inline-flex;align-items:center;min-height:28px}
+.d-layer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-layer .l{font:600 11px/16px var(--ui);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;width:90px;flex:none}
+.d-bx{border:1px solid var(--line-strong);border-radius:6px;padding:4px 9px;font-size:13px;line-height:18px;background:var(--surface-2);color:var(--ink)}
+.d-bx.built{border-color:var(--success)}
+.d-bx.add{border-style:dashed;border-color:var(--ink-2)}
+.d-arrow{text-align:center;color:var(--ink-3);font-size:12px;line-height:18px;padding:2px 0}
+.d-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px;counter-reset:s}
+.d-flow>div{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-flow>div::before{counter-increment:s;content:counter(s);font:600 12px/22px var(--mono);width:24px;height:24px;border-radius:6px;text-align:center;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
+.d-flow .who{font:600 11px/16px var(--ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.d-flow span.s{font-size:14px;line-height:20px;color:var(--ink-2)}
+.d-phase{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 10px}
+.d-phase.now{border-color:var(--ink-2)}
+.d-phase .n{font:700 22px/26px var(--mono);color:var(--ink-3)}
+.d-phase h3{margin:0 0 4px}
+.d-phase p{margin:0 0 6px}
+.d-src{columns:2 340px;column-gap:24px;padding:0;list-style:none;font-size:13px;line-height:20px}
+.d-src li{margin:0 0 6px;break-inside:avoid}
+.d-src a{overflow-wrap:anywhere}
+@media (max-width:600px){
+ .d-col{padding:24px 16px 48px}
+ .d-col h1{font-size:24px;line-height:30px}
+ .d-pair,.d-hero{grid-template-columns:1fr}
+ .d-layer .l{width:100%}
+ .d-phase{grid-template-columns:1fr}
+ .d-nav a,.d-col .d-btn{min-height:44px}
+ .d-story .meta a{min-height:44px}
+}
+</style>
+</helmet>
+<div class="c-root" style="width:100%;min-height:100%;overflow:visible" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v4"><div class="d-col">
+<nav class="d-nav" aria-label="Design pages"><a href="Stories.dc.html" class="on" aria-current="page">User stories</a><a href="Spec.dc.html">Design spec</a><a href="Direction.dc.html">Visual direction</a><a href="Plan.dc.html">Plan</a></nav>
+<header><div class="d-kick">claude-node · User stories · 2026-11-23</div><h1>User stories</h1><p class="d-lead">What Mehdi needs from claude-node, as short stories with checks, and where each lands in the plan. 36 stories.</p></header>
+<div class="d-box"><p><b>How to read this.</b> Each story says who wants what and why. Under it, short checks in Given / When / Then form. Then the screen that shows it and the phase of the plan where it lands. Phases: 0 base, 1 first node, 2 stock CloudCLI, 3 status and tree, 4 browser, 5 cluster.</p></div><nav class="d-nav" aria-label="Areas"><a href="Stories.dc.html#sessions">Sessions</a><a href="Stories.dc.html#waiting-on-mehdi">Waiting on Mehdi</a><a href="Stories.dc.html#workers-and-shells">Workers and shells</a><a href="Stories.dc.html#start-stop-delete">Start, stop, delete</a><a href="Stories-2.dc.html#browser">Browser</a><a href="Stories-2.dc.html#resources-and-packaging">Resources and packaging</a><a href="Stories-2.dc.html#phone">Phone</a><a href="Stories-2.dc.html#later-all-nodes">Later: all nodes</a><a href="Stories-2.dc.html#security">Security</a></nav><h2 id="sessions">Sessions</h2><p>What Mehdi sees and does with Claude sessions on one node.</p><article class="d-story"><h3><span class="n">01</span><span>As Mehdi, I want to see every session on a node as a tree: node, then sessions, then each session's workers and shells, so that one look shows all the Claude work on the machine.</span></h3><ul><li>Given a node has 4 sessions, when Mehdi opens the console, then the tree lists all 4 with a status dot each.</li><li>Given a session has workers or shells, when its row is open, then they show as child rows.</li><li>Given a status changes, when the hook or supervisor reports it, then the dot changes without a page reload.</li></ul><div class="meta"><span>Screen: <a href="C-Node.dc.html">C-Node</a> · <a href="P-Tree.dc.html">P-Tree</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">02</span><span>As Mehdi, I want to read a session's chat, so that Mehdi can follow what Claude did without opening a terminal.</span></h3><ul><li>Given a session with history, when Mehdi opens it, then the chat shows messages and tool calls in order.</li><li>Given the session is running, when new output arrives, then it appears live at the bottom.</li></ul><div class="meta"><span>Screen: <a href="C-Session.dc.html">C-Session</a> · <a href="P-Chat.dc.html">P-Chat</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><article class="d-story"><h3><span class="n">03</span><span>As Mehdi, I want to send a prompt to a session, so that Mehdi can steer work from any device.</span></h3><ul><li>Given an idle session, when Mehdi types a prompt and presses Send, then the session turns Running and replies.</li><li>Given a Running session, when Mehdi presses Interrupt, then the current step stops and the session stays open.</li></ul><div class="meta"><span>Screen: <a href="C-Session.dc.html">C-Session</a> · <a href="P-Chat.dc.html">P-Chat</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><article class="d-story"><h3><span class="n">04</span><span>As Mehdi, I want to start a new session with a folder, a first prompt, a permission mode and a worktree choice, so that new work starts in one step, set up the way Mehdi wants.</span></h3><ul><li>Given the New session form, when Mehdi picks a folder and a first prompt, then Start is enabled.</li><li>Given Start is pressed, when the session is created, then it appears in the tree as Running.</li><li>Given worktree is on, when the session starts, then it works in its own copy of the repo.</li></ul><div class="meta"><span>Screen: <a href="C-NewSession.dc.html">C-NewSession</a> · <a href="P-New.dc.html">P-New</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><article class="d-story"><h3><span class="n">05</span><span>As Mehdi, I want to see idle sessions stay quiet and grey, with how long they have been idle, so that normal waiting does not compete with things that need Mehdi.</span></h3><ul><li>Given a session finished its turn 25 minutes ago, when Mehdi looks at the tree, then it shows grey "Idle 25 min".</li><li>Given idle sessions exist, then they never use a warm or bright colour.</li></ul><div class="meta"><span>Screen: <a href="C-Idle.dc.html">C-Idle</a> · <a href="C-Node.dc.html">C-Node</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">06</span><span>As Mehdi, I want to see a clear empty state on a node with no sessions, so that a new node does not look broken.</span></h3><ul><li>Given no sessions exist, when Mehdi opens the node, then the page says so and offers New session.</li><li>Given a session starts from the Claude app, when it begins, then it appears in the tree.</li></ul><div class="meta"><span>Screen: <a href="C-Empty.dc.html">C-Empty</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><h2 id="waiting-on-mehdi">Waiting on Mehdi</h2><p>The one thing that needs Mehdi: a permission request.</p><article class="d-story"><h3><span class="n">07</span><span>As Mehdi, I want to see a count of waiting sessions at the top and the waiting ones first, so that the one session that needs Mehdi is never missed.</span></h3><ul><li>Given 1 session waits, when Mehdi opens the console, then the top bell shows 1 and that session sits first in the list.</li><li>Given the request is answered, when the session continues, then the count drops by 1.</li></ul><div class="meta"><span>Screen: <a href="C-Waiting.dc.html">C-Waiting</a> · <a href="P-Sessions.dc.html">P-Sessions</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">08</span><span>As Mehdi, I want to answer a permission request with Allow once, Allow for this session, Deny or See first, so that Mehdi decides with the facts in front of him.</span></h3><ul><li>Given "Submit application" is waiting, when Mehdi opens it, then the card names the action, the site and that it cannot be undone.</li><li>Given Mehdi presses Allow once, then only this one action runs.</li><li>Given Mehdi presses Deny, then Claude is told no and does not retry the same action.</li></ul><div class="meta"><span>Screen: <a href="C-Waiting.dc.html">C-Waiting</a> · <a href="P-Waiting.dc.html">P-Waiting</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">09</span><span>As Mehdi, I want to be sure a permission is never allowed by itself, so that Claude cannot approve its own requests, even when Mehdi is away.</span></h3><ul><li>Given a request has waited for hours, when no one answers, then it is still Waiting on Mehdi.</li><li>Given a waiting session, then no timer, retry or other session can allow it.</li><li>Given Allow for this session was chosen, then it covers only that session and kind of action.</li></ul><div class="meta"><span>Screen: <a href="C-Waiting.dc.html">C-Waiting</a></span><span class="chip">Phase 3 status and tree</span></div></article><h2 id="workers-and-shells">Workers and shells</h2><p>The parts inside a session.</p><article class="d-story"><h3><span class="n">10</span><span>As Mehdi, I want to see each worker (subagent) as its own item with a read-only transcript, so that Mehdi knows what Claude handed off and how it is going.</span></h3><ul><li>Given a session started 2 workers, when its row is open, then both show with Running or Done.</li><li>Given Mehdi opens a worker, then its task and steps show, with no prompt box.</li></ul><div class="meta"><span>Screen: <a href="C-Worker.dc.html">C-Worker</a> · <a href="P-Worker.dc.html">P-Worker</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">11</span><span>As Mehdi, I want to stop a worker without ending its parent session, so that a stuck helper can be cut loose.</span></h3><ul><li>Given a Running worker, when Mehdi presses Stop worker, then that worker ends and the session stays open.</li><li>Given a Done worker, then Stop is not offered.</li></ul><div class="meta"><span>Screen: <a href="C-Worker.dc.html">C-Worker</a> · <a href="P-Worker.dc.html">P-Worker</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">12</span><span>As Mehdi, I want to open a shell that belongs to a session, or the node's own shell, so that Mehdi can see or type in what Claude is running.</span></h3><ul><li>Given session "benchly" ran npm test, when Mehdi opens its shell, then the output shows live.</li><li>Given Mehdi types, then the text goes to that shell.</li><li>Given Mehdi closes the tab, then the shell keeps running.</li></ul><div class="meta"><span>Screen: <a href="C-Shell.dc.html">C-Shell</a> · <a href="P-Shell.dc.html">P-Shell</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><h2 id="start-stop-delete">Start, stop, delete</h2><p>Three different actions, kept apart on purpose.</p><article class="d-story"><h3><span class="n">13</span><span>As Mehdi, I want to Interrupt a turn without ending the session, so that a wrong step can be cut short.</span></h3><ul><li>Given a Running session, when Mehdi presses Interrupt, then the turn stops within moments.</li><li>Given the turn stopped, then the session is Idle and still open.</li></ul><div class="meta"><span>Screen: <a href="C-Session.dc.html">C-Session</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><article class="d-story"><h3><span class="n">14</span><span>As Mehdi, I want to Stop a session and keep its history, so that the machine gets its memory back and the chat is not lost.</span></h3><ul><li>Given a session, when Mehdi presses Stop, then the process ends and the row shows Stopped.</li><li>Given a Stopped session, then its chat is still readable.</li><li>Given Mehdi sends a message to a Stopped session, then it resumes.</li></ul><div class="meta"><span>Screen: <a href="C-StopSession.dc.html">C-StopSession</a> · <a href="P-Stop.dc.html">P-Stop</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">15</span><span>As Mehdi, I want to Delete a session only after typing its name, so that a deletion is never an accident.</span></h3><ul><li>Given a Stopped session, when Mehdi presses Delete, then a box asks to type the exact name.</li><li>Given the typed name does not match, then the Delete button stays off.</li><li>Given it matches and Mehdi confirms, then the chat, shells and worktree are removed.</li></ul><div class="meta"><span>Screen: <a href="C-StopSession.dc.html">C-StopSession</a> · <a href="P-Stop.dc.html">P-Stop</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">16</span><span>As Mehdi, I want to be blocked from deleting a running session, so that a live session is never wiped under Claude's feet.</span></h3><ul><li>Given a Running session, when Mehdi opens Delete, then the dialog says to stop it first.</li><li>Given the session is Running, then the Delete button is off.</li><li>Given Mehdi presses Stop first, then Delete becomes possible.</li></ul><div class="meta"><span>Screen: <a href="C-StopSession.dc.html">C-StopSession</a> · <a href="P-Stop.dc.html">P-Stop</a></span><span class="chip">Phase 3 status and tree</span></div></article><p class="d-muted">Continued in <a href="Stories-2.dc.html">User stories, part 2: browser, resources, phone, cluster, security</a>.</p>
+</div></div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

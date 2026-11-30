@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Architecture map</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0;background:var(--surface-0)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;overflow:hidden;color:var(--ink)}
+.bx .who{display:block;font:600 10px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.bx b{display:block;font:600 13px/17px var(--ui)}
+.bx .sub{display:block;font:400 12px/16px var(--ui);color:var(--ink-2);margin-top:3px}
+.bx code,.lb code,.sub code{font:500 11px/14px var(--mono);color:var(--ink)}
+.bx.k-new{border:2px solid var(--info);background:var(--surface-1)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx.k-panel{background:transparent;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 14px;overflow:visible}
+.bx.k-lane{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:visible}
+.bx.k-lane>b{font-size:14px}
+.lb{position:absolute;font:500 11px/14px var(--mono);color:var(--ink-2);background:var(--surface-0);padding:1px 4px;border-radius:3px}
+.hd{position:absolute;left:32px;top:20px;font:600 15px/20px var(--ui);color:var(--ink)}
+.hd i{font-style:normal;color:var(--ink-3);font-weight:500}
+.lg{position:absolute;display:flex;align-items:center;gap:8px;font:400 12px/16px var(--ui);color:var(--ink-2)}
+.lg s{display:inline-block;width:26px;height:0;border-top:2px solid var(--line-strong);text-decoration:none}
+.sw{display:inline-block;width:22px;height:14px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-1)}
+</style>
+</helmet>
+<div class="c-root" style="position:relative;width:1600px;height:1000px;overflow:hidden" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-diagram="c4" data-superseded-by="v4">
+<div class="hd">claude-node <i>·</i> Architecture map <i>·</i> 2026-11-23</div>
+<div class="bx k-" style="left:30px;top:360px;width:190px;height:160px;"><span class="who">Client</span><b>Mehdi's browser</b><span class="sub">Desktop or phone. Opens the console URL on the tailnet. Chat, tree, shell, browser view.</span></div>
+<div class="bx k-" style="left:30px;top:600px;width:190px;height:150px;"><span class="who">Client</span><b>Claude app (phone)</b><span class="sub">Remote Control: sessions on this node show up here. Push when a session needs Mehdi.</span></div>
+<div class="bx k-" style="left:290px;top:360px;width:150px;height:160px;"><span class="who">Network</span><b>Tailscale</b><span class="sub">WireGuard tunnel. Identity of the device and user. No public ports.</span></div>
+<svg style="position:absolute;left:212px;top:432px;width:86px;height:16px;overflow:visible" viewBox="0 0 86 16" role="img" aria-label="arrow from Mehdi&#x27;s browser to Tailscale"><defs><marker id="ah-am-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="78" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-1)"/></svg>
+<div class="lb" style="left:228px;top:418px;white-space:nowrap;">HTTPS</div>
+<div class="bx k-panel" style="left:480px;top:64px;width:1100px;height:900px"><span class="who" style="color:var(--ink-2)">Node · Ubuntu Server LTS · one cloud-init file installs everything below</span></div>
+<div class="bx k-" style="left:510px;top:360px;width:170px;height:160px;"><span class="who">tailscaled</span><b>Tailscale Serve</b><span class="sub">HTTPS on the tailnet only. Proxies to 127.0.0.1. Adds Tailscale-User-Login.</span></div>
+<svg style="position:absolute;left:432px;top:432px;width:86px;height:16px;overflow:visible" viewBox="0 0 86 16" role="img" aria-label="arrow from Tailscale to Tailscale Serve"><defs><marker id="ah-am-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="78" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-2)"/></svg>
+<div class="bx k-panel" style="left:740px;top:140px;width:290px;height:580px;border-style:solid"><span class="who" style="color:var(--ink-2)">One Node.js process, 127.0.0.1:3001</span></div>
+<div class="bx k-" style="left:756px;top:180px;width:258px;height:196px;"><span class="who">Existing</span><b>CloudCLI server</b><span class="sub">Express + WebSocket. Projects, sessions, chat /ws, shell /shell, git, files, auth, notifications, browser-use.<br>AGPL-3.0, v1.37.9.</span></div>
+<div class="bx k-new" style="left:756px;top:404px;width:258px;height:296px;"><span class="who">New</span><b>claude-node gap layer</b><span class="sub">Tree: node, session, workers, shells.<br>Status: Running, Idle, Waiting.<br>Permission relay.<br>Browser take over.<br>Resources.<br><code>POST /hooks/event</code> (localhost).</span></div>
+<svg style="position:absolute;left:672px;top:432px;width:76px;height:16px;overflow:visible" viewBox="0 0 76 16" role="img" aria-label="arrow from Tailscale Serve to the console server"><defs><marker id="ah-am-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="68" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-3)"/></svg>
+<div class="lb" style="left:682px;top:412px;white-space:nowrap;">HTTP</div>
+<div class="bx k-" style="left:1100px;top:240px;width:240px;height:330px;"><span class="who">Existing</span><b>Claude Code</b><span class="sub">Sessions through the Agent SDK or CLI. Background sessions listed by <code>claude agents --json</code>.<br>Hooks: PermissionRequest, Notification, SubagentStart, SubagentStop, Stop, SessionStart, SessionEnd as <code>http</code> hooks.</span></div>
+<svg style="position:absolute;left:1022px;top:282px;width:86px;height:16px;overflow:visible" viewBox="0 0 86 16" role="img" aria-label="arrow from the console server to Claude Code"><defs><marker id="ah-am-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="78" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-4)"/></svg>
+<div class="lb" style="left:1032px;top:262px;white-space:nowrap;">run, poll</div>
+<svg style="position:absolute;left:1022px;top:512px;width:86px;height:16px;overflow:visible" viewBox="0 0 86 16" role="img" aria-label="arrow from Claude Code hooks to the gap layer"><defs><marker id="ah-am-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs><line x1="78" y1="8" x2="8" y2="8" stroke="var(--info)" stroke-width="1.5" marker-end="url(#ah-am-5)"/></svg>
+<div class="lb" style="left:1034px;top:540px;white-space:nowrap;">hook POST</div>
+<div class="bx k-" style="left:1100px;top:650px;width:240px;height:160px;"><span class="who">Existing</span><b>Files</b><span class="sub">~/.claude/projects/*.jsonl transcripts<br>~/.claude/settings.json<br>~/.claude/daemon/roster.json<br>Project folders</span></div>
+<svg style="position:absolute;left:1212px;top:562px;width:16px;height:96px;overflow:visible" viewBox="0 0 16 96" role="img" aria-label="arrow from Claude Code to Files"><defs><marker id="ah-am-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="8" y2="88" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-6)"/></svg>
+<div class="lb" style="left:1228px;top:600px;white-space:nowrap;">writes</div>
+<svg style="position:absolute;left:1022px;top:672px;width:86px;height:16px;overflow:visible" viewBox="0 0 86 16" role="img" aria-label="arrow from the console server reading Files"><defs><marker id="ah-am-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="78" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-7)"/></svg>
+<div class="lb" style="left:1032px;top:654px;white-space:nowrap;">reads</div>
+<div class="bx k-" style="left:1400px;top:150px;width:170px;height:110px;"><span class="who">Existing</span><b>Playwright MCP</b><span class="sub">Started by Claude Code. Attached with --cdp-endpoint.</span></div>
+<svg style="position:absolute;left:1332px;top:242px;width:76px;height:16px;overflow:visible" viewBox="0 0 76 16" role="img" aria-label="arrow from Claude Code to Playwright MCP"><defs><marker id="ah-am-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="68" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-8)"/></svg>
+<div class="lb" style="left:1346px;top:222px;white-space:nowrap;">MCP</div>
+<div class="bx k-" style="left:1400px;top:330px;width:170px;height:230px;"><span class="who">Existing</span><b>Chromium container</b><span class="sub">linuxserver/chromium. Profile in /config keeps sign-ins. CDP on localhost only. Web view (Selkies) for Mehdi.</span></div>
+<svg style="position:absolute;left:1477px;top:252px;width:16px;height:86px;overflow:visible" viewBox="0 0 16 86" role="img" aria-label="arrow from Playwright MCP to Chromium over CDP"><defs><marker id="ah-am-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="8" y2="78" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-9)"/></svg>
+<div class="lb" style="left:1493px;top:288px;white-space:nowrap;">CDP</div>
+<svg style="position:absolute;left:1477px;top:552px;width:16px;height:306px;overflow:visible" viewBox="0 0 16 306" role="img" aria-label="arrow from Chromium web view to the gap layer"><line x1="8" y1="8" x2="8" y2="298" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:867px;top:842px;width:626px;height:16px;overflow:visible" viewBox="0 0 626 16" role="img" aria-label="arrow from Chromium web view to the gap layer"><line x1="618" y1="8" x2="8" y2="8" stroke="var(--info)" stroke-width="1.5"/></svg>
+<svg style="position:absolute;left:867px;top:692px;width:16px;height:166px;overflow:visible" viewBox="0 0 16 166" role="img" aria-label="arrow from Chromium web view to the gap layer"><defs><marker id="ah-am-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs><line x1="8" y1="158" x2="8" y2="8" stroke="var(--info)" stroke-width="1.5" marker-end="url(#ah-am-12)"/></svg>
+<div class="lb" style="left:1500px;top:690px;white-space:nowrap;left:1493px">view stream</div>
+<div class="bx k-" style="left:510px;top:600px;width:220px;height:230px;"><span class="who">Existing</span><b>systemd units</b><span class="sub">claude-node-console.service<br>claude-remote-control.service<br>chromium container<br>tailscaled<br><br>Restart on failure, start at boot.</span></div>
+<svg style="position:absolute;left:212px;top:667px;width:306px;height:16px;overflow:visible" viewBox="0 0 306 16" role="img" aria-label="arrow from the Claude app to the remote control unit"><defs><marker id="ah-am-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="298" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-am-13)"/></svg>
+<div class="lb" style="left:236px;top:640px;white-space:nowrap;">Remote Control</div>
+<div class="lb" style="left:236px;top:694px;white-space:nowrap;">outbound to Anthropic</div>
+<div class="bx k-" style="left:740px;top:880px;width:830px;height:76px;"><span class="who">Existing</span><b>cloud-init + install.sh</b><span class="sub">One #cloud-config file on Ubuntu Server LTS installs Claude Code, Tailscale, Docker, the console and the units.</span></div>
+<div class="bx k-" style="left:30px;top:800px;width:420px;height:150px;"><b>Legend</b></div>
+<div class="lg" style="left:50px;top:836px"><span class="sw"></span>Existing tool, used as is</div>
+<div class="lg" style="left:50px;top:866px"><span class="sw" style="border:2px solid var(--info)"></span>New: claude-node gap layer, to build</div>
+<div class="lg" style="left:50px;top:896px"><s style="border-color:var(--line-strong)"></s>Request or data path</div>
+<div class="lg" style="left:50px;top:922px"><s style="border-color:var(--info)"></s>New path (hooks, view stream)</div>
+<div class="dstamp">2026-11-23</div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

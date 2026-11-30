@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>User stories, part 2: browser, resources, phone, cluster, security</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.d-col{max-width:1120px;margin:0 auto;padding:40px 48px 64px;font:400 15px/24px var(--ui);color:var(--ink)}
+.d-col *{box-sizing:border-box}
+.d-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.d-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:13px}
+.d-nav a.on{background:var(--surface-3);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.d-kick{font:500 12px/16px var(--mono);color:var(--ink-3);letter-spacing:.02em}
+.d-col h1{font-size:28px;line-height:34px;margin:8px 0 8px;font-weight:700;letter-spacing:-.01em}
+.d-lead{font-size:16px;line-height:25px;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
+.d-col h2{font-size:18px;line-height:26px;font-weight:600;margin:44px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.d-col h3{font-size:15px;line-height:22px;font-weight:600;margin:22px 0 6px}
+.d-col p{margin:0 0 12px;color:var(--ink-2);max-width:74ch}
+.d-col ul,.d-col ol{margin:0 0 12px;padding-left:22px;color:var(--ink-2);max-width:78ch}
+.d-col li{margin:0 0 4px}
+.d-col a{color:var(--ink);text-underline-offset:2px}
+.d-col code{font:400 13px/18px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.d-col b,.d-col strong{color:var(--ink);font-weight:600}
+.d-muted{color:var(--ink-3)}
+.d-box{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;min-width:0}
+.d-box>:last-child{margin-bottom:0}
+.d-box h3:first-child{margin-top:0}
+.d-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;background:var(--surface-1)}
+table.d-t{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:20px}
+.d-t th{text-align:left;font:600 11px/16px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line-strong);background:var(--surface-2);white-space:nowrap}
+.d-t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.d-t tr:last-child td{border-bottom:0}
+.d-t td:first-child{color:var(--ink)}
+.d-t td.m{font-family:var(--mono);font-size:12.5px}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}
+.d-grid>.d-box{margin:0}
+.d-sw{display:block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line-strong)}
+.d-dot{display:inline-block;width:9px;height:9px;border-radius:9px;vertical-align:0}
+.d-status{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.d-do,.d-dont{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.d-do h3,.d-dont h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.d-do ul,.d-dont ul{margin:0;padding-left:20px}
+.d-hero{background:var(--surface-0);border:1px solid var(--line-strong);border-radius:10px;padding:16px;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;font:400 13px/18px var(--ui)}
+.d-hero .tree{border:1px solid var(--line);border-radius:8px;border-right:1px solid var(--line)}
+.d-hero .tree ul{padding:6px 0}
+.d-hero .term{background:var(--surface-0);color:var(--ink-2);flex:none}
+.d-hero .term .p{color:var(--success)}.d-hero .term .d{color:var(--ink-3)}
+.d-hero .term .cur{background:var(--ink)}
+.d-hero a.hbtn,.d-hero button.hbtn{text-decoration:none;cursor:pointer;font-family:var(--ui)}
+.d-ask{border:1px solid var(--warning);background:var(--warning-soft);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.d-swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin:0 0 16px}
+.d-swc{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:18px}
+.d-swc .b{height:72px;border-bottom:1px solid var(--line)}
+.d-swc .i{padding:8px 10px;color:var(--ink-2)}
+.d-swc .i b{display:block;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.d-story{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.d-story h3{margin:0 0 8px;font-size:15px;line-height:22px;display:flex;gap:10px;align-items:baseline}
+.d-story h3 .n{font:600 12px/20px var(--mono);color:var(--ink-3);flex:none;min-width:30px}
+.d-story ul{margin:0 0 10px;padding-left:20px}
+.d-story .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink-3);padding-top:8px;border-top:1px solid var(--line)}
+.d-story .meta a{display:inline-flex;align-items:center;min-height:28px}
+.d-layer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-1)}
+.d-layer .l{font:600 11px/16px var(--ui);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;width:90px;flex:none}
+.d-bx{border:1px solid var(--line-strong);border-radius:6px;padding:4px 9px;font-size:13px;line-height:18px;background:var(--surface-2);color:var(--ink)}
+.d-bx.built{border-color:var(--success)}
+.d-bx.add{border-style:dashed;border-color:var(--ink-2)}
+.d-arrow{text-align:center;color:var(--ink-3);font-size:12px;line-height:18px;padding:2px 0}
+.d-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px;counter-reset:s}
+.d-flow>div{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-flow>div::before{counter-increment:s;content:counter(s);font:600 12px/22px var(--mono);width:24px;height:24px;border-radius:6px;text-align:center;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
+.d-flow .who{font:600 11px/16px var(--ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.d-flow span.s{font-size:14px;line-height:20px;color:var(--ink-2)}
+.d-phase{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 10px}
+.d-phase.now{border-color:var(--ink-2)}
+.d-phase .n{font:700 22px/26px var(--mono);color:var(--ink-3)}
+.d-phase h3{margin:0 0 4px}
+.d-phase p{margin:0 0 6px}
+.d-src{columns:2 340px;column-gap:24px;padding:0;list-style:none;font-size:13px;line-height:20px}
+.d-src li{margin:0 0 6px;break-inside:avoid}
+.d-src a{overflow-wrap:anywhere}
+@media (max-width:600px){
+ .d-col{padding:24px 16px 48px}
+ .d-col h1{font-size:24px;line-height:30px}
+ .d-pair,.d-hero{grid-template-columns:1fr}
+ .d-layer .l{width:100%}
+ .d-phase{grid-template-columns:1fr}
+ .d-nav a,.d-col .d-btn{min-height:44px}
+ .d-story .meta a{min-height:44px}
+}
+</style>
+</helmet>
+<div class="c-root" style="width:100%;min-height:100%;overflow:visible" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v4"><div class="d-col">
+<nav class="d-nav" aria-label="Design pages"><a href="Stories.dc.html" class="on" aria-current="page">User stories</a><a href="Spec.dc.html">Design spec</a><a href="Direction.dc.html">Visual direction</a><a href="Plan.dc.html">Plan</a></nav>
+<header><div class="d-kick">claude-node · User stories · 2026-11-23 · part 2</div><h1>User stories, part 2: browser, resources, phone, cluster, security</h1><p class="d-lead">Continued from <a href="Stories.dc.html">part 1</a>. Updated 2026-11-23.</p></header>
+<h2 id="browser">Browser</h2><p>One real Chromium on the node that Claude drives and Mehdi can take over.</p><article class="d-story"><h3><span class="n">17</span><span>As Mehdi, I want to watch the node's browser live, so that Mehdi sees what Claude sees.</span></h3><ul><li>Given Claude uses the browser, when Mehdi opens Browser, then the live page shows.</li><li>Given a session uses it, then the page says which session.</li></ul><div class="meta"><span>Screen: <a href="C-Browser.dc.html">C-Browser</a> · <a href="P-Browser.dc.html">P-Browser</a></span><span class="chip">Phase 4 browser</span></div></article><article class="d-story"><h3><span class="n">18</span><span>As Mehdi, I want to take over the browser and hand it back, so that Mehdi can sign in or fix a form himself.</span></h3><ul><li>Given Mehdi presses Take over, then Claude pauses and the header says "Mehdi has control".</li><li>Given Mehdi presses Hand back, then Claude continues from the page as it is.</li><li>Given either side has control, then the header says who, at all times.</li></ul><div class="meta"><span>Screen: <a href="C-TakeOver.dc.html">C-TakeOver</a> · <a href="P-TakeOver.dc.html">P-TakeOver</a></span><span class="chip">Phase 4 browser</span></div></article><article class="d-story"><h3><span class="n">19</span><span>As Mehdi, I want to be asked before the browser ever submits, so that a form, a payment or an application is never sent without Mehdi.</span></h3><ul><li>Given Claude reaches a Submit button, when it tries to press it, then the session turns Waiting on Mehdi.</li><li>Given Mehdi took over and handed back, then Claude still asks before Submit.</li><li>Given Allow for this session was chosen elsewhere, then Submit still asks.</li></ul><div class="meta"><span>Screen: <a href="C-Waiting.dc.html">C-Waiting</a> · <a href="C-TakeOver.dc.html">C-TakeOver</a> · <a href="P-Waiting.dc.html">P-Waiting</a></span><span class="chip">Phase 4 browser</span></div></article><article class="d-story"><h3><span class="n">20</span><span>As Mehdi, I want to keep sign-ins after a restart, so that Mehdi signs in to a site once.</span></h3><ul><li>Given Mehdi signed in to github.com, when the node restarts, then the Browser page lists it as Kept.</li><li>Given the profile folder is on disk, then restarting the browser container does not clear it.</li></ul><div class="meta"><span>Screen: <a href="C-Browser.dc.html">C-Browser</a></span><span class="chip">Phase 4 browser</span></div></article><h2 id="resources-and-packaging">Resources and packaging</h2><p>What a node is given, and how it starts.</p><article class="d-story"><h3><span class="n">21</span><span>As Mehdi, I want to see CPU, memory, disk and session count for the node, so that Mehdi knows if the node has room.</span></h3><ul><li>Given the Resources page, then CPU, memory, disk and sessions show as used of total.</li><li>Given the numbers change, then they refresh without a reload.</li></ul><div class="meta"><span>Screen: <a href="C-Resources.dc.html">C-Resources</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">22</span><span>As Mehdi, I want to get a clear warning when memory is nearly full, so that the node does not freeze without notice.</span></h3><ul><li>Given memory passes 90%, when Mehdi opens the console, then a banner says so.</li><li>Given memory stays past 90%, then Claude stops the oldest idle session first and keeps its chat.</li><li>Given a Running or Waiting session, then it is never stopped for memory.</li></ul><div class="meta"><span>Screen: <a href="C-Resources.dc.html">C-Resources</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">23</span><span>As Mehdi, I want to start a node with fixed CPU, memory and disk on a Windows PC, so that the PC keeps most of its power for Mehdi.</span></h3><ul><li>Given one setup file, when Mehdi runs the Multipass command with --cpus, --memory and --disk, then a node starts with exactly those caps.</li><li>Given the Resources page, then it says the limits are set by the launch flags.</li></ul><div class="meta"><span>Screen: <a href="C-Resources.dc.html">C-Resources</a></span><span class="chip">Phase 1 first node</span></div></article><article class="d-story"><h3><span class="n">24</span><span>As Mehdi, I want to use the same setup file on any machine, so that a new node is the same everywhere.</span></h3><ul><li>Given a cloud VM, a Multipass VM, WSL or an old PC, when the setup file runs, then the node comes up the same way.</li><li>Given Docker, then it is listed as not a full node, with the reason.</li></ul><div class="meta"><span>Screen: <a href="C-Resources.dc.html">C-Resources</a></span><span class="chip">Phase 0 base</span></div></article><article class="d-story"><h3><span class="n">25</span><span>As Mehdi, I want to see which node is offline and keep working on the others, so that one sleeping machine does not block the rest.</span></h3><ul><li>Given a node is offline, when Mehdi opens All nodes, then it shows Offline with last seen.</li><li>Given other nodes are online, then they open as normal.</li><li>Given the node returns, then it shows Online again without a reload.</li></ul><div class="meta"><span>Screen: <a href="C-Cluster.dc.html">C-Cluster</a></span><span class="chip">Phase 5 cluster</span></div></article><article class="d-story"><h3><span class="n">26</span><span>As Mehdi, I want to be told when a node's Claude sign-in has expired, so that Mehdi knows why sessions cannot start.</span></h3><ul><li>Given the sign-in expired, when Mehdi opens the node, then a banner says sign-in needed.</li><li>Given Mehdi opens the node shell, then he can run the login and the banner clears.</li><li>Given the node is signed out, then no session claims to be Running.</li></ul><div class="meta"><span>Screen: <a href="C-Shell.dc.html">C-Shell</a> · <a href="C-Cluster.dc.html">C-Cluster</a></span><span class="chip">Phase 3 status and tree</span></div></article><h2 id="phone">Phone</h2><p>Most checks happen away from a desk.</p><article class="d-story"><h3><span class="n">27</span><span>As Mehdi, I want to see the session list first, with the waiting ones on top, so that the phone opens on what matters.</span></h3><ul><li>Given Mehdi opens the console at phone width, then the session list shows first.</li><li>Given a session is waiting, then it is first and uses the amber pill.</li></ul><div class="meta"><span>Screen: <a href="P-Sessions.dc.html">P-Sessions</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">28</span><span>As Mehdi, I want to open the tree in a drawer, so that the full tree is one tap away without crowding the list.</span></h3><ul><li>Given the phone list, when Mehdi taps the menu, then the tree slides in.</li><li>Given Mehdi taps a row, then the drawer closes and the item opens.</li></ul><div class="meta"><span>Screen: <a href="P-Tree.dc.html">P-Tree</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">29</span><span>As Mehdi, I want to answer a permission request with large buttons, so that Mehdi can decide with one thumb.</span></h3><ul><li>Given a waiting session on the phone, then every button is at least 44 px tall.</li><li>Given Mehdi taps Allow once, then the card closes and the session runs.</li></ul><div class="meta"><span>Screen: <a href="P-Waiting.dc.html">P-Waiting</a></span><span class="chip">Phase 3 status and tree</span></div></article><article class="d-story"><h3><span class="n">30</span><span>As Mehdi, I want to take over the browser from the phone, so that a sign-in on the go works.</span></h3><ul><li>Given Mehdi taps Take over on the phone, then the keyboard works in the page.</li><li>Given Mehdi taps Hand back, then the header says Claude has control.</li></ul><div class="meta"><span>Screen: <a href="P-TakeOver.dc.html">P-TakeOver</a> · <a href="P-Browser.dc.html">P-Browser</a></span><span class="chip">Phase 4 browser</span></div></article><h2 id="later-all-nodes">Later: all nodes</h2><p>The cluster page, after the first nodes work.</p><article class="d-story"><h3><span class="n">31</span><span>As Mehdi, I want to see every node on one page, so that Mehdi knows which machine is busy.</span></h3><ul><li>Given 3 nodes, when Mehdi opens All nodes, then each shows CPU, memory, sessions and waiting count.</li><li>Given a node row, when Mehdi opens it, then that node's own console opens.</li></ul><div class="meta"><span>Screen: <a href="C-Cluster.dc.html">C-Cluster</a></span><span class="chip">Phase 5 cluster</span></div></article><article class="d-story"><h3><span class="n">32</span><span>As Mehdi, I want to have nodes found by a Tailscale tag, so that adding a node needs no extra setup.</span></h3><ul><li>Given a machine joins the tailnet with tag:claude-node, then it appears on the page.</li><li>Given the tag is removed, then it disappears.</li><li>Given the page, then there is no central server.</li></ul><div class="meta"><span>Screen: <a href="C-Cluster.dc.html">C-Cluster</a></span><span class="chip">Phase 5 cluster</span></div></article><article class="d-story"><h3><span class="n">33</span><span>As Mehdi, I want to see waiting sessions from all nodes in one bell, so that nothing waits unseen on another node.</span></h3><ul><li>Given 2 nodes each have 1 waiting session, then the bell shows 2.</li><li>Given Mehdi taps it, then the list shows which node each belongs to.</li></ul><div class="meta"><span>Screen: <a href="C-Cluster.dc.html">C-Cluster</a></span><span class="chip">Phase 5 cluster</span></div></article><h2 id="security">Security</h2><p>Who can reach the console and what it can never do alone.</p><article class="d-story"><h3><span class="n">34</span><span>As Mehdi, I want to reach the console only over Tailscale, with no public ports, so that a web terminal and prompt box are never open to the internet.</span></h3><ul><li>Given the node, then no port is open to the public internet.</li><li>Given the console is served by Tailscale Serve, then Funnel is never on.</li><li>Given a device outside the tailnet, then the page does not load.</li></ul><div class="meta"><span>Screen: <a href="C-Node.dc.html">C-Node</a></span><span class="chip">Phase 2 stock CloudCLI</span></div></article><article class="d-story"><h3><span class="n">35</span><span>As Mehdi, I want to sign in with Tailscale identity across nodes, so that one sign-in opens every node and no one else gets in.</span></h3><ul><li>Given Mehdi's device is on the tailnet, when he opens any node, then no extra password is asked.</li><li>Given another person's device, then access is refused.</li><li>Given each node, then it keeps its own Claude login.</li></ul><div class="meta"><span>Screen: <a href="C-Cluster.dc.html">C-Cluster</a></span><span class="chip">Phase 5 cluster</span></div></article><article class="d-story"><h3><span class="n">36</span><span>As Mehdi, I want to be sure risky actions always ask, so that speed never beats safety.</span></h3><ul><li>Given a Submit, a Delete or a permission request, then Mehdi is asked first.</li><li>Given Claude is asked to skip the question, then it still asks.</li></ul><div class="meta"><span>Screen: <a href="C-Waiting.dc.html">C-Waiting</a> · <a href="C-StopSession.dc.html">C-StopSession</a></span><span class="chip">Phase 3 status and tree</span></div></article>
+</div></div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

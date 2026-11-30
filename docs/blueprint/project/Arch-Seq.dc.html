@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sequence: permission relay and prompt</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0;background:var(--surface-0)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;overflow:hidden;color:var(--ink)}
+.bx .who{display:block;font:600 10px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.bx b{display:block;font:600 13px/17px var(--ui)}
+.bx .sub{display:block;font:400 12px/16px var(--ui);color:var(--ink-2);margin-top:3px}
+.bx code,.lb code,.sub code{font:500 11px/14px var(--mono);color:var(--ink)}
+.bx.k-new{border:2px solid var(--info);background:var(--surface-1)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx.k-panel{background:transparent;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 14px;overflow:visible}
+.bx.k-lane{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:visible}
+.bx.k-lane>b{font-size:14px}
+.lb{position:absolute;font:500 11px/14px var(--mono);color:var(--ink-2);background:var(--surface-0);padding:1px 4px;border-radius:3px}
+.hd{position:absolute;left:32px;top:20px;font:600 15px/20px var(--ui);color:var(--ink)}
+.hd i{font-style:normal;color:var(--ink-3);font-weight:500}
+.lg{position:absolute;display:flex;align-items:center;gap:8px;font:400 12px/16px var(--ui);color:var(--ink-2)}
+.lg s{display:inline-block;width:26px;height:0;border-top:2px solid var(--line-strong);text-decoration:none}
+.sw{display:inline-block;width:22px;height:14px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-1)}
+</style>
+</helmet>
+<div class="c-root" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-diagram="sequence" style="position:relative;width:1220px;height:850px;overflow:hidden" data-superseded-by="v4">
+<div class="hd">claude-node <i>·</i> Sequence: permission relay and prompt <i>·</i> 2026-11-23</div>
+<div class="bx" style="left:10px;top:64px;width:200px;height:44px;text-align:center"><b>Mehdi&#x27;s browser</b></div>
+<div class="bx" style="left:240px;top:64px;width:200px;height:44px;text-align:center"><b>Tailscale Serve</b></div>
+<div class="bx" style="left:490px;top:64px;width:200px;height:44px;text-align:center"><b>Console server</b></div>
+<div class="bx" style="left:750px;top:64px;width:200px;height:44px;text-align:center"><b>Claude Code session</b></div>
+<div class="bx" style="left:1000px;top:64px;width:200px;height:44px;text-align:center"><b>Phone (Remote Control)</b></div>
+<svg style="position:absolute;left:0;top:0;width:1220px;height:830px;overflow:visible;pointer-events:none" viewBox="0 0 1220 830" role="img" aria-label="Sequence: a permission request travels from the Claude Code session through the console server to the browser and phone; Mehdi allows it; then Mehdi sends a prompt and the session goes idle.">
+<defs>
+<marker id="ah-sq-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker>
+<marker id="ah-sq-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker>
+<marker id="ah-sq-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warning)"/></marker>
+<marker id="ah-sq-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--danger)"/></marker>
+<marker id="ah-sq-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--success)"/></marker>
+</defs>
+<line x1="110" y1="108" x2="110" y2="810" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="340" y1="108" x2="340" y2="810" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="590" y1="108" x2="590" y2="810" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="850" y1="108" x2="850" y2="810" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="1100" y1="108" x2="1100" y2="810" stroke="var(--line-strong)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="844" y1="150" x2="596" y2="150" stroke="var(--warning)" stroke-width="1.6" marker-end="url(#ah-sq-w)"/>
+<text x="720.0" y="144.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">1. POST /hooks/event  PermissionRequest</text>
+<line x1="584" y1="200" x2="116" y2="200" stroke="var(--warning)" stroke-width="1.6" marker-end="url(#ah-sq-w)"/>
+<text x="350.0" y="194.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">2. WS /api/sessions/:id/stream  status = waiting</text>
+<line x1="856" y1="250" x2="1094" y2="250" stroke="var(--warning)" stroke-width="1.6" marker-end="url(#ah-sq-w)"/>
+<text x="975.0" y="244.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">3. push: session needs Mehdi</text>
+<line x1="116" y1="300" x2="334" y2="300" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-sq-r)"/>
+<text x="225.0" y="294.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">4. POST /api/sessions/:id/permission  allow</text>
+<line x1="346" y1="350" x2="584" y2="350" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-sq-n)"/>
+<text x="465.0" y="344.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">5. forwarded with Tailscale-User-Login</text>
+<line x1="596" y1="400" x2="844" y2="400" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-sq-r)"/>
+<text x="720.0" y="394.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">6. hook response: decision allow</text>
+<line x1="844" y1="450" x2="596" y2="450" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-sq-n)"/>
+<text x="720.0" y="444.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">7. POST /hooks/event  PostToolUse</text>
+<line x1="584" y1="500" x2="116" y2="500" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-sq-r)"/>
+<text x="350.0" y="494.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">8. WS stream  status = running</text>
+<line x1="116" y1="550" x2="334" y2="550" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-sq-r)"/>
+<text x="225.0" y="544.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">9. POST /api/sessions/:id/prompt  &quot;run it 50 times&quot;</text>
+<line x1="346" y1="600" x2="584" y2="600" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-sq-n)"/>
+<text x="465.0" y="594.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">10. forwarded, identity checked</text>
+<line x1="596" y1="650" x2="844" y2="650" stroke="var(--info)" stroke-width="1.6" marker-end="url(#ah-sq-r)"/>
+<text x="720.0" y="644.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">11. send prompt to the session (SDK)</text>
+<line x1="844" y1="700" x2="596" y2="700" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-sq-n)"/>
+<text x="720.0" y="694.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">12. POST /hooks/event  Stop</text>
+<line x1="584" y1="750" x2="116" y2="750" stroke="var(--line-strong)" stroke-width="1.6" marker-end="url(#ah-sq-n)"/>
+<text x="350.0" y="744.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)" paint-order="stroke" stroke="var(--surface-0)" stroke-width="4">13. WS stream  status = idle</text>
+</svg>
+<div class="lg" style="left:40px;top:816px">Messages 1 to 8: the permission relay. 9 to 13: a prompt. Open question: a hook held open past 600 s times out, see <a href="Questions.dc.html" style="color:var(--ink)">Questions</a>.</div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1220,"height":850}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

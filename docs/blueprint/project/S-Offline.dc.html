@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Node offline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0;background:var(--surface-0)}</style>
+<style>
+.sc{position:relative;width:1240px;height:800px;overflow:hidden;background:var(--surface-0);color:var(--ink);font:400 14px/20px var(--ui)}
+.sc *{box-sizing:border-box}
+.sc h1{position:absolute;left:32px;top:22px;margin:0;font:600 22px/28px var(--ui)}
+.sc .meta{position:absolute;left:32px;top:56px;font:500 12px/16px var(--mono);color:var(--ink-3)}
+.sc .story{position:absolute;left:32px;top:80px;width:1170px;margin:0;color:var(--ink-2);font-size:15px;line-height:22px}
+.mk{position:absolute;left:32px;top:140px;width:760px;height:520px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-0);overflow:hidden;display:flex;flex-direction:column}
+.mk-h{height:40px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--surface-1);border-bottom:1px solid var(--line);font-size:13px}
+.mk-h .sp{flex:1}.mk-h .n{color:var(--ink-3);font-family:var(--mono);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font:600 12px/1 var(--ui);background:var(--surface-3);color:var(--ink-2)}
+.badge.wait{background:var(--warning-soft);color:var(--warning);border:1px solid var(--warning)}
+.ban{flex:none;padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line)}
+.ban.bad{background:var(--danger-soft);color:var(--ink);border-left:3px solid var(--danger)}
+.ban.wait{background:var(--warning-soft);color:var(--ink);border-left:3px solid var(--warning)}
+.ban.ok{background:var(--success-soft);color:var(--ink);border-left:3px solid var(--success)}
+.ban.info{background:var(--info-soft);color:var(--ink);border-left:3px solid var(--info)}
+.mk-b{flex:1;display:flex;min-height:0}
+.mk-t{width:250px;flex:none;margin:0;padding:8px 0;list-style:none;border-right:1px solid var(--line);background:var(--surface-1);overflow:hidden}
+.mk-t li{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13px;line-height:17px}
+.mk-t li.sub{padding-left:30px;color:var(--ink-2);font-size:12px}
+.mk-t li.sel{background:var(--surface-3)}
+.mk-t li.nd{font:600 12px/16px var(--mono);color:var(--ink-3)}
+.mk-t li .l{margin-left:auto;font:500 11px/1 var(--mono);color:var(--ink-3)}
+.dot{width:9px;height:9px;border-radius:9px;flex:none;background:var(--ink-3)}
+.dot.run{background:var(--info)}.dot.wait{background:var(--warning)}.dot.ok{background:var(--success)}.dot.bad{background:var(--danger)}
+.dot.stop{background:transparent;border:2px solid var(--ink-3)}
+li.wait .l{color:var(--warning)}li.run .l{color:var(--info)}li.bad .l{color:var(--danger)}
+.mk-m{flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.mk-tt{font:600 15px/20px var(--ui)}
+.ln{font-size:13px;line-height:19px;color:var(--ink-2);padding:6px 10px;border-radius:6px;background:var(--surface-1);border:1px solid var(--line)}
+.ln.me{align-self:flex-end;background:var(--surface-3);color:var(--ink);max-width:80%}
+.ln.code{font-family:var(--mono);font-size:12px;background:#080a0c;color:var(--ink-2)}
+.dlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:400px;padding:16px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-strong);box-shadow:0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px;z-index:5}
+.dlg.wait{border:2px solid var(--warning)}
+.dlg.bad{border:2px solid var(--danger)}
+.dlg b{font-size:15px}.dlg p{margin:0;color:var(--ink-2);font-size:13px}
+.inp{height:34px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface-0);padding:0 10px;display:flex;align-items:center;font:400 13px/1 var(--mono);color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.dlg .acts{margin-top:4px}
+.btn{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--line-strong);font:600 13px/1 var(--ui);color:var(--ink);background:var(--surface-2)}
+.btn.pri{background:#e7ecf0;color:#0d1013;border-color:#e7ecf0}
+.btn.dng{border-color:var(--danger);color:var(--danger);background:var(--danger-soft)}
+.btn.hl{outline:2px solid var(--info);outline-offset:2px}
+.side{position:absolute;left:820px;top:140px;width:390px;height:520px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.side .k{font:600 11px/16px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.side p{margin:0;color:var(--ink-2);font-size:14px;line-height:20px}
+.side h2{margin:0;font:600 17px/23px var(--ui)}
+.side code{font:500 12.5px/18px var(--mono);color:var(--ink);background:var(--surface-2);padding:2px 6px;border-radius:4px}
+.side a{color:var(--ink)}
+.ctl{position:absolute;left:32px;top:690px;display:flex;gap:12px;align-items:center}
+.ctl button{min-width:96px;min-height:44px;padding:0 16px;font:600 15px var(--ui);color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;cursor:pointer}
+.ctl button.nx{background:#e7ecf0;color:#0d1013;border-color:#e7ecf0}
+.ctl .n{font:500 14px/1 var(--mono);color:var(--ink-2);margin-left:8px}
+.ctl a{color:var(--ink);margin-left:16px}
+.kind{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font:600 11px/1 var(--ui);margin-left:8px;vertical-align:3px}
+.kind.happy{background:var(--success-soft);color:var(--success)}.kind.edge{background:var(--warning-soft);color:var(--warning)}.kind.error{background:var(--danger-soft);color:var(--danger)}
+</style>
+</helmet>
+<div class="sc" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-scenario="S-Offline" data-kind="error" data-story="As a node owner (Mehdi), I want to see clearly when a node cannot be reached, so that I know its sessions are still safe and when it is back." data-superseded-by="v4">
+<h1>Node offline<span class="kind error">error</span></h1>
+<div class="meta">Scenario · current · created 2026-11-23 · updated 2026-11-23</div>
+<p class="story">As a node owner (Mehdi), I want to see clearly when a node cannot be reached, so that I know its sessions are still safe and when it is back.</p>
+<sc-if value="{{ at0 }}">
+<div data-step data-flow="Flow-Edge:off-unreach" data-endpoint="GET /api/node" style="display:contents">
+<div class="mk" aria-label="What the console shows"><div class="mk-h"><b>claude-node</b><span class="n">oracle-a1 · 4 CPU · 24 GB</span><span class="sp"></span><span class="badge">Nothing waiting</span><span class="btn pri">New session</span></div><div class="mk-b"><ul class="mk-t" aria-label="Session tree"><li class="nd">oracle-a1 · node</li><li class="run"><span class="dot run"></span>jobs · apply batch 4<span class="l">Running</span></li><li class="run"><span class="dot run"></span>benchly · fix retry flake<span class="l">Running</span></li><li class="idle"><span class="dot idle"></span>vault · weekly export<span class="l">Idle</span></li></ul><div class="mk-m"><div class="mk-tt">Sessions</div><div class="ln ">Loading…</div></div></div></div>
+<div class="side"><div class="k">Step 1 of 4</div><h2>The node does not answer</h2>
+<div class="k">Mehdi sees</div><p>Requests hang, then fail after 8 s.</p>
+<div class="k">The system does</div><p>The node poll times out; Tailscale cannot reach oracle-a1.</p>
+<div class="k">Endpoint</div><p><code>GET /api/node</code></p>
+<div class="k">Flow node</div><p><a href="Flow-Edge.dc.html">Edge cases</a> · off-unreach</p></div>
+</div>
+</sc-if><sc-if value="{{ at1 }}">
+<div data-step data-flow="Flow-Edge:off-banner" data-endpoint="GET /api/cluster/nodes" style="display:contents">
+<div class="mk" aria-label="What the console shows"><div class="mk-h"><b>claude-node</b><span class="n">oracle-a1 · offline</span><span class="sp"></span><span class="badge">Nothing waiting</span><span class="btn pri">New session</span></div><div class="ban bad" role="status">oracle-a1 is offline since 14:02. Showing what this browser last loaded. Sessions keep running on the node.</div><div class="mk-b"><ul class="mk-t" aria-label="Session tree"><li class="nd">oracle-a1 · node</li><li class="run"><span class="dot run"></span>jobs · apply batch 4<span class="l">Running</span></li><li class="run"><span class="dot run"></span>benchly · fix retry flake<span class="l">Running</span></li><li class="idle"><span class="dot idle"></span>vault · weekly export<span class="l">Idle</span></li></ul><div class="mk-m"><div class="mk-tt">Sessions</div><div class="acts"><span class="btn hl">Retry</span></div></div></div></div>
+<div class="side"><div class="k">Step 2 of 4</div><h2>Banner and cached view</h2>
+<div class="k">Mehdi sees</div><p>A red banner; the tree is dimmed and read-only. All nodes shows oracle-a1 as offline.</p>
+<div class="k">The system does</div><p>The cluster view reads Tailscale status for tag:claude-node and marks the peer offline.</p>
+<div class="k">Endpoint</div><p><code>GET /api/cluster/nodes</code></p>
+<div class="k">Flow node</div><p><a href="Flow-Edge.dc.html">Edge cases</a> · off-banner</p></div>
+</div>
+</sc-if><sc-if value="{{ at2 }}">
+<div data-step data-flow="Flow-Edge:off-retry" data-endpoint="GET /api/node" style="display:contents">
+<div class="mk" aria-label="What the console shows"><div class="mk-h"><b>claude-node</b><span class="n">oracle-a1 · offline</span><span class="sp"></span><span class="badge">Nothing waiting</span><span class="btn pri">New session</span></div><div class="ban bad" role="status">oracle-a1 is offline. Retrying every 30 s.</div><div class="mk-b"><ul class="mk-t" aria-label="Session tree"><li class="nd">oracle-a1 · node</li><li class="run"><span class="dot run"></span>jobs · apply batch 4<span class="l">Running</span></li><li class="run"><span class="dot run"></span>benchly · fix retry flake<span class="l">Running</span></li><li class="idle"><span class="dot idle"></span>vault · weekly export<span class="l">Idle</span></li></ul><div class="mk-m"><div class="mk-tt">Sessions</div><div class="acts"><span class="btn hl">Retry</span></div></div></div></div>
+<div class="side"><div class="k">Step 3 of 4</div><h2>Retry</h2>
+<div class="k">Mehdi sees</div><p>Mehdi presses Retry; it also retries by itself every 30 s.</p>
+<div class="k">The system does</div><p>A new node poll.</p>
+<div class="k">Endpoint</div><p><code>GET /api/node</code></p>
+<div class="k">Flow node</div><p><a href="Flow-Edge.dc.html">Edge cases</a> · off-retry</p></div>
+</div>
+</sc-if><sc-if value="{{ at3 }}">
+<div data-step data-flow="Flow-Edge:off-back" data-endpoint="GET /api/sessions" style="display:contents">
+<div class="mk" aria-label="What the console shows"><div class="mk-h"><b>claude-node</b><span class="n">oracle-a1 · 4 CPU · 24 GB</span><span class="sp"></span><span class="badge">Nothing waiting</span><span class="btn pri">New session</span></div><div class="ban ok" role="status">oracle-a1 is back. Nothing was lost.</div><div class="mk-b"><ul class="mk-t" aria-label="Session tree"><li class="nd">oracle-a1 · node</li><li class="run"><span class="dot run"></span>jobs · apply batch 4<span class="l">Running</span></li><li class="run"><span class="dot run"></span>benchly · fix retry flake<span class="l">Running</span></li><li class="idle"><span class="dot idle"></span>vault · weekly export<span class="l">Idle</span></li></ul><div class="mk-m"><div class="mk-tt">Sessions</div><div class="ln ">2 running · 1 idle · 0 waiting</div></div></div></div>
+<div class="side"><div class="k">Step 4 of 4</div><h2>Back online</h2>
+<div class="k">Mehdi sees</div><p>The banner clears; live statuses return.</p>
+<div class="k">The system does</div><p>Sessions reload from the node.</p>
+<div class="k">Endpoint</div><p><code>GET /api/sessions</code></p>
+<div class="k">Flow node</div><p><a href="Flow-Edge.dc.html">Edge cases</a> · off-back</p></div>
+</div>
+</sc-if>
+<div class="ctl"><button type="button" onClick="{{ back }}">Back</button><button type="button" class="nx" onClick="{{ next }}">Next</button><button type="button" onClick="{{ reset }}">Reset</button><span class="n">Step {{ stepNo }} of 4</span><a href="Flow-Edge.dc.html">See the flow: Edge cases</a></div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const step = (this.state && this.state.step) || 0;
+const vals = {
+stepNo: step + 1,
+back: () => this.setState({ step: Math.max(0, step - 1) }),
+next: () => this.setState({ step: Math.min(3, step + 1) }),
+reset: () => this.setState({ step: 0 }),
+};
+vals.at0 = step === 0;
+vals.at1 = step === 1;
+vals.at2 = step === 2;
+vals.at3 = step === 3;
+return vals;
+}
+}
+</script>
+</body></html>

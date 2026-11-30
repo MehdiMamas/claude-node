@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nodes on desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="h1-node.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+.desk{display:grid;grid-template-columns:220px 280px 1fr;height:100%;min-height:860px;background:var(--surface-0);color:var(--ink);font-family:var(--ui)}
+.side{border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.side a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:14px}
+.side a.on{background:var(--surface-2);color:var(--ink);font-weight:600}
+.col{border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.main{padding:20px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.row{display:flex;gap:16px;min-width:0}
+.row > *{flex:1;min-width:0}
+.nodeitem{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-1)}
+.nodeitem.on{border-color:var(--accent);}
+</style>
+</helmet>
+<div data-page="v1" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v3" style="display:contents"><a href="C-Node.dc.html" style="position:absolute;left:0;right:0;top:0;z-index:999;display:block;padding:6px 12px;background:#33280f;color:#f2b23a;border-bottom:1px solid #f2b23a;font:600 12px/16px IBM Plex Sans,system-ui,sans-serif;text-decoration:none">Superseded by v3 Sessions console on 2026-11-23. Archive copy, kept unchanged. Open v3</a><div style="position:absolute;right:8px;bottom:6px;z-index:50;pointer-events:none;font:600 10px/1 ui-monospace,Menlo,monospace;color:#ffd27a;background:#2b2210;border:1px solid #6b5520;border-radius:4px;padding:3px 6px">v1 first design · history · 2026-11-23</div>
+<div class="m-root desk">
+  <nav class="side" aria-label="Sections">
+    <div class="t-label" style="padding:0 12px 12px">Mehdi Apps</div>
+    <a href="#page-v1" title="Not designed in this version">Decisions</a>
+    <a href="#page-v1" title="Not designed in this version">Projects</a>
+    <a href="#page-v1" title="Not designed in this version" class="on" aria-current="page">Nodes</a>
+  </nav>
+
+  <aside class="col" aria-label="Nodes">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section" style="margin:0">Nodes</h2><a href="H1-AddNode.dc.html" class="btn ghost">Add</a></div>
+    <div class="nodeitem on"><div style="display:flex;justify-content:space-between"><strong>oracle-a1</strong><span class="pill ok"><span class="dot"></span>Up</span></div><div class="t-caption">Cloud · 3 sessions · browser on</div></div>
+    <div class="nodeitem"><div style="display:flex;justify-content:space-between"><strong>pi5</strong><span class="pill warn"><span class="dot"></span>Memory 82%</span></div><div class="t-caption">Home · CI job running</div></div>
+    <div class="nodeitem"><div style="display:flex;justify-content:space-between"><strong>old-pc</strong><span class="pill bad"><span class="dot"></span>Offline</span></div><div class="t-caption">Home · last seen 2 h ago</div></div>
+  </aside>
+
+  <main class="main">
+    <div style="display:flex;align-items:center;gap:12px"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em">oracle-a1</h1><span class="pill ok"><span class="dot"></span>Up 6 days</span><span class="t-caption">Ubuntu 24.04 · arm64 · 2 OCPU / 12 GB</span></div>
+    <div class="row">
+      <section class="card"><span class="t-label">Memory</span><div class="meter"><span style="width:58%"></span></div><span class="t-caption">7.0 of 12 GB</span></section>
+      <section class="card"><span class="t-label">Disk</span><div class="meter"><span style="width:31%"></span></div><span class="t-caption">62 of 200 GB</span></section>
+      <section class="card"><span class="t-label">Oracle idle check</span><span class="t-callout">Safe: memory above 20% all week</span></section>
+    </div>
+    <div class="row" style="flex:1">
+      <section class="card" style="flex:1.4">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="t-label">Browser</span><span class="pill info"><span class="dot"></span>Claude is using it</span></div>
+        <div class="screen" role="img" aria-label="Live view of the node's browser" style="height:300px">
+          <div style="height:28px;background:#e4e7ea;display:flex;align-items:center;padding:0 10px;font:500 11px/14px var(--mono);color:#3b4550">careers.example.com/apply/4812</div>
+          <div style="padding:16px;color:#1d252c;display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:600">Software Engineer, Platform</div><div style="height:30px;border:1px solid #b9c1c8;border-radius:6px;background:#fff"></div><div style="height:30px;border:2px solid #2a6cc4;border-radius:6px;background:#fff"></div><div style="height:70px;border:1px solid #b9c1c8;border-radius:6px;background:#fff"></div></div>
+        </div>
+        <div style="display:flex;gap:8px"><a href="H1-TakeOver.dc.html" class="btn primary">Take over</a><button type="button" class="btn ghost">Open full screen</button></div>
+      </section>
+      <section class="card">
+        <span class="t-label">Services</span>
+        <div class="svc"><span>Remote Control</span><span class="pill ok"><span class="dot"></span>Running</span></div>
+        <div class="svc"><span>Browser</span><span class="pill ok"><span class="dot"></span>Running</span></div>
+        <div class="svc"><span>CI runner</span><span class="pill ok"><span class="dot"></span>Idle</span></div>
+        <div class="svc"><span>Settings sync</span><span class="pill ok"><span class="dot"></span>2 min ago</span></div>
+        <span class="t-label" style="margin-top:8px">Latest log</span>
+        <div class="log"><b>14:05</b> rc <span class="o">session started</span>
+<b>13:58</b> runner <span class="o">ci/test passed</span>
+<b>13:41</b> rc <span class="w">network lost, retry</span></div>
+        <div style="display:flex;gap:8px"><a href="H1-Logs.dc.html" class="btn ghost">All logs</a><a href="H1-Terminal.dc.html" class="btn ghost">Terminal</a><a href="H1-Apps.dc.html" class="btn ghost">Apps</a></div>
+      </section>
+    </div>
+    <div class="t-caption">Sessions live in the Claude app (Remote Control). This page shows only the machine.</div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

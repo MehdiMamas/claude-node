@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Plan</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+.v4{box-sizing:border-box;color:var(--ink);font:400 13px/19px var(--ui);background:var(--surface-0)}
+.v4 h1{margin:0;font:600 26px/32px var(--ui);letter-spacing:-.01em}
+.v4 h2{margin:0 0 8px;font:600 16px/22px var(--ui)}
+.v4 p{margin:0;color:var(--ink-2)}
+.v4 a{color:var(--info)}
+.v4 code{font:500 12px/16px var(--mono);color:var(--ink)}
+.meta{font:500 11px/16px var(--mono);color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pad{padding:28px 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);color:var(--ink)!important;text-decoration:none;min-height:96px}
+.card b{font:600 14px/19px var(--ui)}.card span{font-size:12px;line-height:17px;color:var(--ink-2)}
+.card.hist{border-style:dashed}
+.tbx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);overflow:hidden}
+.tbx table{border-collapse:collapse;width:100%;font-size:12px;line-height:17px}
+.tbx th{text-align:left;font:600 11px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbx td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbx tr:last-child td{border-bottom:0}
+.tg{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:999px;font:600 11px/1 var(--ui);white-space:nowrap}
+.tg.y{background:var(--success-soft);color:var(--success)}
+.tg.n{background:var(--danger-soft);color:var(--danger)}
+.tg.u{background:var(--warning-soft);color:var(--warning)}
+.tg.z{background:var(--surface-2);color:var(--ink-2)}
+.tg.i{background:var(--info-soft);color:var(--info)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;overflow:hidden}
+.bx .who{display:block;font:600 11px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.bx b{display:block;font:600 12px/15px var(--ui)}
+.bx .sub{display:block;font:400 11px/14px var(--ui);color:var(--ink-2);margin-top:2px}
+.bx.k-new{border:2px solid var(--ink-2);background:var(--surface-2)}
+.bx.k-rs{border:2px dashed var(--ink-2);background:var(--surface-2)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx .nn{position:absolute;right:6px;top:5px;font:600 11px/14px var(--mono);color:var(--ink-3)}
+.lane{position:absolute;left:24px;width:1192px;height:108px;background:var(--surface-1);border:1px solid var(--line);border-radius:8px}
+.lane>span{position:absolute;left:12px;top:10px;width:120px;font:600 11px/15px var(--ui);color:var(--ink-2)}
+.dcard{position:absolute;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:12px;line-height:17px;color:var(--ink-2)}
+.dcard b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.sc{box-sizing:border-box;padding:28px 32px;background:var(--surface-0);color:var(--ink);font:400 13px/19px var(--ui);overflow:hidden}
+.sc ol{margin:14px 0 0;padding-left:22px}
+.sc li{margin:0 0 9px}
+.sc li a{font-weight:600;color:var(--info)}
+.sc li span{display:block;color:var(--ink-2);font-size:12px;line-height:17px}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.colx{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px 14px}
+.colx h2{display:flex;align-items:center;gap:8px}
+.colx ul{margin:0;padding-left:18px;color:var(--ink-2)}.colx li{margin:0 0 6px}
+.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:10px;background:var(--surface-1);padding:12px;position:relative}
+.ph .no{font:700 11px/1 var(--mono);color:var(--ink-2)}
+.ph .ck{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:17px;color:var(--ink-2)}
+.tok{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid var(--line-strong);vertical-align:middle}
+.m{font:500 11px/15px var(--mono)}
+.ph b{display:block;margin:6px 0 4px;font:600 13px/17px var(--ui)}
+.ph p{font-size:12px;line-height:17px}
+.b-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;background:var(--surface-1);margin-bottom:8px}
+.b-row.w{border-left-color:var(--warning);background:var(--warning-soft)}
+.b-row.r{border-left-color:var(--info)}
+.b-row.x{opacity:.55}
+.b-row .t1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.b-row .t1 b{font:600 14px/18px var(--ui)}
+.b-row .t2{color:var(--ink-2);font-size:12px;line-height:17px}
+.b-row .hbtn{justify-content:center;height:36px;text-decoration:none}
+.bn{display:flex;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px;font-size:12px;line-height:17px}
+.bn.w{background:var(--warning-soft);border-color:var(--line-strong)}.bn.b{background:var(--danger-soft);border-color:var(--line-strong)}.bn.i{background:var(--info-soft);border-color:var(--line-strong)}.bn.g{background:var(--surface-2)}
+.sbtn{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)!important;text-decoration:none;font:500 14px/1 var(--ui);margin-top:8px}
+.sbtn.p{background:var(--accent);color:var(--on-accent)!important;border-color:var(--accent);font-weight:600}
+.sbtn.d{color:var(--danger)!important}
+</style>
+</helmet>
+<div class="v4 pad" data-page="v7" data-created="2026-11-29" data-updated="2026-11-29" data-status="current" data-section="plan" style="position:relative;width:1300px;height:1120px;overflow:hidden"><div class="meta" style="margin-bottom:8px"><span>6 · Plan</span><span>Status: current</span><span>Updated 2026-11-29</span></div><h1 style="margin-bottom:6px;margin-bottom:6px">Plan</h1><p style="margin:6px 0 10px;">Same as <a href="https://github.com/MehdiMamas/claude-node/issues/29">issue 29</a>. No code before the owner's yes. Out of scope: our own app store, theming Plasma like the board, and computer use.</p><div class="phs"><div class="ph"><span class="no">STEP 1</span><b>autoinstall/user-data-laptop (new)</b><p>Adds the kubuntu-desktop and sddm packages to the existing server autoinstall. interactive-sections: [identity], so the installer sets the password for user claude; the name stays claude because the board, Remote Control and autologin run as that account (today install.sh:49 runs passwd -l claude and autoinstall/user-data sets lock_passwd: true; the laptop profile skips that lock). SDDM autologin is followed by an immediate loginctl lock-session, so powering on never lands in an open session. It wipes the whole disk (layout: lvm): back up the laptop first. LUKS depends on decision 6.</p><div class="ck"><b style="display:inline;font-size:12px">Check:</b> A CI job boots it in QEMU (copy of autoinstall.yml, ISO 26.04) and asserts plasmashell runs</div></div><div class="ph"><span class="no">STEP 2</span><b>node/desktop-plasma.sh (new, laptop profile, replaces desktop.sh there)</b><p>Installs the Flatpak Discover backend and adds Flathub; installs Chrome and keeps the #28 blocklist policy; writes ~/.config/kwinrulesrc; adds claude-board-window.service (google-chrome --app=http://127.0.0.1:8790 --user-data-dir=~/.config/claude-board-chrome, Restart=always, RestartSec=3; claude-board.service uses on-failure; always here because Chrome exits cleanly when the window is closed); sets the PowerDevil lid action to lock on AC; enables krdpserver.</p><div class="ck"><b style="display:inline;font-size:12px">Check:</b> shellcheck in CI, plus the 26.04 VM on DESKTOP-MEHDI (Hyper-V) shows the board under a Firefox window</div></div><div class="ph"><span class="no">STEP 3</span><b>node/docker.sh (new)</b><p>Docker CE from Docker's apt repo, after removing docker.io, podman-docker, containerd and runc.</p><div class="ck"><b style="display:inline;font-size:12px">Check:</b> docker run --rm hello-world, and ss -ltn shows no public listener</div></div><div class="ph"><span class="no">STEP 4</span><b>node/install.sh</b><p>Gets --profile laptop, which runs steps 2 and 3 and skips passwd -l. A drop-in for claude-remote-control.service removes DISPLAY=:1 and After/Wants=chrome.service, which only apply to the Xvnc setup. Leaving the flag out keeps today's server profile.</p><div class="ck"><b style="display:inline;font-size:12px">Check:</b> install.yml runs both profiles</div></div><div class="ph"><span class="no">STEP 5</span><b>AGENTS.md</b><p>Wording becomes "Base OS stays stock Ubuntu LTS (Server; the laptop adds stock kubuntu-desktop)". Needs decision 4.</p><div class="ck"><b style="display:inline;font-size:12px">Check:</b> The text matches the profile</div></div><div class="ph"><span class="no">STEP 6</span><b>docs/laptop.md</b><p>How to boot the USB and what you will see.</p><div class="ck"><b style="display:inline;font-size:12px">Check:</b> A reader boots from it alone</div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

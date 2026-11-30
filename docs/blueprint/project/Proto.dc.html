@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Prototype desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface-0)}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.lk{background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.lk.w{color:var(--warning)}.lk.d{color:var(--danger)}
+.lk:hover{text-decoration:underline}
+.tb{display:flex;align-items:center;gap:6px;width:100%;height:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding-right:8px;white-space:nowrap;overflow:hidden}
+.chip{background:transparent;cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--ink)}
+.vtabs button{height:30px;display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--ink-2);background:none;border:0;font:inherit;text-align:left}
+.vtabs button.on{background:var(--surface-2);color:var(--ink);font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
+.greyed{opacity:.4;filter:grayscale(1);pointer-events:none}
+.inp.in{font:inherit;width:100%}
+textarea.inp{height:70px;padding:8px 10px;resize:none;display:block}
+select.inp{appearance:auto}
+.err{color:var(--danger)}
+.termin{display:flex;gap:8px;align-items:center}
+.termin input{flex:1;background:transparent;border:0;outline:0;color:#d7e4e1;font:inherit;padding:0}
+.ln{white-space:pre}
+.field input{border:0;outline:0;background:transparent;font:inherit;color:#1d252c;width:60px}
+.spin{display:inline-block;width:10px;height:10px;border-radius:9px;border:2px solid var(--warning);border-top-color:transparent;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</helmet>
+<div class="c-root desk" style="position:relative" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-superseded-by="v4"><div class="dstamp">Prototype · 2026-11-23</div>
+<header class="hdr">
+  <div class="brand" style="width:auto"><i>cn</i>claude-node<span class="tag-later" style="margin-left:6px">Prototype · 2026-11-23</span></div>
+  <div class="search" style="flex:0 0 340px;white-space:nowrap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span>Search sessions, workers</span><span class="sp"></span><span class="kbd" style="white-space:nowrap">Ctrl K</span></div>
+  <span class="sp"></span>
+  <sc-if value="{{ hasWaiting }}"><button class="hbtn" style="color:var(--warning)" onClick="{{ goFirstWaiting }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></span>{{ waitLabel }}</button></sc-if>
+  <sc-if value="{{ noWaiting }}"><span class="hbtn ghost" style="color:var(--success)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Nothing waiting</span></sc-if>
+  <button class="hbtn primary" onClick="{{ openNew }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>New session</button>
+  <span class="hbtn ghost"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mehdi</span>
+</header>
+<aside class="tree" aria-label="Sessions on this node">
+  <div class="tree-h" style="gap:4px"><button class="chip {{ chipSess }}" onClick="{{ goSessions }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg></span>Sessions</button><button class="chip {{ chipCluster }}" onClick="{{ goCluster }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>All nodes</button><span class="tag-later" style="font-size:10px">later</span></div>
+  <ul><sc-for list="{{ treeRows }}" as="r" hint-placeholder-count="6"><li class="{{ r.cls }}"><sc-if value="{{ r.isGrp }}"><span class="tw" style="margin-left:{{ r.pad }}px">▾</span><span>Sessions</span><span class="cnt">{{ r.cnt }}</span></sc-if><sc-if value="{{ r.isBtn }}"><button class="tb" style="padding-left:{{ r.pad }}px" onClick="{{ r.go }}"><span class="tw">{{ r.tw }}</span><span class="ic"><sc-if value="{{ r.iNode }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></sc-if><sc-if value="{{ r.iSess }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg></sc-if><sc-if value="{{ r.iWorker }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></sc-if><sc-if value="{{ r.iShell }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></sc-if><sc-if value="{{ r.iBrowser }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></sc-if><sc-if value="{{ r.iRes }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></sc-if><span class="st {{ r.dot }}"></span></span><span>{{ r.label }}</span><sc-if value="{{ r.hasCnt }}"><span class="cnt">{{ r.cnt }}</span></sc-if></button></sc-if></li></sc-for></ul>
+  <div style="margin-top:auto;padding:10px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;gap:10px;flex-wrap:wrap"><span><span class="pill info">Running</span> {{ nRun }}</span><span><span class="pill warn">Waiting</span> {{ nWait }}</span><span><span class="pill">Idle</span> {{ nIdle }}</span><span><span class="pill bad">Stopped</span> {{ nStop }}</span></div>
+</aside>
+<main class="main"><div class="bar">
+  <h1><span class="crumb">{{ barCrumb }}</span> {{ barName }} <sc-if value="{{ hasBarPill }}"><span class="pill {{ barPillCls }}">{{ barPill }}</span></sc-if></h1>
+  <span class="sp"></span>
+  <sc-if value="{{ scrSessions }}"><button class="hbtn" onClick="{{ openNew }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>New session</button></sc-if>
+  <sc-if value="{{ scrSession }}"><button class="hbtn" onClick="{{ openSessionShell }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Open shell</button></sc-if>
+  <sc-if value="{{ showInterrupt }}"><button class="hbtn" onClick="{{ interrupt }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span>Interrupt</button></sc-if>
+  <sc-if value="{{ showStopBtn }}"><button class="hbtn" onClick="{{ stopCur }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>Stop</button></sc-if>
+  <sc-if value="{{ scrSession }}"><button class="hbtn danger" onClick="{{ deleteCur }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>Delete</button></sc-if>
+  <sc-if value="{{ scrWorkerOrShell }}"><button class="hbtn" onClick="{{ backToSession }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>Back to session</button></sc-if>
+</div><div class="body"><nav class="vtabs" aria-label="Sections"><sc-for list="{{ vtabs }}" as="v" hint-placeholder-count="4"><button class="{{ v.cls }}" onClick="{{ v.go }}"><sc-if value="{{ v.iSess }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg></span></sc-if><sc-if value="{{ v.iBrowser }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span></sc-if><sc-if value="{{ v.iRes }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span></sc-if><sc-if value="{{ v.iShell }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span></sc-if>{{ v.label }}</button></sc-for></nav>
+<section class="panel">
+  <sc-if value="{{ eOffline }}"><div class="banner bad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div style="flex:1"><b>oracle-a1 is offline since 14:02.</b> Sessions keep running when it is back. Last seen data is shown greyed. {{ retryNote }}</div><button class="hbtn" onClick="{{ retry }}">Retry</button></div></sc-if>
+  <sc-if value="{{ eSignin }}"><div class="banner warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1"><sc-if value="{{ signinIdle }}"><b>Claude sign-in expired on oracle-a1.</b> Sessions cannot continue until Mehdi signs in again.</sc-if><sc-if value="{{ signinBusy }}"><span class="spin"></span> <b>Signing in…</b> checking this device on Tailscale, then opening the Claude sign-in.</sc-if></div><sc-if value="{{ signinIdle }}"><button class="hbtn primary" onClick="{{ signIn }}">Sign in again</button></sc-if></div></sc-if>
+  <sc-if value="{{ eMem }}"><div class="banner warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div style="flex:1"><b>Memory is almost full.</b> Stop the oldest idle session (vault · weekly export, idle 1 h)?</div><button class="hbtn primary" onClick="{{ stopOldest }}">Stop it</button><button class="hbtn" onClick="{{ notNow }}">Not now</button></div></sc-if>
+  <div class="{{ wrapCls }}" style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0">
+
+  <sc-if value="{{ scrSessions }}">
+    <sc-if value="{{ hasRows }}"><div class="box"><table class="t"><thead><tr><th>Session</th><th>Folder</th><th>Status</th><th>Workers</th><th>Shells</th><th>Last message</th><th></th></tr></thead><tbody>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><tr><td><button class="lk" onClick="{{ r.open }}">{{ r.title }}</button></td><td class="m">{{ r.folder }}</td><td><span class="pill {{ r.pc }}">{{ r.pt }}</span></td><td class="m">{{ r.nw }}</td><td class="m">{{ r.ns }}</td><td>{{ r.last }}</td><td><button class="lk {{ r.openCls }}" onClick="{{ r.open }}">{{ r.openLabel }}</button><sc-if value="{{ r.canStop }}"> · <button class="lk" onClick="{{ r.stop }}">Stop</button></sc-if> · <button class="lk d" onClick="{{ r.del }}">Delete</button></td></tr></sc-for>
+    </tbody></table></div></sc-if>
+    <sc-if value="{{ noRows }}"><div class="box" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg></span><div style="font-size:22px;font-weight:600">No sessions on this node</div><div style="color:var(--ink-2);max-width:460px">Start one here or from the Claude app. Sessions started on this node from any device show up in this tree.</div><button class="hbtn primary" onClick="{{ openNew }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Start the first session</button></div></sc-if>
+    <sc-if value="{{ hasRows }}"><div class="g2">
+      <div class="box"><div class="box-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Resources<span class="r"><button class="lk" onClick="{{ goResources }}">Limits ›</button></span></div><div class="box-b">
+        <div class="mrow"><span>CPU</span><div class="meter"><span style="width:23%"></span></div><span class="v">23% of 4 cores</span></div>
+        <div class="mrow"><span>Memory</span><div class="meter {{ memCls }}"><span style="width:{{ memPct }}%"></span></div><span class="v">{{ memTxt }} / 12 GB</span></div>
+        <div class="mrow"><span>Disk</span><div class="meter"><span style="width:31%"></span></div><span class="v">62 / 200 GB</span></div>
+      </div></div>
+      <div class="box"><div class="box-h">This node</div><div class="box-b"><dl class="kv"><dt>Runs as</dt><dd>Oracle Always Free VM · Ubuntu 24.04 · arm64</dd><dt>Claude Code</dt><dd>2.1.331 · {{ signedTxt }} · Remote Control on</dd><dt>Browser</dt><dd><span class="pill info">In use</span> by job-search</dd><dt>Reach</dt><dd>Tailscale only · oracle-a1.tailnet</dd></dl></div></div>
+    </div></sc-if>
+  </sc-if>
+
+  <sc-if value="{{ scrSession }}"><div style="flex:1;display:flex;gap:12px;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="chat" style="justify-content:flex-end">
+        <sc-for list="{{ chat }}" as="m" hint-placeholder-count="4">
+          <sc-if value="{{ m.isMe }}"><div class="msg me"><span class="who">{{ m.who }}</span><div class="txt">{{ m.t }}</div></div></sc-if>
+          <sc-if value="{{ m.isClaude }}"><div class="msg"><span class="who">{{ m.who }}</span><div class="txt">{{ m.t }}</div></div></sc-if>
+          <sc-if value="{{ m.isTool }}"><div class="tool"><sc-if value="{{ m.iWorker }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></span></sc-if><sc-if value="{{ m.iShell }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span></sc-if><sc-if value="{{ m.iEdit }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></sc-if><sc-if value="{{ m.iBrowser }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span></sc-if><sc-if value="{{ m.iUser }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></sc-if><span>{{ m.tl }}</span><sc-if value="{{ m.hasPill }}"><span class="r pill {{ m.pc }}">{{ m.pill }}</span></sc-if></div></sc-if>
+        </sc-for>
+        <sc-if value="{{ curWorking }}"><div class="msg"><span class="who">Claude · now</span><div class="txt" style="color:var(--ink-3)">Claude is working…</div></div></sc-if>
+        <sc-if value="{{ curWaiting }}"><div class="ask" role="group" aria-label="Claude asks Mehdi">
+          <div style="display:flex;align-items:center;gap:8px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><b>Allow "Submit application"?</b><span class="sp"></span><span class="pill warn">Waiting 4 min</span></div>
+          <div style="color:var(--ink-2)">Claude asks to submit the form on careers.example.com/apply/4812 (step 3 of 3). This sends it and can't be undone.</div>
+          <div style="display:flex;gap:8px"><button class="hbtn primary" onClick="{{ allowOnce }}">Allow once</button><button class="hbtn" onClick="{{ allowSession }}">Allow for this session</button><button class="hbtn danger" onClick="{{ deny }}">Deny</button><span class="sp"></span><button class="hbtn" onClick="{{ goBrowser }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>See the form first</button></div>
+          <div style="display:flex;gap:8px"><input class="inp in" style="flex:1" placeholder="Reply in words, e.g. change years to 4 first" aria-label="Reply in words" value="{{ reply }}" onInput="{{ onReply }}" onKeyDown="{{ onReplyKey }}"><button class="hbtn" disabled="{{ replyDis }}" onClick="{{ sendReply }}">Send reply</button></div>
+        </div></sc-if>
+      </div>
+      <sc-if value="{{ showPrompt }}"><div class="prompt" role="group" aria-label="Prompt">
+        <input class="inp in" style="border:0;height:36px;background:transparent;padding:0" placeholder="{{ promptPh }}" aria-label="Message this session" value="{{ prompt }}" onInput="{{ onPrompt }}" onKeyDown="{{ onPromptKey }}">
+        <div class="row"><span class="chip">@ file</span><span class="chip">/ command</span><span class="chip">Model: Opus</span><span class="chip">Mode: ask before edits</span><span class="sp"></span><sc-if value="{{ showInterrupt }}"><button class="hbtn" onClick="{{ interrupt }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span>Interrupt</button></sc-if><button class="hbtn primary" disabled="{{ sendDis }}" onClick="{{ send }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></span>Send</button></div>
+      </div></sc-if>
+    </div>
+    <div class="side">
+      <div class="box"><div class="box-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></span>Workers<span class="r">{{ nWorkers }}</span></div><table class="t"><tbody>
+        <sc-for list="{{ workers }}" as="w" hint-placeholder-count="2"><tr><td><button class="lk" onClick="{{ w.open }}">{{ w.name }}</button></td><td><span class="pill {{ w.pc }}">{{ w.pt }}</span></td></tr></sc-for>
+        <sc-if value="{{ noWorkers }}"><tr><td style="color:var(--ink-3)">No workers</td><td></td></tr></sc-if>
+      </tbody></table></div>
+      <div class="box"><div class="box-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Shells<span class="r">{{ nShells }}</span></div><table class="t"><tbody>
+        <sc-for list="{{ shells }}" as="h" hint-placeholder-count="1"><tr><td><button class="lk" onClick="{{ h.open }}">{{ h.name }}</button></td><td><span class="pill {{ h.pc }}">{{ h.pt }}</span></td></tr></sc-for>
+        <sc-if value="{{ noShells }}"><tr><td style="color:var(--ink-3)">No shells</td><td></td></tr></sc-if>
+      </tbody></table></div>
+      <div class="box"><div class="box-h">Details</div><div class="box-b"><dl class="kv"><dt>Folder</dt><dd class="m">{{ curFolder }}</dd><dt>Status</dt><dd>{{ curStatusTxt }}</dd><dt>Messages</dt><dd>{{ curMsgCount }}</dd></dl></div></div>
+    </div>
+  </div></sc-if>
+
+  <sc-if value="{{ scrWorker }}">
+    <div class="banner info"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div>A worker is a subagent Claude started. Mehdi can watch it and stop it; to steer it, message the parent session.</div></div>
+    <sc-if value="{{ stopWorkerAsk }}"><div class="banner bad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div style="flex:1"><b>Stop worker "{{ wName }}"?</b> It ends now; what it found so far stays in the session.</div><button class="hbtn" onClick="{{ cancelStopWorker }}">Cancel</button><button class="hbtn danger" onClick="{{ confirmStopWorker }}">Stop worker</button></div></sc-if>
+    <div class="ptool"><h2>{{ wName }}</h2><span class="pill {{ wCls }}">{{ wLabel }}</span><sc-if value="{{ canStopWorker }}"><button class="hbtn danger" onClick="{{ askStopWorker }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>Stop worker</button></sc-if></div>
+    <div class="chat" style="justify-content:flex-start">
+      <div class="msg"><span class="who">Task from Claude · 14:11</span><div class="txt">{{ wTask }}</div></div>
+      <sc-for list="{{ wLines }}" as="l" hint-placeholder-count="3"><div class="tool"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>{{ l.tl }}</span><span class="r">{{ l.r }}</span></div></sc-for>
+      <div class="msg"><span class="who">Worker · now</span><div class="txt" style="color:var(--ink-3)">{{ wNow }}</div></div>
+    </div>
+    <div style="color:var(--ink-3)">Read only. Workers have no prompt box of their own.</div>
+  </sc-if>
+
+  <sc-if value="{{ scrShell }}">
+    <div class="ptool"><h2><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span> Shell · {{ shName }}</h2><span class="hbtn ghost">Copy SSH command</span></div>
+    <div class="term" style="display:flex;flex-direction:column;justify-content:flex-end"><sc-for list="{{ shLines }}" as="l" hint-placeholder-count="3"><div class="ln"><sc-if value="{{ l.cmd }}"><span class="p">{{ shPrompt }}</span> {{ l.t }}</sc-if><sc-if value="{{ l.o }}"><span class="d">{{ l.t }}</span></sc-if></div></sc-for><div class="termin"><span class="p">{{ shPrompt }}</span><input aria-label="Shell command" placeholder="type a command, Enter runs it" value="{{ cmd }}" onInput="{{ onCmd }}" onKeyDown="{{ onCmdKey }}"></div></div>
+    <div style="color:var(--ink-3)">Full Ubuntu shell with sudo. Shells run in tmux, so they survive closing the tab. Prototype: try ls, pwd, whoami or npm test.</div>
+  </sc-if>
+
+  <sc-if value="{{ scrBrowser }}">
+    <div class="ptool"><h2>Browser</h2><span class="pill {{ ctrlCls }}" style="height:24px;font-size:12px">Control: {{ ctrlWho }}</span><sc-if value="{{ claudeHas }}"><button class="hbtn primary" onClick="{{ takeOver }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5M10 11V4.5a1.5 1.5 0 0 1 3 0V11M13 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7s-5-3-6-5l-1-3a1.5 1.5 0 0 1 3-.5l1 2"/></svg></span>Take over</button></sc-if><sc-if value="{{ mehdiHas }}"><button class="hbtn primary" onClick="{{ handBack }}">Hand back to Claude</button></sc-if></div>
+    <sc-if value="{{ claudeHas }}"><div class="banner {{ bannerCls }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>{{ bannerHead }}</b> {{ bannerTxt }}</div></div></sc-if>
+    <sc-if value="{{ mehdiHas }}"><div class="banner warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5M10 11V4.5a1.5 1.5 0 0 1 3 0V11M13 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7s-5-3-6-5l-1-3a1.5 1.5 0 0 1 3-.5l1 2"/></svg></span><div><b>Mehdi has control.</b> Claude waits and does not click. Fix the form, then hand back; Claude still asks before Submit.</div></div></sc-if>
+    <div style="flex:1;display:flex;gap:12px;min-height:0">
+      <div class="chrome" role="group" aria-label="Live view of the node's Chromium">
+        <div class="chrome-tabs"><span class="ctab on"><span class="fav"></span>Apply · Example Careers</span><span class="ctab"><span class="fav"></span>GitHub</span><span class="ctab"><span class="fav"></span>Upwork</span></div>
+        <div class="chrome-bar"><span style="color:#5b6670">←  →  ⟳</span><span class="omni"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>careers.example.com/apply/4812</span></div>
+        <div class="page"><div style="font-size:19px;font-weight:600">Software Engineer, Platform</div>
+          <div style="font-size:12px;color:#5b6670">Step 3 of 3 · Review and submit</div>
+          <div class="field">Mehdi Mamas</div>
+          <sc-if value="{{ claudeHas }}"><div class="field">Years of experience: {{ years }}</div></sc-if>
+          <sc-if value="{{ mehdiHas }}"><label class="field f" style="display:flex;align-items:center;gap:6px;padding:0 9px">Years of experience: <input aria-label="Years of experience" value="{{ years }}" onInput="{{ onYears }}"></label></sc-if>
+          <div class="field">Résumé: mehdi-resume.pdf</div>
+          <div style="display:flex;justify-content:flex-end"><span style="background:#2a6cc4;color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:6px">Submit application</span></div>
+          <div class="drive" style="background:rgba(58,50,33,.95)"><span style="width:8px;height:8px;border-radius:9px;background:#f4b740"></span>{{ driveTxt }}</div></div>
+      </div>
+      <div class="side">
+        <div class="box"><div class="box-h">Used by</div><div class="box-b"><button class="lk" onClick="{{ goJobs }}">job-search · apply batch ›</button><div style="color:var(--ink-3)">One Chromium per node, shared by its sessions. Sign-ins stay in the profile.</div></div></div>
+        <div class="box"><div class="box-h">Who has control</div><div class="box-b"><div><span class="pill {{ ctrlCls }}">{{ ctrlWho }}</span></div><div style="color:var(--ink-3)">Only one at a time. Claude pauses while Mehdi drives.</div></div></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ scrResources }}">
+    <div class="ptool"><h2>Resources</h2><span class="pill">Runs as: Oracle VM</span><span style="color:var(--ink-3)">Limits are set where the node runs; the table on the right says how.</span></div>
+    <div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
+      <div class="box"><div class="box-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Limits for this node</div><div class="box-b">
+        <div class="mrow"><span>CPU</span><div class="meter"><span style="width:23%"></span></div><span class="v">23% of 4 cores</span></div>
+        <div class="mrow"><span>Memory</span><div class="meter {{ memCls }}"><span style="width:{{ memPct }}%"></span></div><span class="v">{{ memTxt }} of 12 GB</span></div>
+        <div class="mrow"><span>Disk</span><div class="meter"><span style="width:31%"></span></div><span class="v">62 of 200 GB</span></div>
+        <div class="mrow"><span>Sessions</span><div class="meter"><span style="width:{{ sessPct }}%"></span></div><span class="v">{{ sessLive }} of max 8</span></div>
+        <div style="color:var(--ink-3)">When memory passes 90%, Claude stops the oldest idle session first (its chat is kept).</div>
+      </div></div>
+      <div class="box"><div class="box-h">Where claude-node limits are set</div><table class="t"><thead><tr><th>On</th><th>How</th><th>Limits set by</th></tr></thead><tbody>
+        <tr><td>Windows PC</td><td>Multipass VM</td><td>launch flags</td></tr>
+        <tr><td>Windows, light</td><td>Ubuntu on WSL</td><td>.wslconfig (shared)</td></tr>
+        <tr><td>Cloud VM</td><td>Ubuntu cloud image</td><td>the VM size</td></tr>
+        <tr><td>Old PC, Pi</td><td>Ubuntu autoinstall</td><td>the whole machine</td></tr>
+      </tbody></table><div class="box-b" style="color:var(--ink-3)">All use the same claude-node setup file (cloud-init) on stock Ubuntu.</div></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ scrCluster }}">
+    <div class="ptool"><h2>All nodes</h2><span class="tag-later">later</span><span style="color:var(--ink-3)">Nodes are found by the Tailscale tag <span class="m">tag:claude-node</span>. No central server.</span></div>
+    <div class="box"><table class="t"><thead><tr><th>Node</th><th>Runs as</th><th>CPU</th><th>Memory</th><th>Sessions</th><th>Waiting</th><th>Status</th><th></th></tr></thead><tbody>
+      <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="3"><tr><td><button class="lk" onClick="{{ n.open }}">{{ n.name }}</button></td><td>{{ n.runs }}</td><td class="m">{{ n.cpu }}</td><td class="m">{{ n.mem }}</td><td class="m">{{ n.sess }}</td><td><span class="pill {{ n.wc }}">{{ n.wait }}</span></td><td><span class="pill {{ n.sc }}">{{ n.status }}</span></td><td><button class="lk" onClick="{{ n.open }}">Open sessions ›</button></td></tr></sc-for>
+    </tbody></table></div>
+    <div class="g2">
+      <div class="box"><div class="box-h">How nodes find each other</div><div class="box-b"><div style="color:var(--ink-2)">Every node is on Mehdi's tailnet with the tag <span class="m">tag:claude-node</span>. This page asks Tailscale for that tag's devices, then each node's own dashboard for its numbers.</div></div></div>
+      <div class="box"><div class="box-h">Sign-in</div><div class="box-b"><div style="color:var(--ink-2)">Tailscale identity: only Mehdi's devices can open any node. Prototype: only oracle-a1 has live data.</div></div></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ scrClusterNode }}">
+    <div class="ptool"><h2>{{ cnName }}</h2><span class="pill {{ cnCls }}">{{ cnStatus }}</span><button class="hbtn" onClick="{{ goCluster }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>All nodes</button></div>
+    <sc-if value="{{ cnWsl }}"><div class="box"><table class="t"><thead><tr><th>Session</th><th>Folder</th><th>Status</th><th>Last message</th></tr></thead><tbody>
+      <tr><td>docs · build site</td><td class="m">~/work/docs</td><td><span class="pill info">Running</span></td><td>Building 42 pages…</td></tr>
+      <tr><td>scratch · notes</td><td class="m">~</td><td><span class="pill">Idle 3 h</span></td><td>Saved 2 notes</td></tr>
+    </tbody></table></div>
+    <div style="color:var(--ink-3)">Prototype: desktop-wsl shows a short sample list, not interactive.</div></sc-if>
+    <sc-if value="{{ cnOffline }}"><div class="banner bad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div><b>pi-5 is offline.</b> Last seen 2 days ago. No data to show; sessions on it keep their history.</div></div></sc-if>
+  </sc-if>
+  </div>
+</section></div></main>
+<footer class="strip" aria-label="Activity">
+  <div class="strip-h"><span class="stab on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Activity</span><span class="m" style="color:var(--ink-2)">Path: {{ pathHint }}</span><span class="sp"></span><span class="pill info">{{ nRun }} running</span><span class="pill warn">{{ nWait }} waiting</span></div>
+  <div style="flex:1;display:flex;min-height:0">
+    <div style="flex:1;overflow:hidden;min-width:0"><table class="t"><thead><tr><th style="width:90px">Time</th><th style="width:120px">Session</th><th style="width:90px">By</th><th>Event</th><th style="width:120px">Status</th></tr></thead><tbody>
+      <sc-for list="{{ logRows }}" as="g" hint-placeholder-count="4"><tr><td class="m">{{ g.time }}</td><td>{{ g.session }}</td><td>{{ g.by }}</td><td>{{ g.event }}</td><td><span class="pill {{ g.pc }}">{{ g.pill }}</span></td></tr></sc-for>
+    </tbody></table></div>
+    <div style="width:430px;flex:none;border-left:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:6px"><b style="color:var(--ink-2)">Try an edge case</b>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><button class="hbtn {{ ed.offline }}" onClick="{{ setOffline }}">Node offline</button><button class="hbtn {{ ed.signin }}" onClick="{{ setSignin }}">Sign-in expired</button><button class="hbtn {{ ed.mem }}" onClick="{{ setMem }}">Memory near full</button><button class="hbtn {{ ed.empty }}" onClick="{{ setEmpty }}">Empty node</button><button class="hbtn danger" onClick="{{ resetAll }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span>Reset prototype</button></div></div>
+  </div>
+</footer>
+
+<sc-if value="{{ mNew }}"><div class="scrim"><div class="modal" role="dialog" aria-label="New session" style="width:620px"><div class="modal-h">New session</div><div class="modal-b">
+  <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center">
+    <label for="nn" style="color:var(--ink-3)">Name</label><input id="nn" class="inp in" placeholder="e.g. benchly" value="{{ nName }}" onInput="{{ onNName }}">
+    <label for="nf" style="color:var(--ink-3)">Folder</label><select id="nf" class="inp in" value="{{ nFolder }}" onChange="{{ onNFolder }}"><option value="~/work/benchly">~/work/benchly</option><option value="~/work/jobs">~/work/jobs</option><option value="~">~</option></select>
+    <label for="nm" style="color:var(--ink-3)">Model</label><select id="nm" class="inp in" value="{{ nModel }}" onChange="{{ onNModel }}"><option value="Opus">Opus</option><option value="Sonnet">Sonnet</option><option value="Haiku">Haiku</option></select>
+  </div>
+  <sc-if value="{{ nErrOn }}"><div class="err" role="alert">{{ nErr }}</div></sc-if>
+  <label for="np" style="color:var(--ink-3)">First prompt</label>
+  <textarea id="np" class="inp in" placeholder="What should Claude do?" value="{{ nPrompt }}" onInput="{{ onNPrompt }}"></textarea></div>
+  <div class="modal-f"><button class="hbtn ghost" onClick="{{ closeModal }}">Cancel</button><button class="hbtn primary" onClick="{{ create }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></span>Create</button></div></div></div></sc-if>
+
+<sc-if value="{{ mStop }}"><div class="scrim"><div class="modal" role="dialog" aria-label="Stop session" style="width:520px"><div class="modal-h"><span>Stop {{ tgtName }}?</span></div><div class="modal-b"><div>The process ends; the chat history is kept. Send a message later to resume.</div><div class="banner info"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div>{{ tgtInfo }}</div></div></div><div class="modal-f"><button class="hbtn ghost" onClick="{{ closeModal }}">Cancel</button><button class="hbtn danger" onClick="{{ confirmStop }}"><span>Stop {{ tgtName }}</span></button></div></div></div></sc-if>
+
+<sc-if value="{{ mDel }}"><div class="scrim"><div class="modal" role="dialog" aria-label="Delete session" style="width:560px"><div class="modal-h"><span>Delete {{ tgtName }}?</span></div><div class="modal-b"><div>This removes the chat, its shells and its worktree. Can't be undone.</div><label for="dc" style="color:var(--ink-2)">To delete, type the session name: <b class="m">{{ tgtName }}</b></label><input id="dc" class="inp in" placeholder="{{ tgtName }}" value="{{ delText }}" onInput="{{ onDelText }}" autocomplete="off"></div><div class="modal-f"><button class="hbtn ghost" onClick="{{ closeModal }}">Cancel</button><button class="hbtn danger" disabled="{{ delDisabled }}" onClick="{{ confirmDelete }}">Delete</button></div></div></div></sc-if>
+
+<sc-if value="{{ mDelLive }}"><div class="scrim"><div class="modal" role="dialog" aria-label="Stop it first" style="width:560px"><div class="modal-h">Stop it first</div><div class="modal-b"><div class="banner warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div><b>Stop it first: a running session cannot be deleted.</b> {{ tgtName }} is {{ tgtStatusTxt }}. Stop ends the process; then Delete asks for the name.</div></div></div><div class="modal-f"><button class="hbtn ghost" onClick="{{ closeModal }}">Cancel</button><button class="hbtn danger" onClick="{{ stopThenDelete }}">Stop, then delete</button></div></div></div></sc-if>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function mkSessions() { return [
+  { id:'benchly', name:'benchly', title:'benchly · fix retry flake', folder:'~/work/benchly', status:'running', idle:'', working:false,
+    workers:[ {id:'w-explore', name:'Explore · find flaky test', status:'running'}, {id:'w-patch', name:'worker · patch retry', status:'done'} ],
+    shells:[ {id:'sh-benchly', name:'npm test -- retry.spec'} ],
+    last:'Running… 3 of 20 passed',
+    chat:[
+      {k:'me', who:'Mehdi · 13:52', t:'retry.spec fails about 1 in 10 runs on CI. Find why and fix it, keep the test.'},
+      {k:'claude', who:'Claude · 13:53', t:'I will reproduce it first, then look at the retry timer. Starting a worker to search for other tests that share the fake clock.'},
+      {k:'tool', ico:'worker', tl:'Worker · Explore · find flaky test', pill:'Running', pc:'info'},
+      {k:'tool', ico:'shell', tl:'Bash · npm test -- retry.spec --repeat 20', pill:'Run 3 of 20', pc:'info'},
+      {k:'claude', who:'Claude · 14:09', t:'The worker found it: retry.ts reads Date.now() while the test uses a fake clock, so the 2nd retry sometimes fires early. Patch applied; repeating the test 20 times to be sure.'},
+      {k:'tool', ico:'edit', tl:'Edit · src/retry.ts  +6 −2', pill:'Applied', pc:'ok'},
+      {k:'claude', who:'Claude · now', t:'Running… 3 of 20 passed'}
+    ] },
+  { id:'job-search', name:'job-search', title:'job-search · apply batch', folder:'~/work/jobs', status:'waiting', idle:'', working:false,
+    workers:[], shells:[], last:'Allow "Submit application"?',
+    chat:[
+      {k:'me', who:'Mehdi · 14:00', t:'Apply to the 5 saved platform roles. Ask me before you submit each one.'},
+      {k:'tool', ico:'browser', tl:'Browser · careers.example.com/apply/4812 · filled 3 of 3 steps', pill:'', pc:''},
+      {k:'claude', who:'Claude · 14:12', t:'Application 1 of 5 is filled in. Résumé, years (3) and the two questions are done.'}
+    ] },
+  { id:'claude-sync', name:'claude-sync', title:'claude-sync · setup', folder:'~', status:'idle', idle:'25 min', working:false,
+    workers:[], shells:[ {id:'sh-sync', name:'bash'} ], last:'claude-sync 3.4.0 is running…',
+    chat:[
+      {k:'me', who:'Mehdi · 13:20', t:'Check that claude-sync is installed and set up on this node.'},
+      {k:'tool', ico:'shell', tl:'Bash · claude-sync status', pill:'Done', pc:'ok'},
+      {k:'claude', who:'Claude · 13:47', t:'claude-sync 3.4.0 is running and the group config is synced. Nothing else to do.'}
+    ] },
+  { id:'vault', name:'vault', title:'vault · weekly export', folder:'~/vault', status:'idle', idle:'1 h', working:false,
+    workers:[], shells:[], last:'Exported 14 notes',
+    chat:[
+      {k:'me', who:'Mehdi · 13:05', t:'Run the weekly vault export.'},
+      {k:'claude', who:'Claude · 13:10', t:'Exported 14 notes to ~/vault/exports. Done.'}
+    ] }
+]; }
+function mkLog() { return [
+  {time:'14:12:40', session:'job-search', by:'Claude', event:'Asks Mehdi: allow "Submit application"?', pill:'Waiting', pc:'warn'},
+  {time:'14:11:58', session:'benchly', by:'Explore', event:'Worker started: find flaky test', pill:'Running', pc:'info'},
+  {time:'14:11:20', session:'benchly', by:'shell', event:'npm test -- retry.spec (run 3 of 20)', pill:'Running', pc:'info'},
+  {time:'14:09:02', session:'benchly', by:'worker', event:'Worker finished: patch retry', pill:'Done', pc:'ok'}
+]; }
+function mkShells() { return {
+  'sh-benchly':[ {cmd:true, t:'npm test -- retry.spec --repeat 20'}, {o:true, t:'  retry.spec  run 1 of 20 ✓  412 ms'}, {o:true, t:'  retry.spec  run 2 of 20 ✓  398 ms'}, {o:true, t:'  retry.spec  run 3 of 20 ✓  405 ms'} ],
+  'sh-sync':[ {cmd:true, t:'claude-sync status'}, {o:true, t:'claude-sync 3.4.0 · group synced 13:47 · no changes'} ],
+  'node':[ {o:true, t:'# node shell on oracle-a1 · Ubuntu 24.04 · Mehdi can type here'} ]
+}; }
+const WORKERS = {
+  'w-explore': { task:'Find every test that uses the fake clock with retry or backoff code. Report file and line.',
+    lines:[ {ico:'edit', tl:'Grep · "useFakeTimers" in test/', r:'14 matches'}, {ico:'edit', tl:'Read · test/retry.spec.ts', r:'212 lines'}, {ico:'edit', tl:'Read · src/retry.ts', r:'88 lines'} ],
+    now:'Checking test/backoff.spec.ts…' },
+  'w-patch': { task:'Patch src/retry.ts so the retry timer uses the injected clock, not Date.now().',
+    lines:[ {ico:'edit', tl:'Read · src/retry.ts', r:'88 lines'}, {ico:'edit', tl:'Edit · src/retry.ts  +6 −2', r:'Applied'}, {ico:'shell', tl:'Bash · npm run typecheck', r:'Passed'} ],
+    now:'Finished. Patch handed back to the session.' }
+};
+function pillOf(s) {
+  if (s.status === 'running') return {t:'Running', c:'info'};
+  if (s.status === 'waiting') return {t:'Waiting on Mehdi', c:'warn'};
+  if (s.status === 'stopped') return {t:'Stopped', c:'bad'};
+  return {t:'Idle ' + s.idle, c:''};
+}
+function dotOf(st) { return st === 'running' ? 'run' : st === 'waiting' ? 'wait' : st === 'stopped' ? 'bad' : 'idle'; }
+function canned(c) {
+  const k = c.trim();
+  if (k === 'ls') return 'README.md  package.json  src  test  node_modules';
+  if (k === 'pwd') return '/home/mehdi/work/benchly';
+  if (k === 'whoami') return 'mehdi';
+  if (k === 'date') return 'Mon Nov 23 14:23:07 CST 2026';
+  if (k.indexOf('npm test') === 0) return 'retry.spec  20 of 20 ✓  all passed (8.2 s)';
+  if (k.indexOf('git status') === 0) return 'On branch fix/retry-flake · 1 file changed (src/retry.ts)';
+  return '(prototype output) ran "' + k + '" · exit 0';
+}
+const SLUG = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'session';
+
+function INIT() { return {
+  screen:'sessions', sel:'', selWorker:'', selShell:'node', tgt:'', modal:'', edge:'', retries:0, signinBusy:false, clk:0,
+  prompt:'', reply:'', cmd:'', delText:'', stopWorkerAsk:false,
+  mem:7.0, ctrl:'claude', years:'3', nodeSel:'',
+  nName:'', nFolder:'~/work/benchly', nModel:'Opus', nPrompt:'', nErr:'',
+  sessions:mkSessions(), log:mkLog(), shellLines:mkShells()
+}; }
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = Object.assign({}, this.state, INIT()); }
+  tm() { return '14:' + String(20 + this.state.clk).padStart(2, '0'); }
+  find(id) { return this.state.sessions.find(x => x.id === id); }
+  patch(id, fn) { return this.state.sessions.map(x => x.id === id ? Object.assign({}, x, fn(x)) : x); }
+  lg(session, by, event, pill, pc) {
+    const clk = this.state.clk + 1;
+    const e = {time:'14:' + String(20 + clk).padStart(2, '0') + ':07', session, by, event, pill, pc};
+    return {clk, log:[e].concat(this.state.log).slice(0, 6)};
+  }
+  act(id, fn, extra, lgArgs) { // update one session, plus optional state patch and one log row
+    const p = Object.assign({sessions:this.patch(id, fn)}, extra || {});
+    if (lgArgs) Object.assign(p, this.lg.apply(this, lgArgs));
+    this.setState(p);
+  }
+  renderVals() {
+    const s = this.state, self = this;
+    const cur = this.find(s.sel);
+    const nameOf = id => { const x = this.find(id); return x ? x.name : ''; };
+    const live = s.sessions.filter(x => x.status !== 'stopped');
+    const waiting = s.sessions.filter(x => x.status === 'waiting');
+    const jobs = this.find('job-search');
+    const isSess = s.screen === 'sessions', isSession = s.screen === 'session' && !!cur;
+    const isWorker = s.screen === 'worker' && !!cur, isShell = s.screen === 'shell';
+    const isCluster = s.screen === 'cluster' || s.screen === 'clusterNode';
+    const offline = s.edge === 'offline';
+    const memPct = Math.round(s.mem / 12 * 100);
+    const open = id => () => this.setState({screen:'session', sel:id, modal:'', prompt:'', reply:'', stopWorkerAsk:false});
+    const goto = screen => () => this.setState({screen, modal:'', stopWorkerAsk:false});
+    const openShell = (sid, sesId) => () => this.setState({screen:'shell', selShell:sid, sel:sesId || s.sel, cmd:'', modal:''});
+    const openWorker = (wid, sesId) => () => this.setState({screen:'worker', selWorker:wid, sel:sesId, stopWorkerAsk:false, modal:''});
+
+    // tree
+    let treeRows = [];
+    if (isCluster) {
+      [['oracle-a1','Oracle VM',offline?'bad':'ok'],['desktop-wsl','WSL','ok'],['pi-5','Pi 5','bad']].forEach(n => treeRows.push({cls:s.nodeSel===n[0]&&s.screen==='clusterNode'?'sel':'', pad:8, isGrp:false, isBtn:true, tw:'', iNode:true, label:n[0], cnt:n[1], hasCnt:true, dot:n[2], go:() => this.setState({screen:'clusterNode', nodeSel:n[0]})}));
+    } else {
+      const base = {isGrp:false, isBtn:true, hasCnt:false, cnt:'', tw:'', iNode:false, iSess:false, iWorker:false, iShell:false, iBrowser:false, iRes:false};
+      treeRows.push(Object.assign({}, base, {cls:isSess?'sel':'', pad:8, tw:'▾', iNode:true, label:'oracle-a1', cnt:'Oracle VM', hasCnt:true, dot:offline?'bad':'ok', go:goto('sessions')}));
+      treeRows.push({cls:'grp', pad:16, isGrp:true, isBtn:false, cnt:String(s.sessions.length)});
+      s.sessions.forEach(x => {
+        treeRows.push(Object.assign({}, base, {cls:isSession && s.sel===x.id ? 'sel' : '', pad:40, tw:(x.workers.length+x.shells.length)?'▾':'', iSess:true, label:x.title, dot:dotOf(x.status), go:open(x.id)}));
+        x.workers.forEach(w => treeRows.push(Object.assign({}, base, {cls:isWorker && s.selWorker===w.id ? 'sel' : '', pad:56, iWorker:true, label:w.name, dot:w.status==='running'?'run':w.status==='done'?'ok':'bad', go:openWorker(w.id, x.id)})));
+        x.shells.forEach(h => treeRows.push(Object.assign({}, base, {cls:isShell && s.selShell===h.id ? 'sel' : '', pad:56, iShell:true, label:'shell · ' + h.name, dot:x.status==='stopped'?'bad':x.status==='idle'?'idle':'run', go:openShell(h.id, x.id)})));
+        if (x.id === 'job-search') treeRows.push(Object.assign({}, base, {cls:'', pad:56, iBrowser:true, label:'uses Browser', dot:'run', go:goto('browser')}));
+      });
+      treeRows.push(Object.assign({}, base, {cls:s.screen==='browser'?'sel':'', pad:24, iBrowser:true, label:'Browser · Chromium', dot:'run', go:goto('browser')}));
+      treeRows.push(Object.assign({}, base, {cls:s.screen==='resources'?'sel':'', pad:24, iRes:true, label:'Resources', cnt:'4 CPU · 12 GB', hasCnt:true, dot:s.mem>=10.8?'wait':'ok', go:goto('resources')}));
+    }
+
+    // vtabs
+    const vt = (key, label, on, go) => ({label, cls:on?'on':'', go, iSess:key==='sess', iBrowser:key==='browser', iRes:key==='res', iShell:key==='shell'});
+    const vtabs = [
+      vt('sess','Sessions', isSess||isSession||isWorker||isCluster, goto('sessions')),
+      vt('browser','Browser', s.screen==='browser', goto('browser')),
+      vt('res','Resources', s.screen==='resources', goto('resources')),
+      vt('shell','Node shell', isShell && s.selShell==='node', openShell('node', s.sel))
+    ];
+
+    // bar
+    let barCrumb = 'Node', barName = 'oracle-a1', bp = {t:offline?'Offline since 14:02':'Online · up 6 days', c:offline?'bad':'ok'};
+    if (isSession) { barCrumb = 'Session'; barName = cur.title; bp = pillOf(cur); }
+    else if (isWorker) { const w = cur.workers.find(x => x.id === s.selWorker) || cur.workers[0]; barCrumb = 'Worker'; barName = w ? w.name : ''; bp = {t:w && w.status==='stopped'?'Stopped':w && w.status==='done'?'Done':'Running', c:w && w.status==='stopped'?'bad':w && w.status==='done'?'ok':'info'}; }
+    else if (isShell) { barCrumb = 'Shell'; barName = s.selShell === 'node' ? 'oracle-a1 node shell' : 'in ' + nameOf(s.sel); bp = {t:'Open', c:'info'}; }
+    else if (s.screen==='browser') { barCrumb = 'Node'; barName = 'oracle-a1 · Browser'; bp = {t:'', c:''}; }
+    else if (s.screen==='resources') { barCrumb = 'Node'; barName = 'oracle-a1 · Resources'; bp = {t:'', c:''}; }
+    else if (isCluster) { barCrumb = 'Cluster'; barName = 'All nodes'; bp = {t:'3 nodes', c:''}; }
+
+    // session screen
+    const chat = !isSession ? [] : cur.chat.slice(-9).map(m => ({
+      isMe:m.k==='me', isClaude:m.k==='claude', isTool:m.k==='tool', who:m.who, t:m.t, tl:m.tl, pill:m.pill, pc:m.pc, hasPill:!!m.pill,
+      iWorker:m.ico==='worker', iShell:m.ico==='shell', iEdit:m.ico==='edit', iBrowser:m.ico==='browser', iUser:m.ico==='user'
+    }));
+    const workers = !isSession && !isWorker ? [] : (cur ? cur.workers : []).map(w => ({name:w.name, pt:w.status==='running'?'Running':w.status==='done'?'Done':'Stopped', pc:w.status==='running'?'info':w.status==='done'?'ok':'bad', open:openWorker(w.id, cur.id)}));
+    const shells = !cur ? [] : cur.shells.map(h => ({name:h.name, pt:cur.status==='stopped'?'Stopped':cur.status==='idle'?'Idle':'Running', pc:cur.status==='stopped'?'bad':cur.status==='idle'?'':'info', open:openShell(h.id, cur.id)}));
+    const stopped = !!cur && cur.status === 'stopped';
+    const sendDis = !s.prompt.trim() || s.edge === 'signin' || offline;
+
+    // worker
+    const wk = isWorker ? (cur.workers.find(x => x.id === s.selWorker) || cur.workers[0]) : null;
+    const wt = wk ? (WORKERS[wk.id] || {task:'Task from Claude.', lines:[], now:'Working…'}) : {task:'', lines:[], now:''};
+
+    // shell
+    const shKey = s.selShell;
+    const shSes = shKey === 'node' ? null : s.sessions.find(x => x.shells.some(h => h.id === shKey));
+    const shInfo = shSes ? shSes.shells.find(h => h.id === shKey) : null;
+    const shPrompt = 'mehdi@oracle-a1:' + (shSes ? shSes.folder : '~') + '$';
+
+    // browser
+    const mehdiHas = s.ctrl === 'mehdi', claudeHas = !mehdiHas;
+    const jStat = jobs ? jobs.status : 'stopped';
+    let bannerHead, bannerTxt, driveTxt, ctrlCls = mehdiHas ? 'warn' : 'info';
+    if (mehdiHas) driveTxt = 'Mehdi has control · Claude paused';
+    else if (jStat === 'waiting') { bannerHead = 'Claude has control, paused.'; bannerTxt = 'Waiting for Mehdi to allow "Submit application". Take over to fix the form first.'; driveTxt = 'Claude paused · waiting for Mehdi to allow "Submit application"'; }
+    else if (jStat === 'running') { bannerHead = 'Claude has control and is driving.'; bannerTxt = 'Submitting application 1 of 5. Take over to stop it and use the form by hand.'; driveTxt = 'Claude is driving · submitting application'; }
+    else { bannerHead = 'Claude has control, idle.'; bannerTxt = 'No session is using the browser right now.'; driveTxt = 'Claude idle'; }
+
+    // cluster
+    const nodes = [
+      {name:'oracle-a1', runs:'Oracle VM · arm64', cpu:'23% of 4', mem:s.mem.toFixed(1)+' / 12 GB', sess:String(s.sessions.length), wait:String(waiting.length), wc:waiting.length?'warn':'', status:offline?'Offline':'Online', sc:offline?'bad':'ok'},
+      {name:'desktop-wsl', runs:'Windows PC · WSL', cpu:'5% of 8', mem:'2.1 / 16 GB', sess:'2', wait:'0', wc:'', status:'Online', sc:'ok'},
+      {name:'pi-5', runs:'Raspberry Pi 5 · bare metal', cpu:'—', mem:'—', sess:'—', wait:'—', wc:'', status:'Offline', sc:'bad'}
+    ].map(n => Object.assign(n, {open:() => this.setState({screen:n.name==='oracle-a1'?'sessions':'clusterNode', nodeSel:n.name})}));
+    const cn = s.nodeSel;
+
+    // modals
+    const tg = this.find(s.tgt);
+    const delDisabled = !tg || s.delText !== tg.name;
+
+    // path hint
+    const parts = ['Sessions'];
+    if (isSession) parts.push(cur.name);
+    if (isWorker) parts.push(cur.name, 'worker');
+    if (isShell) parts.push(shKey === 'node' ? 'node shell' : 'shell');
+    if (s.screen === 'browser') parts.splice(0, 1, 'Browser', mehdiHas ? 'Mehdi has control' : 'Claude has control');
+    if (s.screen === 'resources') parts.splice(0, 1, 'Resources');
+    if (s.screen === 'cluster') parts.splice(0, 1, 'All nodes');
+    if (s.screen === 'clusterNode') parts.splice(0, 1, 'All nodes', cn);
+    if (s.modal) parts.push({new:'New session dialog', stop:'Stop dialog', del:'Delete dialog', delLive:'Stop-first dialog'}[s.modal]);
+    if (s.edge) parts.push('edge: ' + s.edge);
+
+    const logRows = s.log.slice(0, 4);
+    const mk = e => () => this.setState({edge:e, retries:0, signinBusy:false, mem:e==='mem'?11.4:7.0, sessions:e==='empty'?[]:(s.sessions.length?s.sessions:mkSessions()), screen:'sessions', modal:''});
+
+    return {
+      // header + tree
+      hasWaiting:waiting.length > 0, noWaiting:waiting.length === 0, waitLabel:waiting.length + ' waiting on Mehdi',
+      goFirstWaiting:() => { if (waiting[0]) open(waiting[0].id)(); },
+      openNew:() => this.setState({modal:'new', nName:'', nFolder:'~/work/benchly', nModel:'Opus', nPrompt:'', nErr:''}),
+      chipSess:isCluster ? '' : 'on', chipCluster:isCluster ? 'on' : '', goSessions:goto('sessions'), goCluster:goto('cluster'),
+      treeRows, vtabs,
+      nRun:s.sessions.filter(x=>x.status==='running').length, nWait:waiting.length, nIdle:s.sessions.filter(x=>x.status==='idle').length, nStop:s.sessions.filter(x=>x.status==='stopped').length,
+      // bar
+      barCrumb, barName, hasBarPill:!!bp.t, barPill:bp.t, barPillCls:bp.c,
+      scrSessions:isSess, scrSession:isSession, scrWorker:isWorker, scrShell:isShell, scrBrowser:s.screen==='browser', scrResources:s.screen==='resources', scrCluster:s.screen==='cluster', scrClusterNode:s.screen==='clusterNode',
+      scrWorkerOrShell:isWorker || isShell,
+      showInterrupt:isSession && cur.status==='running', showStopBtn:isSession && cur.status!=='stopped',
+      openSessionShell:() => {
+        if (!cur) return;
+        if (cur.shells.length) return openShell(cur.shells[0].id, cur.id)();
+        const id = 'sh-' + cur.id;
+        this.setState({sessions:this.patch(cur.id, x => ({shells:[{id, name:'bash'}]})), shellLines:Object.assign({}, s.shellLines, {[id]:[{o:true, t:'# shell started in ' + cur.folder}]}), screen:'shell', selShell:id, cmd:''});
+      },
+      stopCur:() => this.setState({tgt:s.sel, modal:'stop'}),
+      deleteCur:() => cur && this.setState({tgt:cur.id, delText:'', modal:cur.status==='running'||cur.status==='waiting'?'delLive':'del'}),
+      backToSession:() => this.setState({screen:'session', stopWorkerAsk:false}),
+      interrupt:() => cur && this.act(cur.id, x => ({status:'idle', idle:'now', working:false, chat:x.chat.concat([{k:'tool', ico:'user', tl:'Interrupted by Mehdi', pill:'Idle', pc:''}])}), null, [cur.name, 'Mehdi', 'Interrupted by Mehdi', 'Idle', '']),
+      // edge banners
+      eOffline:offline, eSignin:s.edge==='signin', eMem:s.edge==='mem',
+      signinIdle:!s.signinBusy, signinBusy:s.signinBusy,
+      retryNote:s.retries ? 'Retry at ' + this.tm() + ': still offline.' : '',
+      retry:() => { if (s.retries >= 1) this.setState(Object.assign({edge:'', retries:0}, this.lg('oracle-a1', 'node', 'Node is back online', 'Online', 'ok'))); else this.setState({retries:s.retries + 1}); },
+      signIn:() => { this.setState({signinBusy:true}); setTimeout(() => this.setState(Object.assign({edge:'', signinBusy:false}, this.lg('oracle-a1', 'Claude', 'Claude signed in again', 'Signed in', 'ok'))), 1400); },
+      stopOldest:() => { const v = this.find('vault'); this.setState(Object.assign({edge:'', mem:6.4, sessions:v ? this.patch('vault', x => ({status:'stopped'})) : s.sessions}, this.lg('vault', 'Claude', 'Stopped to free memory (idle 1 h)', 'Stopped', 'bad'))); },
+      notNow:() => this.setState({edge:''}),
+      wrapCls:offline ? 'greyed' : '',
+      // sessions list
+      hasRows:s.sessions.length > 0, noRows:s.sessions.length === 0,
+      rows:s.sessions.map(x => { const p = pillOf(x); return {title:x.title, folder:x.folder, pc:p.c, pt:p.t, nw:x.workers.length, ns:x.shells.length, last:x.last, open:open(x.id), openLabel:x.status==='waiting'?'Answer ›':'Open ›', openCls:x.status==='waiting'?'w':'', canStop:x.status!=='stopped', stop:() => this.setState({tgt:x.id, modal:'stop'}), del:() => this.setState({tgt:x.id, delText:'', modal:x.status==='running'||x.status==='waiting'?'delLive':'del'})}; }),
+      goResources:goto('resources'),
+      memPct, memTxt:s.mem.toFixed(1), memCls:s.mem >= 10.8 ? 'warn' : '', signedTxt:s.edge==='signin' ? 'sign-in expired' : 'signed in',
+      sessLive:live.length, sessPct:Math.round(live.length / 8 * 100),
+      // session
+      chat, curWorking:isSession && !!cur.working, curWaiting:isSession && cur.status==='waiting',
+      allowOnce:() => this.allowWith('Mehdi allowed: Submit application', 'Allowed once'),
+      allowSession:() => this.allowWith('Mehdi allowed: Submit application (this session)', 'Allowed'),
+      deny:() => cur && this.act(cur.id, x => ({status:'running', working:true, last:'Stopped before Submit', chat:x.chat.concat([{k:'tool', ico:'user', tl:'Mehdi denied; Claude stops before Submit and asks what to change', pill:'Denied', pc:'bad'}])}), {reply:''}, [cur.name, 'Mehdi', 'Denied "Submit application"', 'Running', 'info']),
+      goBrowser:goto('browser'), goJobs:open('job-search'),
+      reply:s.reply, onReply:e => this.setState({reply:e.target.value}), onReplyKey:e => { if (e.key === 'Enter') this.sendReplyNow(); },
+      replyDis:!s.reply.trim(), sendReply:() => this.sendReplyNow(),
+      showPrompt:isSession && cur.status !== 'waiting',
+      promptPh:stopped ? 'Stopped. Send a message to resume this session.' : 'Message this session… (Enter sends)',
+      prompt:s.prompt, onPrompt:e => this.setState({prompt:e.target.value}), onPromptKey:e => { if (e.key === 'Enter') this.sendNow(); },
+      sendDis, send:() => this.sendNow(),
+      workers, noWorkers:isSession && cur.workers.length === 0, nWorkers:cur ? cur.workers.length : 0,
+      shells, noShells:isSession && cur.shells.length === 0, nShells:cur ? cur.shells.length : 0,
+      curFolder:cur ? cur.folder : '', curStatusTxt:cur ? pillOf(cur).t : '', curMsgCount:cur ? cur.chat.length : 0,
+      // worker
+      wName:wk ? wk.name : '', wCls:bp.c, wLabel:bp.t, wTask:wt.task, wNow:wk && wk.status==='stopped' ? 'Stopped by Mehdi.' : wt.now,
+      wLines:wt.lines, canStopWorker:!!wk && wk.status==='running', stopWorkerAsk:s.stopWorkerAsk && !!wk && wk.status==='running',
+      askStopWorker:() => this.setState({stopWorkerAsk:true}), cancelStopWorker:() => this.setState({stopWorkerAsk:false}),
+      confirmStopWorker:() => wk && this.act(cur.id, x => ({workers:x.workers.map(w => w.id === wk.id ? Object.assign({}, w, {status:'stopped'}) : w)}), {stopWorkerAsk:false}, [cur.name, 'Mehdi', 'Worker stopped: ' + wk.name, 'Stopped', 'bad']),
+      // shell
+      shName:shKey === 'node' ? 'oracle-a1' : (shInfo ? shInfo.name : ''), shPrompt, shLines:(s.shellLines[shKey] || []).slice(-22),
+      cmd:s.cmd, onCmd:e => this.setState({cmd:e.target.value}), onCmdKey:e => { if (e.key === 'Enter') this.runCmd(); },
+      // browser
+      claudeHas, mehdiHas, ctrlWho:mehdiHas ? 'Mehdi' : 'Claude', ctrlCls, bannerCls:jStat === 'waiting' ? 'warn' : 'info', bannerHead, bannerTxt, driveTxt,
+      years:s.years, onYears:e => this.setState({years:e.target.value}),
+      takeOver:() => this.setState(Object.assign({ctrl:'mehdi'}, this.lg('browser', 'Mehdi', 'Mehdi took over the browser', 'Mehdi', 'warn'))),
+      handBack:() => this.setState(Object.assign({ctrl:'claude'}, this.lg('browser', 'Mehdi', 'Handed back to Claude (years: ' + s.years + ')', 'Claude', 'info'))),
+      // cluster
+      nodes, cnName:cn, cnStatus:cn === 'pi-5' ? 'Offline' : 'Online', cnCls:cn === 'pi-5' ? 'bad' : 'ok', cnWsl:cn === 'desktop-wsl', cnOffline:cn === 'pi-5',
+      // modals
+      mNew:s.modal === 'new', mStop:s.modal === 'stop', mDel:s.modal === 'del', mDelLive:s.modal === 'delLive',
+      tgtName:tg ? tg.name : '', tgtStatusTxt:tg ? pillOf(tg).t.toLowerCase() : '',
+      tgtInfo:tg ? (tg.workers.filter(w => w.status === 'running').length + ' worker(s) and ' + tg.shells.length + ' shell(s) end with it. ' + pillOf(tg).t + '.') : '',
+      closeModal:() => this.setState({modal:'', delText:''}),
+      confirmStop:() => tg && this.act(tg.id, x => ({status:'stopped', working:false, workers:x.workers.map(w => w.status === 'running' ? Object.assign({}, w, {status:'stopped'}) : w)}), {modal:''}, [tg.name, 'Mehdi', 'Session stopped; chat kept', 'Stopped', 'bad']),
+      stopThenDelete:() => tg && this.act(tg.id, x => ({status:'stopped', working:false}), {modal:'del', delText:''}, [tg.name, 'Mehdi', 'Session stopped before delete', 'Stopped', 'bad']),
+      delText:s.delText, onDelText:e => this.setState({delText:e.target.value}), delDisabled,
+      confirmDelete:() => { if (!tg || delDisabled) return; this.setState(Object.assign({sessions:s.sessions.filter(x => x.id !== tg.id), modal:'', delText:'', screen:s.screen === 'session' || s.screen === 'worker' || s.screen === 'shell' ? 'sessions' : s.screen, sel:s.sel === tg.id ? '' : s.sel}, this.lg(tg.name, 'Mehdi', 'Session deleted', 'Deleted', 'bad'))); },
+      nName:s.nName, onNName:e => this.setState({nName:e.target.value, nErr:''}), nFolder:s.nFolder, onNFolder:e => this.setState({nFolder:e.target.value}),
+      nModel:s.nModel, onNModel:e => this.setState({nModel:e.target.value}), nPrompt:s.nPrompt, onNPrompt:e => this.setState({nPrompt:e.target.value}),
+      nErrOn:!!s.nErr, nErr:s.nErr, create:() => this.createNow(),
+      // strip
+      pathHint:parts.join(' › '), logRows,
+      ed:{offline:s.edge==='offline'?'primary':'', signin:s.edge==='signin'?'primary':'', mem:s.edge==='mem'?'primary':'', empty:s.edge==='empty'?'primary':''},
+      setOffline:mk('offline'), setSignin:mk('signin'), setMem:mk('mem'), setEmpty:mk('empty'),
+      resetAll:() => this.setState(INIT())
+    };
+  }
+  allowWith(text, pill) {
+    const cur = this.find(this.state.sel); if (!cur) return;
+    this.act(cur.id, x => ({status:'running', working:true, last:'Submitting application 1 of 5…', chat:x.chat.concat([{k:'tool', ico:'user', tl:text, pill, pc:'ok'}])}), {reply:''}, [cur.name, 'Mehdi', 'Allowed "Submit application"', 'Running', 'info']);
+  }
+  sendReplyNow() {
+    const s = this.state, cur = this.find(s.sel), t = s.reply.trim(); if (!cur || !t) return;
+    this.act(cur.id, x => ({status:'running', working:true, last:t, chat:x.chat.concat([{k:'me', who:'Mehdi · ' + this.tm(), t}])}), {reply:''}, [cur.name, 'Mehdi', 'Replied: ' + t.slice(0, 40), 'Running', 'info']);
+  }
+  sendNow() {
+    const s = this.state, cur = this.find(s.sel), t = s.prompt.trim(); if (!cur || !t || s.edge === 'signin' || s.edge === 'offline') return;
+    this.act(cur.id, x => ({status:'running', idle:'', working:true, last:t, chat:x.chat.concat([{k:'me', who:'Mehdi · ' + this.tm(), t}])}), {prompt:''}, [cur.name, 'Mehdi', 'Message: ' + t.slice(0, 40), 'Running', 'info']);
+  }
+  runCmd() {
+    const s = this.state, c = s.cmd.trim(); if (!c) return;
+    const lines = (s.shellLines[s.selShell] || []).concat([{cmd:true, t:c}, {o:true, t:canned(c)}]);
+    this.setState({shellLines:Object.assign({}, s.shellLines, {[s.selShell]:lines}), cmd:''});
+  }
+  createNow() {
+    const s = this.state, name = s.nName.trim();
+    if (!name) return this.setState({nErr:'Give the session a name'});
+    if (s.sessions.some(x => x.name === name)) return this.setState({nErr:'A session with that name already exists'});
+    const id = SLUG(name) + '-' + s.sessions.length, p = s.nPrompt.trim();
+    const chat = (p ? [{k:'me', who:'Mehdi · ' + this.tm(), t:p}] : []).concat([{k:'claude', who:'Claude · now', t:'Starting in ' + s.nFolder + ' with ' + s.nModel + '.'}]);
+    const ns = {id, name, title:name + (p ? ' · ' + p.slice(0, 26) : ''), folder:s.nFolder, status:'running', idle:'', working:true, workers:[], shells:[], last:p || 'Starting…', chat};
+    this.setState(Object.assign({sessions:s.sessions.concat([ns]), modal:'', edge:s.edge === 'empty' ? '' : s.edge, screen:'session', sel:id, prompt:'', reply:''}, this.lg(name, 'Mehdi', 'Session created in ' + s.nFolder, 'Running', 'info')));
+  }
+}
+</script>
+</body></html>

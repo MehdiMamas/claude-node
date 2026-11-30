@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cluster discovery</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="console.css">
+</head><body><x-dc style="display:flex;flex-direction:column">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
+<style>body{margin:0;background:var(--surface-0)}
+.bx{position:absolute;box-sizing:border-box;background:var(--surface-1);border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;overflow:hidden;color:var(--ink)}
+.bx .who{display:block;font:600 10px/12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.bx b{display:block;font:600 13px/17px var(--ui)}
+.bx .sub{display:block;font:400 12px/16px var(--ui);color:var(--ink-2);margin-top:3px}
+.bx code,.lb code,.sub code{font:500 11px/14px var(--mono);color:var(--ink)}
+.bx.k-new{border:2px solid var(--info);background:var(--surface-1)}
+.bx.k-wait{border:2px solid var(--warning);background:var(--warning-soft)}
+.bx.k-run{border:2px solid var(--info);background:var(--info-soft)}
+.bx.k-bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.bx.k-ok{border:2px solid var(--success);background:var(--success-soft)}
+.bx.k-panel{background:transparent;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 14px;overflow:visible}
+.bx.k-lane{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:visible}
+.bx.k-lane>b{font-size:14px}
+.lb{position:absolute;font:500 11px/14px var(--mono);color:var(--ink-2);background:var(--surface-0);padding:1px 4px;border-radius:3px}
+.hd{position:absolute;left:32px;top:20px;font:600 15px/20px var(--ui);color:var(--ink)}
+.hd i{font-style:normal;color:var(--ink-3);font-weight:500}
+.lg{position:absolute;display:flex;align-items:center;gap:8px;font:400 12px/16px var(--ui);color:var(--ink-2)}
+.lg s{display:inline-block;width:26px;height:0;border-top:2px solid var(--line-strong);text-decoration:none}
+.sw{display:inline-block;width:22px;height:14px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-1)}
+</style>
+</helmet>
+<div class="c-root" style="position:relative;width:1400px;height:800px;overflow:hidden" data-page="v3" data-created="2026-11-23" data-updated="2026-11-23" data-status="superseded" data-diagram="c4" data-superseded-by="v4">
+<div class="hd">claude-node <i>·</i> Cluster discovery (later phase) <i>·</i> 2026-11-23</div>
+<div class="bx k-" style="left:30px;top:64px;width:220px;height:64px;"><b>Mehdi's browser</b><span class="sub">Console tab, All nodes</span></div>
+<svg style="position:absolute;left:132px;top:120px;width:16px;height:568px;overflow:visible" viewBox="0 0 16 568" role="img" aria-label="lifeline of Mehdi&#x27;s browser"><line x1="8" y1="8" x2="8" y2="560" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>
+<div class="bx k-new" style="left:300px;top:64px;width:220px;height:64px;"><b>Console on oracle-a1</b><span class="sub">claude-node server</span></div>
+<svg style="position:absolute;left:402px;top:120px;width:16px;height:568px;overflow:visible" viewBox="0 0 16 568" role="img" aria-label="lifeline of Console on oracle-a1"><line x1="8" y1="8" x2="8" y2="560" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>
+<div class="bx k-" style="left:570px;top:64px;width:220px;height:64px;"><b>tailscaled on oracle-a1</b><span class="sub">LocalAPI, local socket</span></div>
+<svg style="position:absolute;left:672px;top:120px;width:16px;height:568px;overflow:visible" viewBox="0 0 16 568" role="img" aria-label="lifeline of tailscaled on oracle-a1"><line x1="8" y1="8" x2="8" y2="560" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>
+<div class="bx k-ok" style="left:840px;top:64px;width:220px;height:64px;"><b>desktop-wsl</b><span class="sub">Tailscale Serve + console</span></div>
+<svg style="position:absolute;left:942px;top:120px;width:16px;height:568px;overflow:visible" viewBox="0 0 16 568" role="img" aria-label="lifeline of desktop-wsl"><line x1="8" y1="8" x2="8" y2="560" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>
+<div class="bx k-bad" style="left:1110px;top:64px;width:220px;height:64px;"><b>pi-5</b><span class="sub">tag:claude-node, offline</span></div>
+<svg style="position:absolute;left:1212px;top:120px;width:16px;height:568px;overflow:visible" viewBox="0 0 16 568" role="img" aria-label="lifeline of pi-5"><line x1="8" y1="8" x2="8" y2="560" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>
+<svg style="position:absolute;left:132px;top:157px;width:286px;height:16px;overflow:visible" viewBox="0 0 286 16" role="img" aria-label="arrow from Mehdi&#x27;s browser to Console on oracle-a1: 1 · opens All nodes"><defs><marker id="ah-ac-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="278" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-ac-6)"/></svg>
+<div class="lb" style="left:150px;top:131px;width:250px;text-align:center;background:transparent">1 · opens All nodes</div>
+<svg style="position:absolute;left:402px;top:207px;width:286px;height:16px;overflow:visible" viewBox="0 0 286 16" role="img" aria-label="arrow from Console on oracle-a1 to tailscaled on oracle-a1: 2 · LocalAPI: status of this tailnet"><defs><marker id="ah-ac-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="278" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-ac-7)"/></svg>
+<div class="lb" style="left:420px;top:181px;width:250px;text-align:center;background:transparent">2 · LocalAPI: status of this tailnet</div>
+<svg style="position:absolute;left:402px;top:257px;width:286px;height:16px;overflow:visible" viewBox="0 0 286 16" role="img" aria-label="arrow from tailscaled on oracle-a1 to Console on oracle-a1: 3 · peers with Tags, Online, LastSeen (field names to confirm)"><defs><marker id="ah-ac-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="278" y1="8" x2="8" y2="8" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-ac-8)"/></svg>
+<div class="lb" style="left:420px;top:231px;width:250px;text-align:center;background:transparent">3 · peers with Tags, Online, LastSeen (field names to confirm)</div>
+<div class="bx k-" style="left:280px;top:284px;width:260px;height:74px;"><b>4 · filter</b><span class="sub">keep peers whose tags contain tag:claude-node</span></div>
+<svg style="position:absolute;left:402px;top:402px;width:556px;height:16px;overflow:visible" viewBox="0 0 556 16" role="img" aria-label="arrow from Console on oracle-a1 to desktop-wsl: 5 · GET /api/node over the tailnet, HTTPS via Serve"><defs><marker id="ah-ac-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="8" y1="8" x2="548" y2="8" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#ah-ac-9)"/></svg>
+<div class="lb" style="left:420px;top:376px;width:520px;text-align:center;background:transparent">5 · GET /api/node over the tailnet, HTTPS via Serve</div>
+<svg style="position:absolute;left:402px;top:452px;width:556px;height:16px;overflow:visible" viewBox="0 0 556 16" role="img" aria-label="arrow from desktop-wsl to Console on oracle-a1: 6 · 200: name, cpu, mem, sessions, waiting"><defs><marker id="ah-ac-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="548" y1="8" x2="8" y2="8" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-ac-10)"/></svg>
+<div class="lb" style="left:420px;top:440px;width:520px;text-align:center;background:transparent">6 · 200: name, cpu, mem, sessions, waiting</div>
+<svg style="position:absolute;left:402px;top:502px;width:826px;height:16px;overflow:visible" viewBox="0 0 826 16" role="img" aria-label="arrow from Console on oracle-a1 to pi-5: 7 · GET /api/node (no answer)"><defs><marker id="ah-ac-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--danger)"/></marker></defs><line x1="8" y1="8" x2="818" y2="8" stroke="var(--danger)" stroke-width="1.5" marker-end="url(#ah-ac-11)"/></svg>
+<div class="lb" style="left:420px;top:490px;width:790px;text-align:center;background:transparent">7 · GET /api/node (no answer)</div>
+<div class="bx k-bad" style="left:280px;top:530px;width:260px;height:66px;"><b>8 · timeout 3 s</b><span class="sub">pi-5 marked offline, last seen from step 3</span></div>
+<svg style="position:absolute;left:132px;top:647px;width:286px;height:16px;overflow:visible" viewBox="0 0 286 16" role="img" aria-label="arrow from Console on oracle-a1 to Mehdi&#x27;s browser: 9 · All nodes table, pi-5 offline with last seen"><defs><marker id="ah-ac-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs><line x1="278" y1="8" x2="8" y2="8" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-ac-12)"/></svg>
+<div class="lb" style="left:150px;top:621px;width:250px;text-align:center;background:transparent">9 · All nodes table, pi-5 offline with last seen</div>
+<div class="bx k-wait" style="left:30px;top:692px;width:1340px;height:92px;"><span class="who">To confirm in phase 1</span><b>Identity caveat, checked against Tailscale docs</b><span class="sub">Serve identity headers (Tailscale-User-Login) are not populated for traffic from tagged devices (kb 1312), and a tagged device has no user identity (kb 1068). Calls in steps 5 and 7 come from a tagged node, so the receiving console cannot use the header for them. Plan: read the caller's tags with <code>tailscale whois</code> (documented: returns Tags) and limit port access with tailnet ACLs. To confirm in phase 1. No central server: every node asks the tailnet directly.</span></div>
+<div class="dstamp">2026-11-23</div>
+</div>
+<a href="V4-Main.dc.html" style="order:-1;display:flex;box-sizing:border-box;height:14px;flex:none;align-items:center;justify-content:center;font:600 10px/1 sans-serif;background:Canvas;color:CanvasText;border-bottom:1px solid currentColor;text-decoration:none">Superseded by v4</a></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>
