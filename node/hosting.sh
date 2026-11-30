@@ -125,6 +125,27 @@ else
   echo "coolify $running already installed"
 fi
 
+echo "== hosting: firewall guard for ports 80 and 443 (DOCKER-USER)"
+install -D -m 0755 "$(dirname "${BASH_SOURCE[0]}")/docker-ports-guard.sh" /usr/local/lib/claude-node/docker-ports-guard.sh
+write_file /etc/systemd/system/docker-ports-guard.service 0644 <<'UNIT'
+[Unit]
+Description=Drop outside traffic to container ports 80 and 443 (only lo and tailscale0 may reach them)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/claude-node/docker-ports-guard.sh
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable docker-ports-guard
+systemctl restart docker-ports-guard
+
 echo "== hosting: metrics and telemetry off (best effort)"
 # Sentinel (server metrics) is a setting stored in Coolify's own database; the installer has no flag for it.
 # If the tables differ in a later Coolify version this only warns; docs/hosting.md has the same two clicks.
