@@ -1962,13 +1962,13 @@
       "x": 3240,
       "y": 8362,
       "w": 1100,
-      "h": 640,
+      "h": 800,
       "title": "Why this and not that",
       "page": "v7"
     },
     "V7-Design.dc.html": {
       "x": 0,
-      "y": 9102,
+      "y": 9262,
       "w": 1280,
       "h": 900,
       "title": "Design: colours and type",
@@ -1976,7 +1976,7 @@
     },
     "V7-Decisions.dc.html": {
       "x": 1380,
-      "y": 9102,
+      "y": 9262,
       "w": 1300,
       "h": 2100,
       "title": "Decisions",
@@ -1984,7 +1984,7 @@
     },
     "V7-Plan.dc.html": {
       "x": 2780,
-      "y": 9102,
+      "y": 9262,
       "w": 1300,
       "h": 1120,
       "title": "Plan",
@@ -1992,7 +1992,7 @@
     },
     "V7-Questions.dc.html": {
       "x": 0,
-      "y": 11302,
+      "y": 11462,
       "w": 1100,
       "h": 640,
       "title": "Questions and risks",
@@ -2000,7 +2000,7 @@
     },
     "V7-Sources.dc.html": {
       "x": 1200,
-      "y": 11302,
+      "y": 11462,
       "w": 1000,
       "h": 640,
       "title": "Sources",
@@ -2008,7 +2008,7 @@
     },
     "V7-History.dc.html": {
       "x": 2300,
-      "y": 11302,
+      "y": 11462,
       "w": 1000,
       "h": 520,
       "title": "History",
