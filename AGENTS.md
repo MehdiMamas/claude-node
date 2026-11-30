@@ -10,6 +10,7 @@ A one-command setup that turns a plain Linux server (Ubuntu Server LTS, minimal)
 - Every change starts from an issue with a Plan; work in `.worktrees/<branch>`.
 - Must work on arm64 and x86_64, including Raspberry Pi 4/5 (Ubuntu Server for Pi or Raspberry Pi OS, both Debian-family). Follow normal Linux conventions: systemd units, /etc and /opt layout, apt packages, FHS paths, no distro-specific hacks.
 - Merge only in one command after the watch passes: `gh pr checks <n> --watch --fail-fast && gh pr merge <n> --squash`. A green report from earlier does not count: every push starts new checks (PR #22 was merged with install and boot still pending).
+- Public repo: never post tailnet names (`*.ts.net`, machine names) in issues, PRs or commits; link canvases by the `http://127.0.0.1:7420/...` link and send the tailnet link privately (leaked twice on #31/#32, 2026-11-30).
 - Public repo: anyone can contribute. Self-hosted runners never run this repo's CI (fork PRs could run code on them); CI uses GitHub-hosted runners.
 
 ## Layout (planned)
