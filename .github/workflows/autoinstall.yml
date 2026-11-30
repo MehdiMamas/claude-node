@@ -71,7 +71,7 @@ jobs:
           fi
           # test the branch under review, not main
           sed -i "s|git clone --depth 1 https://github.com/MehdiMamas/claude-node|git clone --depth 1 --branch $BRANCH https://github.com/$REPO|" user-data
-          if grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)' user-data; then echo 'placeholder left'; exit 1; fi
+          if grep -v '^ *#' user-data | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then echo 'placeholder left'; exit 1; fi
           cp autoinstall/meta-data meta-data
           cloud-localds seed.img user-data meta-data
       - name: Extract kernel and initrd
