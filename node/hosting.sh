@@ -37,7 +37,7 @@ TS_IP="$(tailscale ip -4 2>/dev/null | head -n1 || true)"
 [ -n "$TS_IP" ] || { echo "Tailscale is not up: run 'sudo tailscale up', then run this again" >&2; exit 1; }
 
 echo "== hosting: coolify $COOLIFY_VERSION (ports on the Tailscale IP only)"
-# Written before the installer runs, so the dashboard is never published on 0.0.0.0, not even briefly.
+# Written before the installer runs, so the dashboard is never published on all interfaces, not even briefly.
 # Coolify's upgrade.sh adds this file to every compose call. Container ports stay 8080, 6001, 6002.
 install -d -m 0755 "$COOLIFY_DIR"
 write_file "$COOLIFY_DIR/docker-compose.custom.yml" 0644 <<YML
