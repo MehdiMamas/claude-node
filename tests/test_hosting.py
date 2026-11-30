@@ -42,6 +42,7 @@ class Hosting(unittest.TestCase):
         self.assertIn("DOCKER-USER", guard)
         self.assertIn("PORTS=(80 443)", guard)
         self.assertIn("for iface in lo tailscale0", guard)
+        self.assertIn("--ctstate DNAT", guard)  # never matches container egress
         self.assertIn("-j DROP", guard)
         self.assertIn("-j RETURN", guard)
         self.assertIn('-C DOCKER-USER', guard)  # idempotent: checks before inserting
@@ -49,6 +50,12 @@ class Hosting(unittest.TestCase):
         self.assertIn("After=docker.service", text)
         self.assertIn("Type=oneshot", text)
         self.assertIn("enable docker-ports-guard", text)
+        self.assertIn("After=tailscaled.service", text)
+
+    def test_upgrade_and_key_refresh(self):
+        text = (NODE / "hosting.sh").read_text()
+        self.assertIn('"$running" != "$COOLIFY_VERSION"', text)
+        self.assertNotIn("if [ ! -s /usr/share/keyrings/cloudflare-main.gpg", text)
 
     def test_flag_wired(self):
         text = (NODE / "install.sh").read_text()

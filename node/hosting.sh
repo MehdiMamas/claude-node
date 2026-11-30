@@ -37,6 +37,14 @@ command -v tailscale >/dev/null 2>&1 || { echo "tailscale missing: run install.s
 TS_IP="$(tailscale ip -4 2>/dev/null | head -n1 || true)"
 [ -n "$TS_IP" ] || { echo "Tailscale is not up: run 'sudo tailscale up', then run this again" >&2; exit 1; }
 
+# Docker starts after Tailscale, so the $TS_IP port binds cannot fail at boot.
+write_file /etc/systemd/system/docker.service.d/50-claude-node-tailscale.conf 0644 <<'CONF'
+[Unit]
+After=tailscaled.service
+Wants=tailscaled.service
+CONF
+systemctl daemon-reload
+
 echo "== hosting: coolify $COOLIFY_VERSION (ports on the Tailscale IP only)"
 # Written before the installer runs, so the dashboard is never published on all interfaces, not even briefly.
 # Coolify's upgrade.sh adds this file to every compose call. Container ports stay 8080, 6001, 6002.
@@ -105,35 +113,17 @@ services:
       - coolify.proxy=true
 YML
 fi
-if [ ! -f "$COOLIFY_DIR/.env" ] || ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx coolify; then
+running="$(docker inspect coolify --format '{{.Config.Image}}' 2>/dev/null | sed 's/.*://' || true)"
+if [ ! -f "$COOLIFY_DIR/.env" ] || [ "$running" != "$COOLIFY_VERSION" ]; then
+  # The installer is also the upgrader: for an existing install it runs /data/coolify/source/upgrade.sh
+  # with the version (and the matching helper version) it resolves, which upgrade.sh alone cannot do.
   inst="$(mktemp)"
   curl -fsSL https://cdn.coollabs.io/coolify/install.sh -o "$inst"
   AUTOUPDATE=false bash "$inst" "$COOLIFY_VERSION"
   rm -f "$inst"
 else
-  echo "coolify already installed; the pinned version changes only on a deliberate bump (docs/hosting.md)"
+  echo "coolify $running already installed"
 fi
-
-echo "== hosting: firewall guard for ports 80 and 443 (DOCKER-USER)"
-install -D -m 0755 "$(dirname "${BASH_SOURCE[0]}")/docker-ports-guard.sh" /usr/local/lib/claude-node/docker-ports-guard.sh
-write_file /etc/systemd/system/docker-ports-guard.service 0644 <<'UNIT'
-[Unit]
-Description=Drop outside traffic to container ports 80 and 443 (only lo and tailscale0 may reach them)
-After=docker.service
-Requires=docker.service
-PartOf=docker.service
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/usr/local/lib/claude-node/docker-ports-guard.sh
-
-[Install]
-WantedBy=multi-user.target
-UNIT
-systemctl daemon-reload
-systemctl enable docker-ports-guard
-systemctl restart docker-ports-guard
 
 echo "== hosting: metrics and telemetry off (best effort)"
 # Sentinel (server metrics) is a setting stored in Coolify's own database; the installer has no flag for it.
@@ -147,10 +137,8 @@ else
 fi
 
 echo "== hosting: cloudflared"
-if [ ! -s /usr/share/keyrings/cloudflare-main.gpg ]; then
-  install -d -m 0755 /usr/share/keyrings
-  curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg -o /usr/share/keyrings/cloudflare-main.gpg
-fi
+# Refreshed on every run (write_file only touches it when it changed), so a rotated key is picked up.
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | write_file /usr/share/keyrings/cloudflare-main.gpg 0644
 echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' \
   >/etc/apt/sources.list.d/cloudflared.list
 apt-get "${APT[@]}" update

@@ -64,6 +64,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: A published port 80 and a veth client (stands in for an outside host)
+        run: |
+          docker run -d --name web -p 80:80 nginx:alpine
+          sudo ip netns add out
+          sudo ip link add vh type veth peer name vn
+          sudo ip link set vn netns out
+          sudo ip addr add 10.99.0.1/24 dev vh && sudo ip link set vh up
+          sudo ip netns exec out ip addr add 10.99.0.2/24 dev vn
+          sudo ip netns exec out ip link set vn up
+          sudo ip netns exec out ip link set lo up
+          sudo ip netns exec out ip route add default via 10.99.0.1
+          for i in 1 2 3 4 5; do curl -fs http://127.0.0.1:80 >/dev/null && break; sleep 2; done
+          # before the guard the outside client gets through (proves the test can fail)
+          sudo ip netns exec out curl -fs --max-time 5 http://10.99.0.1:80 >/dev/null
       - name: Guard rules are added once and twice-run safe
         run: |
           sudo node/docker-ports-guard.sh
@@ -72,7 +86,12 @@ jobs:
           test "$(sudo iptables -S DOCKER-USER | grep -c 'ctorigdstport')" = "$n"
           test "$n" = 12
           test "$(sudo iptables -S DOCKER-USER | grep -c -- '-j DROP')" = 4
-          sudo iptables -S DOCKER-USER | grep -- '--ctorigdstport 443' | grep -q 'DROP'
+      - name: Outside client is dropped, local client and container egress still work
+        run: |
+          ! sudo ip netns exec out curl -fs --max-time 5 http://10.99.0.1:80 >/dev/null
+          curl -fs http://127.0.0.1:80 >/dev/null
+          docker run --rm curlimages/curl -fsS --max-time 20 -o /dev/null https://example.com
+          docker run --rm curlimages/curl -fsS --max-time 20 -o /dev/null http://example.com
   boot:
     runs-on: ubuntu-24.04
     steps:

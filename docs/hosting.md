@@ -12,14 +12,14 @@ Run your own apps and their Postgres databases on a node, with no CPU-hour or ro
     sudo tailscale up
     sudo /opt/claude-node/node/install.sh --hosting
 
-Or run `sudo /opt/claude-node/node/hosting.sh` alone on an installed node. Safe to run again. Coolify is pinned (`COOLIFY_VERSION` in `node/hosting.sh`) and auto-update is off; to upgrade, read the release notes, change the number and run the script again.
+Or run `sudo /opt/claude-node/node/hosting.sh` alone on an installed node. Safe to run again. Coolify is pinned (`COOLIFY_VERSION` in `node/hosting.sh`) and auto-update is off; to upgrade, read the release notes, change the number and run the script again (it upgrades a running Coolify when the version differs).
 
 ## One-time owner steps
 
 1. **Cloudflare tunnel token.** In the Cloudflare dashboard go to Zero Trust, Networks, Tunnels, create a tunnel, and copy its token. On the node, as root, paste it into a file only root can read, then start the service:
 
        sudo install -d -m 0700 /etc/cloudflared
-       sudo sh -c 'umask 077; read -rs t && printf %s "$t" > /etc/cloudflared/token'
+       sudo bash -c 'umask 077; read -rs t && printf %s "$t" > /etc/cloudflared/token'
        sudo systemctl restart cloudflared
        systemctl is-active cloudflared        # active
 
