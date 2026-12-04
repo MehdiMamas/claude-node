@@ -16,14 +16,6 @@ autoinstall:
         echo "guard: fill in the SSH key and the LUKS passphrase in user-data first; aborting" >&2
         exit 1
       fi
-  apt:
-    # kubuntu-desktop is not on the ISO: without a reachable mirror subiquity installs offline (cdrom only) and the package step fails.
-    # Abort loudly instead of falling back to an offline install.
-    geoip: false
-    fallback: abort
-    mirror-selection:
-      primary:
-        - uri: http://archive.ubuntu.com/ubuntu
   interactive-sections:
     - identity
   identity:
@@ -40,10 +32,10 @@ autoinstall:
     allow-pw: false
     authorized-keys:
       - ssh-ed25519 REPLACE-WITH-YOUR-PUBLIC-KEY
-  packages:
-    - kubuntu-desktop
-    - sddm
   late-commands:
+    # Not `packages:`: subiquity samples "is there a network" once, right after its own netplan apply, and can wrongly go offline (cdrom-only apt). Here the target has its final archive sources; a failure fails the install.
+    - curtin in-target --target=/target -- apt-get update
+    - curtin in-target --target=/target -- env DEBIAN_FRONTEND=noninteractive apt-get install -y kubuntu-desktop sddm
     # Autologin so the board and KRdp have a session; desktop-plasma.sh adds the lock at login.
     - mkdir -p /target/etc/sddm.conf.d
     - printf '[Autologin]\nUser=claude\nSession=plasma\n' > /target/etc/sddm.conf.d/claude-node-autologin.conf
