@@ -69,6 +69,8 @@ jobs:
             # the CI user needs passwordless sudo for the checks (the installer's user has a password)
             sed -i "/^    runcmd:/a\\      - echo 'claude ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/90-ci" user-data
           fi
+          # On an installer error, print the apt/curtin failure on the serial console (it lands in install-serial.log).
+          awk '{print} /^autoinstall:/{print "  error-commands:"; print "    - |"; print "      journalctl -o cat --no-pager | grep -a -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space\" | tail -60 > /dev/ttyS0"; print "      df -h > /dev/ttyS0"; print "      poweroff"}' user-data > ud.new && mv ud.new user-data
           # test the branch under review, not main
           sed -i "s|git clone --depth 1 https://github.com/MehdiMamas/claude-node|git clone --depth 1 --branch $BRANCH https://github.com/$REPO|" user-data
           if grep -v '^ *#' user-data | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then echo 'placeholder left'; exit 1; fi
@@ -80,6 +82,7 @@ jobs:
           ls -l vmlinuz initrd
       - name: Install in QEMU
         run: |
+          set -o pipefail
           qemu-img create -f qcow2 disk.qcow2 ${{ matrix.disk }}
           # `autoinstall` on the kernel line skips the wipe question (test only).
           # -no-reboot makes QEMU exit when the installer reboots.
@@ -89,17 +92,19 @@ jobs:
             -drive file=seed.img,format=raw,if=virtio \
             -drive file=disk.qcow2,format=qcow2,if=virtio \
             -nic user | tee install-serial.log
+          # a failed install leaves QEMU waiting at "Press enter to start a shell"; do not go on to boot a half-installed disk
+          if grep -a -q 'An error occurred. Press enter' install-serial.log; then echo "installer failed"; exit 1; fi
       - name: Boot the installed disk
         run: |
-          # Console on the serial log; the VGA console takes keys from the QEMU monitor (LUKS prompt).
-          nohup qemu-system-x86_64 -enable-kvm -cpu host -m ${{ matrix.ram }} -smp 2 -display none -serial file:boot-serial.log \
-            -monitor unix:mon.sock,server,nowait \
+          # The installed kernel has console=ttyS0 only, so the LUKS prompt is on the serial port: log it and type the passphrase there.
+          nohup qemu-system-x86_64 -enable-kvm -cpu host -m ${{ matrix.ram }} -smp 2 -display none \
+            -chardev socket,id=ser0,path=ser.sock,server=on,wait=off,logfile=boot-serial.log -serial chardev:ser0 \
             -drive file=disk.qcow2,format=qcow2,if=virtio \
             -nic user,hostfwd=tcp::2222-:22 > boot-qemu.log 2>&1 &
           for i in $(seq 1 180); do
             # laptop: the disk asks for its passphrase; type it every 30 s until ssh answers (extra keys are harmless)
-            if [ "${{ matrix.name }}" = laptop ] && [ $((i % 3)) -eq 2 ] && [ -S mon.sock ]; then
-              { for c in c i l u k s ret; do echo "sendkey $c"; sleep 0.2; done; } | socat - UNIX-CONNECT:mon.sock >/dev/null || true
+            if [ "${{ matrix.name }}" = laptop ] && [ $((i % 3)) -eq 2 ] && [ -S ser.sock ]; then
+              printf 'ciluks\r' | socat - UNIX-CONNECT:ser.sock >/dev/null || true
             fi
             if ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o BatchMode=yes "$NODE_USER@127.0.0.1" true 2>/dev/null; then echo "ssh up"; exit 0; fi
             sleep 10
