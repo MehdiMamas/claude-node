@@ -16,6 +16,14 @@ autoinstall:
         echo "guard: fill in the SSH key and the LUKS passphrase in user-data first; aborting" >&2
         exit 1
       fi
+  apt:
+    # kubuntu-desktop is not on the ISO: without a reachable mirror subiquity installs offline (cdrom only) and the package step fails.
+    # Abort loudly instead of falling back to an offline install.
+    geoip: false
+    fallback: abort
+    mirror-selection:
+      primary:
+        - uri: http://archive.ubuntu.com/ubuntu
   interactive-sections:
     - identity
   identity:
