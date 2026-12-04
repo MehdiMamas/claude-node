@@ -12,7 +12,7 @@ autoinstall:
     - |
       u="$(cat /autoinstall.yaml 2>/dev/null; cloud-init query userdata 2>/dev/null)"
       echo "$u" | grep -q 'storage:' || { echo "guard: cannot read the autoinstall config; aborting" >&2; exit 1; }
-      if echo "$u" | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then
+      if echo "$u" | grep -v '^ *#' | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then
         echo "guard: fill in the SSH key and the LUKS passphrase in user-data first; aborting" >&2
         exit 1
       fi
