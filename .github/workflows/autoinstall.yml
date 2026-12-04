@@ -71,6 +71,8 @@ jobs:
           fi
           # On an installer error, print the apt/curtin failure on the serial console (it lands in install-serial.log).
           awk '{print} /^autoinstall:/{print "  error-commands:"; print "    - |"; print "      journalctl -o cat --no-pager | grep -a -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space\" | tail -60 > /dev/ttyS0"; print "      df -h > /dev/ttyS0"; print "      poweroff"}' user-data > ud.new && mv ud.new user-data
+          # CI diagnostics: echo apt/curtin failures from the installer journal onto the serial console (install-serial.log).
+          awk '{print} /^  early-commands:/{print "    - |"; print "      setsid sh -c \x27journalctl -f -o cat --no-pager | grep -a --line-buffered -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space|Could not|Failed to fetch|returned non-zero|Traceback\" > /dev/ttyS0\x27 </dev/null >/dev/null 2>&1 &"}' user-data > ud.new && mv ud.new user-data
           # test the branch under review, not main
           sed -i "s|git clone --depth 1 https://github.com/MehdiMamas/claude-node|git clone --depth 1 --branch $BRANCH https://github.com/$REPO|" user-data
           if grep -v '^ *#' user-data | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then echo 'placeholder left'; exit 1; fi
@@ -92,6 +94,8 @@ jobs:
             -drive file=seed.img,format=raw,if=virtio \
             -drive file=disk.qcow2,format=qcow2,if=virtio \
             -nic user | tee install-serial.log
+          # subiquity retries a failed package step, then carries on and reboots: that leaves no sshd (and no desktop) on the disk
+          if grep -a -q 'subiquity/Install/install/postinstall/install_.*: Command' install-serial.log; then echo "installer package step failed"; exit 1; fi
           # a failed install leaves QEMU waiting at "Press enter to start a shell"; do not go on to boot a half-installed disk
           if grep -a -q 'An error occurred. Press enter' install-serial.log; then echo "installer failed"; exit 1; fi
       - name: Boot the installed disk
