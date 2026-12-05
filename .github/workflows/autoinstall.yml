@@ -68,11 +68,12 @@ jobs:
             sed -i 's|REPLACE-WITH-LUKS-PASSPHRASE|ciluks|' user-data
             # the CI user needs passwordless sudo for the checks (the installer's user has a password)
             sed -i "/^    runcmd:/a\\      - echo 'claude ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/90-ci" user-data
+            # CI proof of the network sampling: print it as the last late-command too.
+            awk '/^  user-data:/{print "    - grep -a -E \"default routes|Skipping mirror check\" /var/log/installer/subiquity-server-debug.log* > /dev/ttyS0 || true"} {print}' user-data > ud.new && mv ud.new user-data
+
           fi
           # On an installer error, print the apt/curtin failure on the serial console (it lands in install-serial.log).
           awk '{print} /^autoinstall:/{print "  error-commands:"; print "    - |"; print "      journalctl -o cat --no-pager | grep -a -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space\" | tail -60 > /dev/ttyS0"; print "      grep -a -E \"default routes|Skipping mirror check\" /var/log/installer/subiquity-server-debug.log* > /dev/ttyS0"; print "      df -h > /dev/ttyS0"; print "      poweroff"}' user-data > ud.new && mv ud.new user-data
-          # CI proof of the network sampling: print it as the last late-command too.
-          awk '/^  user-data:/{print "    - grep -a -E \"default routes|Skipping mirror check\" /var/log/installer/subiquity-server-debug.log* > /dev/ttyS0 || true"} {print}' user-data > ud.new && mv ud.new user-data
           # CI diagnostics: echo apt/curtin failures from the installer journal onto the serial console (install-serial.log).
           awk '{print} /^  early-commands:/{print "    - |"; print "      setsid sh -c \x27journalctl -f -o cat --no-pager | grep -a --line-buffered -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space|Could not|Failed to fetch|returned non-zero|Traceback\" > /dev/ttyS0\x27 </dev/null >/dev/null 2>&1 &"}' user-data > ud.new && mv ud.new user-data
           # test the branch under review, not main
