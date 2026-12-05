@@ -129,7 +129,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: canonical/setup-lxd@25c036d6aa7fd68c4d980887ad2c0fb122234cd0
+      - uses: canonical/setup-lxd@3eac370ae0706c5cf49daef0f892c58a34c7da57
       - name: Let LXD bridge traffic through the runner's Docker rules
         run: sudo iptables -I DOCKER-USER -j ACCEPT
       - name: Boot a fresh Ubuntu with the user-data
