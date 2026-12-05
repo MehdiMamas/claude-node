@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # claude-node installer: turns a stock Ubuntu/Debian server into a node.
-# Run as root. Safe to run again. Flags: --close-public-ssh (see step 6), --hosting (Coolify + Cloudflare Tunnel).
+# Run as root. Safe to run again. Flags: --close-public-ssh (see step 6), --hosting (Coolify + Cloudflare Tunnel),
+# --profile laptop (Plasma desktop + Docker instead of the Xvnc screen; the claude user keeps its password).
 set -euo pipefail
 
 CLOSE_SSH=0
 HOSTING=0
-for a in "$@"; do
-  case "$a" in
+PROFILE=server
+while [ $# -gt 0 ]; do
+  case "$1" in
     --close-public-ssh) CLOSE_SSH=1 ;;
     --hosting) HOSTING=1 ;;
-    *) echo "unknown flag: $a" >&2; exit 2 ;;
+    --profile) PROFILE="${2:-}"; [ "$PROFILE" = laptop ] || { echo "unknown profile: $PROFILE" >&2; exit 2; }; shift ;;
+    *) echo "unknown flag: $1" >&2; exit 2 ;;
   esac
+  shift
 done
 
 [ "$(id -u)" -eq 0 ] || { echo "run as root (sudo)" >&2; exit 1; }
@@ -48,6 +52,8 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 echo "== 3. users"
 for u in claude ghrunner; do
   id "$u" >/dev/null 2>&1 || useradd -m -s /bin/bash "$u"
+  # The laptop's claude user gets its password from the installer (login and unlock).
+  if [ "$PROFILE" = laptop ] && [ "$u" = claude ]; then continue; fi
   passwd -l "$u" >/dev/null
 done
 loginctl enable-linger claude ghrunner
@@ -121,8 +127,14 @@ else
   echo "no node/systemd/claude-remote-control.service in this checkout: skipped"
 fi
 
-echo "== 8b. chrome and vnc"
-"$SRC/desktop.sh"
+if [ "$PROFILE" = laptop ]; then
+  echo "== 8b. plasma desktop and docker"
+  "$SRC/desktop-plasma.sh"
+  "$SRC/docker.sh"
+else
+  echo "== 8b. chrome and vnc"
+  "$SRC/desktop.sh"
+fi
 
 echo "== 8c. needs-you board"
 "$SRC/board.sh"

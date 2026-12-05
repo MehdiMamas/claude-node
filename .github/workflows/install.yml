@@ -17,17 +17,24 @@ jobs:
       - run: cloud-init schema -c cloud-init/user-data.yaml
       - run: cloud-init schema -c tests/user-data-ci.yaml
       - run: cloud-init schema -c autoinstall/user-data
+      - run: cloud-init schema -c autoinstall/user-data-laptop
       - name: Profiles hold the key placeholder and no secrets
         run: |
           for f in cloud-init/user-data.yaml tests/user-data-ci.yaml autoinstall/user-data; do
             grep -q 'REPLACE-WITH-YOUR-PUBLIC-KEY' "$f" || { echo "$f: placeholder missing"; exit 1; }
             ! grep -Eiq 'tskey-|authkey|password:|BEGIN [A-Z ]*PRIVATE KEY|ghp_|sk-ant-' "$f" || { echo "$f: secret-looking value"; exit 1; }
           done
+          # laptop profile: both placeholders present; the only password values are the placeholder and the locked "!"
+          f=autoinstall/user-data-laptop
+          grep -q 'REPLACE-WITH-YOUR-PUBLIC-KEY' "$f" && grep -q 'REPLACE-WITH-LUKS-PASSPHRASE' "$f" || { echo "$f: placeholder missing"; exit 1; }
+          ! grep -E 'password:' "$f" | grep -Evq 'password: ("!"|REPLACE-WITH-LUKS-PASSPHRASE)' || { echo "$f: password value"; exit 1; }
+          ! grep -Eiq 'tskey-|authkey|BEGIN [A-Z ]*PRIVATE KEY|ghp_|sk-ant-' "$f" || { echo "$f: secret-looking value"; exit 1; }
   install:
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm]
+        flags: ['', '--profile laptop']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,9 +42,35 @@ jobs:
         run: |
           mkdir -p node/systemd
           cp tests/fixtures/claude-remote-control.service node/systemd/
-      - run: sudo node/install.sh
+      - name: Give claude a password first (the laptop installer does this)
+        if: matrix.flags != ''
+        run: |
+          sudo useradd -m -s /bin/bash claude
+          echo 'claude:ci-throwaway-1' | sudo chpasswd
+      - run: sudo --preserve-env=CLAUDE_NODE_ALLOW_NO_KRDP node/install.sh ${{ matrix.flags }}
+        env:
+          CLAUDE_NODE_ALLOW_NO_KRDP: '1'  # the runner is Ubuntu 24.04, which has no krdp
       - name: Run again (idempotent)
-        run: sudo node/install.sh
+        run: sudo --preserve-env=CLAUDE_NODE_ALLOW_NO_KRDP node/install.sh ${{ matrix.flags }}
+        env:
+          CLAUDE_NODE_ALLOW_NO_KRDP: '1'
+      - name: Laptop profile checks
+        if: matrix.flags != ''
+        run: |
+          set -x
+          sudo passwd -S claude | grep -q ' P '
+          sudo passwd -S ghrunner | grep -q ' L '
+          test "$(sudo systemctl --user -M claude@ is-enabled claude-board-window)" = enabled
+          sudo grep -q 'below=true' /home/claude/.config/kwinrulesrc
+          grep -q '^LockOnStart=true' /etc/xdg/kscreenlockerrc
+          grep -q 'lock-session' /etc/xdg/autostart/claude-node-lock.desktop
+          sudo grep -q '^User=claude' /etc/sddm.conf.d/claude-node-autologin.conf
+          sudo test -f /home/claude/.config/systemd/user/claude-remote-control.service.d/laptop.conf
+          flatpak remotes | grep -qw flathub
+          docker --version
+          # docker.sh does nothing a second time
+          sudo node/docker.sh | tee /dev/stderr | grep -q 'skipped'
+          ! test -e /home/claude/.config/systemd/user/xvnc.service
       - name: Checks
         run: |
           set -x

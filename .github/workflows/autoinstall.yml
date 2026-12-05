@@ -5,13 +5,33 @@ on:
   workflow_dispatch:
   # Only when these files change (the ISO download is large).
   pull_request:
-    paths: [autoinstall/**, .github/workflows/autoinstall.yml]
+    paths: [autoinstall/**, node/install.sh, node/luks-tpm.sh, node/desktop-plasma.sh, node/docker.sh, node/chrome.sh, node/systemd/user/claude-board-window.service, .github/workflows/autoinstall.yml]
 permissions:
   contents: read
 jobs:
   vm:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: server
+            release: '24.04'
+            userdata: autoinstall/user-data
+            user: admin
+            ram: 4096
+            disk: 20G
+          - name: laptop
+            release: '26.04'
+            userdata: autoinstall/user-data-laptop
+            user: claude
+            ram: 6144
+            disk: 40G
+    name: vm (${{ matrix.name }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
+    env:
+      USERDATA: ${{ matrix.userdata }}
+      NODE_USER: ${{ matrix.user }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Enable KVM and install tools
@@ -20,21 +40,45 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           sudo apt-get -o DPkg::Lock::Timeout=600 update
-          sudo apt-get -o DPkg::Lock::Timeout=600 install -y qemu-system-x86 qemu-utils cloud-image-utils xorriso
+          sudo apt-get -o DPkg::Lock::Timeout=600 install -y qemu-system-x86 qemu-utils cloud-image-utils xorriso socat
+      - name: Free disk space (the desktop install is large)
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
       - name: Download the live-server ISO and verify it
         run: |
-          base=https://releases.ubuntu.com/24.04
+          rel=${{ matrix.release }}
+          base=https://releases.ubuntu.com/$rel
           curl -fsSL "$base/SHA256SUMS" -o SHA256SUMS
-          iso=$(grep -o 'ubuntu-24\.04\.[0-9]*-live-server-amd64\.iso' SHA256SUMS | sort -uV | tail -n1)
+          iso=$(grep -Eo "ubuntu-${rel//./\\.}(\.[0-9]+)?-live-server-amd64\.iso" SHA256SUMS | sort -uV | tail -n1)
           echo "ISO: $iso"
           curl -fL --retry 3 -o "$iso" "$base/$iso"
           grep " \*$iso" SHA256SUMS | sha256sum -c -
           echo "ISO=$iso" >> "$GITHUB_ENV"
       - name: Build the test seed (throwaway key)
+        env:
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           ssh-keygen -q -t ed25519 -N '' -f test_key
-          sed "s|ssh-ed25519 REPLACE-WITH-YOUR-PUBLIC-KEY|$(cut -d' ' -f1,2 test_key.pub)|" autoinstall/user-data > user-data
-          ! grep -q REPLACE-WITH user-data
+          sed "s|ssh-ed25519 REPLACE-WITH-YOUR-PUBLIC-KEY|$(cut -d' ' -f1,2 test_key.pub)|" "$USERDATA" > user-data
+          if [ "${{ matrix.name }}" = laptop ]; then
+            # No human at the identity screen: drop it, give the user a throwaway hashed password.
+            # The LUKS passphrase is typed into the VM console at boot (next steps).
+            hash=$(openssl passwd -6 ci-throwaway-1)
+            sed -i -e '/interactive-sections:/,/- identity/d' -e "s|password: \"!\".*|password: '$hash'|" user-data
+            sed -i 's|REPLACE-WITH-LUKS-PASSPHRASE|ciluks|' user-data
+            # the CI user needs passwordless sudo for the checks (the installer's user has a password)
+            sed -i "/^    runcmd:/a\\      - echo 'claude ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/90-ci" user-data
+            # CI proof of the network sampling: print it as the last late-command too.
+            awk '/^  user-data:/{print "    - grep -a -E \"default routes|Skipping mirror check\" /var/log/installer/subiquity-server-debug.log* > /dev/ttyS0 || true"} {print}' user-data > ud.new && mv ud.new user-data
+
+          fi
+          # On an installer error, print the apt/curtin failure on the serial console (it lands in install-serial.log).
+          awk '{print} /^autoinstall:/{print "  error-commands:"; print "    - |"; print "      journalctl -o cat --no-pager | grep -a -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space\" | tail -60 > /dev/ttyS0"; print "      grep -a -E \"default routes|Skipping mirror check\" /var/log/installer/subiquity-server-debug.log* > /dev/ttyS0"; print "      df -h > /dev/ttyS0"; print "      poweroff"}' user-data > ud.new && mv ud.new user-data
+          # CI diagnostics: echo apt/curtin failures from the installer journal onto the serial console (install-serial.log).
+          awk '{print} /^  early-commands:/{print "    - |"; print "      setsid sh -c \x27journalctl -f -o cat --no-pager | grep -a --line-buffered -E \"^E: |^Err:|Unable to|unmet|Depends:|Conflicts:|Breaks:|No space|Could not|Failed to fetch|returned non-zero|Traceback\" > /dev/ttyS0\x27 </dev/null >/dev/null 2>&1 &"}' user-data > ud.new && mv ud.new user-data
+          # test the branch under review, not main
+          sed -i "s|git clone --depth 1 https://github.com/MehdiMamas/claude-node|git clone --depth 1 --branch $BRANCH https://github.com/$REPO|" user-data
+          if grep -v '^ *#' user-data | grep -Eq 'REPLACE-WITH-(LUKS-PASSPHRASE|YOUR-PUBLIC-KEY)'; then echo 'placeholder left'; exit 1; fi
           cp autoinstall/meta-data meta-data
           cloud-localds seed.img user-data meta-data
       - name: Extract kernel and initrd
@@ -43,28 +87,39 @@ jobs:
           ls -l vmlinuz initrd
       - name: Install in QEMU
         run: |
-          qemu-img create -f qcow2 disk.qcow2 20G
+          set -o pipefail
+          qemu-img create -f qcow2 disk.qcow2 ${{ matrix.disk }}
           # `autoinstall` on the kernel line skips the wipe question (test only).
           # -no-reboot makes QEMU exit when the installer reboots.
-          timeout 40m qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 2 -nographic -no-reboot \
+          timeout 60m qemu-system-x86_64 -enable-kvm -cpu host -m ${{ matrix.ram }} -smp 2 -nographic -no-reboot \
             -kernel vmlinuz -initrd initrd -append 'autoinstall console=ttyS0' \
             -drive file="$ISO",media=cdrom,readonly=on \
             -drive file=seed.img,format=raw,if=virtio \
             -drive file=disk.qcow2,format=qcow2,if=virtio \
             -nic user | tee install-serial.log
+          # subiquity retries a failed package step, then carries on and reboots: that leaves no sshd (and no desktop) on the disk
+          if grep -a -q 'subiquity/Install/install/postinstall/install_.*: Command' install-serial.log; then echo "installer package step failed"; exit 1; fi
+          # a failed install leaves QEMU waiting at "Press enter to start a shell"; do not go on to boot a half-installed disk
+          if grep -a -q 'An error occurred. Press enter' install-serial.log; then echo "installer failed"; exit 1; fi
       - name: Boot the installed disk
         run: |
-          nohup qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 2 -nographic \
+          # The installed kernel has console=ttyS0 only, so the LUKS prompt is on the serial port: log it and type the passphrase there.
+          nohup qemu-system-x86_64 -enable-kvm -cpu host -m ${{ matrix.ram }} -smp 2 -display none \
+            -chardev socket,id=ser0,path=ser.sock,server=on,wait=off,logfile=boot-serial.log -serial chardev:ser0 \
             -drive file=disk.qcow2,format=qcow2,if=virtio \
-            -nic user,hostfwd=tcp::2222-:22 > boot-serial.log 2>&1 &
-          for i in $(seq 1 120); do
-            if ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o BatchMode=yes admin@127.0.0.1 true 2>/dev/null; then echo "ssh up"; exit 0; fi
+            -nic user,hostfwd=tcp::2222-:22 > boot-qemu.log 2>&1 &
+          for i in $(seq 1 180); do
+            # laptop: the disk asks for its passphrase; type it every 30 s until ssh answers (extra keys are harmless)
+            if [ "${{ matrix.name }}" = laptop ] && [ $((i % 3)) -eq 2 ] && [ -S ser.sock ]; then
+              printf 'ciluks\r' | socat - UNIX-CONNECT:ser.sock >/dev/null || true
+            fi
+            if ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o BatchMode=yes "$NODE_USER@127.0.0.1" true 2>/dev/null; then echo "ssh up"; exit 0; fi
             sleep 10
           done
           echo "ssh never came up"; exit 1
       - name: Checks over SSH
         run: |
-          ssh_node() { ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes admin@127.0.0.1 "$@"; }
+          ssh_node() { ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes "$NODE_USER"@127.0.0.1 "$@"; }
           # The installer drops /etc/cloud/cloud-init.disabled on first boot, so
           # `cloud-init status` reads "disabled" from then on. First boot is done
           # when cloud-init writes boot-finished; result.json then holds the errors.
@@ -75,13 +130,28 @@ jobs:
           ssh_node 'sudo test -f /var/lib/cloud/instance/boot-finished'
           ssh_node 'sudo cat /var/lib/cloud/data/result.json' | tee /dev/stderr | grep -q '"errors": \[\]'
           ssh_node 'sudo -u claude /home/claude/.local/bin/claude --version'
+          if [ "${{ matrix.name }}" = laptop ]; then
+            # disk is LUKS, the Plasma desktop is up for the autologin user, Docker is installed, no public listener
+            ssh_node 'lsblk -no TYPE | grep -qx crypt'
+            for i in $(seq 1 30); do ssh_node 'pgrep -u claude -x plasmashell' && break; sleep 10; done
+            ssh_node 'pgrep -u claude -x plasmashell'
+            ssh_node 'sudo docker --version'
+            ssh_node 'sudo ufw status | grep -q "Status: active"'
+            # RDP (3389): nothing listens on a non-tailscale address (KRdp is off until the owner enables it)
+            if ssh_node 'ss -Hltn' | awk '$4 ~ /:3389$/ && $4 !~ /^(100\.|127\.|\[::1\])/' | grep -q .; then echo "3389 is public"; exit 1; fi
+            # the autologin session must be locked: no open desktop after power-on
+            locked() { ssh_node 'for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do loginctl show-session $s -p User -p LockedHint; done' | tr '\n' ' ' | grep -q 'LockedHint=yes'; }
+            for i in $(seq 1 30); do locked && break; sleep 10; done
+            locked
+          fi
       - name: Logs
         if: failure()
-        run: ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes admin@127.0.0.1 'ls -la /etc/cloud /var/lib/cloud /var/lib/cloud/seed/* /opt/claude-node | head -80; sudo tail -n 100 /var/log/cloud-init-output.log; sudo cat /etc/cloud/cloud-init.disabled' || true
+        run: ssh -i test_key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes "$NODE_USER"@127.0.0.1 'ls -la /etc/cloud /var/lib/cloud /var/lib/cloud/seed/* /opt/claude-node | head -80; sudo tail -n 100 /var/log/cloud-init-output.log; sudo cat /etc/cloud/cloud-init.disabled' || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: serial-logs
+          name: serial-logs-${{ matrix.name }}
           path: |
             install-serial.log
             boot-serial.log
+            boot-qemu.log

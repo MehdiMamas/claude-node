@@ -19,6 +19,7 @@ Two ready-made files run `node/install.sh` (users, SSH by key, Tailscale, firewa
 |---|---|---|
 | [`cloud-init/user-data.yaml`](cloud-init/user-data.yaml) | Cloud VMs (Oracle Always Free ARM, any provider), Raspberry Pi, any image with cloud-init | Put your key in, paste it as the VM's user-data. Pi: copy it over `user-data` on the boot partition, see [docs/raspberry-pi.md](docs/raspberry-pi.md). |
 | [`autoinstall/`](autoinstall) (`user-data` + `meta-data`) | Spare PC from a USB stick (wipes the disk) | Put your key in `user-data`, copy both files to a FAT stick labelled `CIDATA`, boot the stock Ubuntu Server ISO with it, see [docs/usb-autoinstall.md](docs/usb-autoinstall.md). |
+| [`autoinstall/user-data-laptop`](autoinstall/user-data-laptop) | A laptop as a Kubuntu desktop with the board as its desktop (wipes the disk, LUKS) | See [docs/laptop.md](docs/laptop.md). |
 | Existing box | Anything running Ubuntu/Debian | `sudo git clone --depth 1 https://github.com/MehdiMamas/claude-node /opt/claude-node && sudo /opt/claude-node/node/install.sh` |
 
 CI checks both profiles with `cloud-init schema`, fails if a placeholder is missing or a secret-looking value appears, boots the cloud-init profile in a fresh Ubuntu container (LXD), runs the installer twice on amd64 and arm64, and installs the USB profile in a QEMU VM (amd64).
