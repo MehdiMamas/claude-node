@@ -21,6 +21,16 @@ Running the installer again is safe.
    Later runs of `install.sh` keep it closed (marker `/etc/claude-node/public-ssh-closed`; delete it and re-run to open 22 again).
 3. `sudo -iu claude`, then `claude auth login` (open the URL, paste the code). Then `cd ~/rc && claude remote-control --spawn same-dir --permission-mode bypassPermissions`, answer every prompt with y, press Ctrl+C (this run only accepts the first-run prompts). Then `exit`, then `sudo systemctl --user -M claude@ start claude-remote-control`.
 
+## Updating a node
+
+Updates are pulled by hand, never on a timer (decided 2026-12-08). From your own machine, over Tailscale:
+
+```sh
+ssh <admin>@<node-name> 'sudo git -C /opt/claude-node pull --ff-only && sudo /opt/claude-node/node/install.sh'
+```
+
+`install.sh` is safe to re-run: it converges to the same state and keeps choices such as closed public SSH.
+
 ## What you see when it worked
 
 - The node appears in the Tailscale admin list.
